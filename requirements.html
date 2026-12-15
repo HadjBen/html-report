@@ -1018,8 +1018,8 @@ leaves it.</em></p>
 </tbody>
 </table>
 <hr /></section><section class="card-sec"><h2 id="9-verification-summary">9. Verification summary</h2>
-<p><strong>Where the tests are.</strong> The tests are the behavioural suites in <code>device/tests/</code> — 45 suite files in
-the drawn build, 42 in the Qt build, plus <code>tools/qt_selftest.py</code> for the window itself. Each suite is
+<p><strong>Where the tests are.</strong> The tests are the behavioural suites in <code>device/tests/</code> — 42 suite files,
+plus <code>tools/qt_selftest.py</code> for the window itself. Each suite is
 a standalone script that prints <code>N passed, M failed</code>. The acceptance tests of §8 are executed by
 <code>tests/acceptance.py</code>, which runs the suites that evidence each AT and writes
 <a href="acceptance.html"><code>ACCEPTANCE_RESULTS.md</code></a>; items that need the assembled device are printed
@@ -1034,15 +1034,11 @@ as procedures.</p>
 <tbody>
 <tr>
 <td>Acceptance run (<code>tests/acceptance.py</code>)</td>
-<td>15 of 20 AT automated and passing; 5 manual (see the results file)</td>
+<td>13 of 20 AT automated and passing; 7 manual (see the results file)</td>
 </tr>
 <tr>
-<td>Device suites (Qt build)</td>
-<td>728 checks across 42 suites, 0 failures; 35/35 window self-tests</td>
-</tr>
-<tr>
-<td>Device suites (drawn build)</td>
-<td>785 checks across 45 suites, 0 failures</td>
+<td>Device suites</td>
+<td>42 suites, 726 of 728 checks passing (2 failing in <code>test_strict_shape.py</code>: jitter tolerance at 3 % and 5 %)</td>
 </tr>
 <tr>
 <td>Node bench</td>
