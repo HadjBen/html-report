@@ -2,6 +2,7 @@
 (function () {
   var reqData = window.__REQ__ || {};
   var taskData = window.__TASK__ || {};
+  var atData = window.__AT__ || {};
   var tip = document.getElementById('reqtip');
   if (!tip) { tip = document.createElement('div'); tip.id = 'reqtip'; document.body.appendChild(tip); }
   var current = null, hideTimer = null;
@@ -26,6 +27,10 @@
       var d = taskData[task] || '';
       return '<h6>Task ' + esc(task) + '</h6><div class="item">' + esc(d) + '</div>';
     }
+    var at = el.getAttribute('data-at');
+    if (at) {
+      return '<h6>Acceptance test ' + esc(at) + '</h6><div class="item">' + esc(atData[at] || '') + '</div>';
+    }
     return '';
   }
   function show(el) {
@@ -48,11 +53,11 @@
     }, 300);
   }
   document.addEventListener('mouseover', function (e) {
-    var t = e.target.closest && e.target.closest('.req,.task');
+    var t = e.target.closest && e.target.closest('.req,.task,.at');
     if (t) { clearTimeout(hideTimer); current = t; show(t); }
   });
   document.addEventListener('mouseout', function (e) {
-    var t = e.target.closest && e.target.closest('.req,.task');
+    var t = e.target.closest && e.target.closest('.req,.task,.at');
     if (!t) return;
     if (e.relatedTarget && (tip.contains(e.relatedTarget) || t.contains(e.relatedTarget))) return;
     schedule();
@@ -60,7 +65,7 @@
   tip.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
   tip.addEventListener('mouseleave', schedule);
   document.addEventListener('focusin', function (e) {
-    var t = e.target.closest && e.target.closest('.req,.task'); if (t) { current = t; show(t); }
+    var t = e.target.closest && e.target.closest('.req,.task,.at'); if (t) { current = t; show(t); }
   });
   document.addEventListener('focusout', schedule);
   window.addEventListener('scroll', function () { if (!tip.matches(':hover')) schedule(); }, {passive:true});
