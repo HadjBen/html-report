@@ -34,6 +34,8 @@ table.reqtable th:nth-child(1), table.reqtable td:nth-child(1) { width:128px; }
 table.reqtable th:nth-child(3), table.reqtable td:nth-child(3) { width:40px; text-align:center; }
 table.reqtable th:nth-child(4), table.reqtable td:nth-child(4) { width:52px; text-align:center; }
 table.reqtable td { overflow-wrap:anywhere; }
+.cell-edit { min-width:110px; outline:1px dashed #cbd5e1; outline-offset:-4px; cursor:text; }
+.cell-edit:focus { outline:1px solid var(--accent); background:#fff; }
 .stepper { margin-top:6px; }
 .stepbar { display:flex; justify-content:center; align-items:center; gap:16px; margin:4px 0 16px; padding-top:8px; }
 .stepbar button { border:1px solid #c9d0da; background:#eef1f6; color:#26303d; font:inherit; font-size:13.5px;
