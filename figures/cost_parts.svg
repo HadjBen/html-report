@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="330" viewBox="0 0 1120 330">
+<defs><marker id="a-111827" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111827"/></marker><marker id="a-6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6B7280"/></marker><marker id="a-2563EB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker><marker id="a-059669" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker><marker id="a-DC2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker></defs>
+<rect width="1120" height="330" fill="#FCFCFB"/>
+<text x="40" y="44" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="start" font-weight="600" letter-spacing="0">Systems</text>
+<text x="40" y="62" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">compute board 100 · storage 25 · speaker 12 · panel 15</text>
+<rect x="470" y="30" width="456" height="26" rx="6" fill="#eef2f7"/>
+<rect x="470" y="30" width="411" height="26" rx="6" fill="#2563EB"/>
+<rect x="881" y="30" width="45" height="26" fill="#bfdbfe"/>
+<text x="940.0" y="48" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.2" fill="#111827" text-anchor="start" font-weight="600" letter-spacing="0">$152</text>
+<text x="940.0" y="64" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">$15 deferred</text>
+<text x="40" y="112" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="start" font-weight="600" letter-spacing="0">Edge-AI</text>
+<text x="40" y="130" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">USB camera 45</text>
+<rect x="470" y="98" width="456" height="26" rx="6" fill="#eef2f7"/>
+<rect x="470" y="98" width="135" height="26" rx="6" fill="#2563EB"/>
+<text x="940.0" y="116" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.2" fill="#111827" text-anchor="start" font-weight="600" letter-spacing="0">$45</text>
+<text x="40" y="180" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="start" font-weight="600" letter-spacing="0">FSR-Fusion and connectivity</text>
+<text x="40" y="198" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">node controller 8 · capacitive 8 · force sensor 12</text>
+<rect x="470" y="166" width="456" height="26" rx="6" fill="#eef2f7"/>
+<rect x="470" y="166" width="84" height="26" rx="6" fill="#2563EB"/>
+<text x="940.0" y="184" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.2" fill="#111827" text-anchor="start" font-weight="600" letter-spacing="0">$28</text>
+<text x="40" y="248" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="start" font-weight="600" letter-spacing="0">Power-Chassis and mechanical</text>
+<text x="40" y="266" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">enclosure 35 · servo 20 · cell 20 · supply 40</text>
+<rect x="470" y="234" width="456" height="26" rx="6" fill="#eef2f7"/>
+<rect x="470" y="234" width="105" height="26" rx="6" fill="#2563EB"/>
+<rect x="575" y="234" width="240" height="26" fill="#bfdbfe"/>
+<text x="940.0" y="252" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.2" fill="#111827" text-anchor="start" font-weight="600" letter-spacing="0">$115</text>
+<text x="940.0" y="268" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">$80 deferred</text>
+<rect x="40" y="298" width="12" height="12" rx="2" fill="#2563EB"/>
+<text x="58" y="309" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">bought  $245</text>
+<rect x="190" y="298" width="12" height="12" rx="2" fill="#bfdbfe"/>
+<text x="208" y="309" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">deferred  $95</text>
+<text x="1080" y="309" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#111827" text-anchor="end" font-weight="600" letter-spacing="0">total  $340</text>
+</svg>

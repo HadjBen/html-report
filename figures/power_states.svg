@@ -1,35 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="490" viewBox="0 0 1120 490">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="400" viewBox="0 0 1120 400">
 <defs><marker id="a-111827" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111827"/></marker><marker id="a-6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6B7280"/></marker><marker id="a-2563EB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker><marker id="a-059669" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker><marker id="a-DC2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker></defs>
-<rect width="1120" height="490" fill="#FCFCFB"/>
-<text x="40" y="44" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27.3" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">Unattended operation — power states</text>
-<text x="40" y="68" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.2" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">The device never sleeps, the camera does. Power-on puts it in Idle; a tap signature wakes it for one session.</text>
-<rect x="60" y="108" width="230" height="74" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
-<text x="175.0" y="132" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Power on</text>
-<text x="175.0" y="150" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">service starts, no login prompt</text>
-<rect x="60" y="252" width="230" height="96" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
-<text x="175.0" y="274" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Idle</text>
-<text x="175.0" y="292" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">camera released · display blanked</text>
-<text x="175.0" y="307" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">processor capped</text>
-<rect x="400" y="252" width="230" height="96" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
-<text x="515.0" y="274" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Wake</text>
-<text x="515.0" y="292" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">tap signature over BLE</text>
-<text x="515.0" y="307" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">camera opens, sweep begins</text>
-<rect x="740" y="252" width="280" height="96" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
-<text x="880.0" y="274" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Session</text>
-<text x="880.0" y="292" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">10 s listening · 5 s grading</text>
-<text x="880.0" y="307" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">one composed request</text>
-<rect x="60" y="398" width="340" height="60" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
-<text x="230.0" y="422" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Battery</text>
-<text x="230.0" y="440" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">sized from the idle draw plus the duty cycle of a session</text>
-<path d="M175,108 L175,252" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
-<text x="188" y="186" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">power cut restores the device</text>
-<path d="M290,300 L400,300" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-2563EB)"/>
-<text x="300" y="288" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#2563EB" text-anchor="start" font-weight="400" letter-spacing="0">tap signature</text>
-<path d="M630,300 L740,300" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
-<text x="640" y="288" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">face found</text>
-<path d="M880,348 L880,380 L175,380 L175,348" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#a-6B7280)"/>
-<text x="470" y="374" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">session ends, or times out, back to Idle</text>
-<text x="440" y="414" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="start" font-weight="400" letter-spacing="0">Alternative to measure in January:</text>
-<text x="440" y="436" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">a node-class controller holds the radio while the board</text>
-<text x="440" y="456" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">powers down until a session begins — less power, more complexity.</text>
+<rect width="1120" height="400" fill="#FCFCFB"/>
+<rect x="60" y="24" width="230" height="74" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="175.0" y="48" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Power on</text>
+<text x="175.0" y="66" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">service starts, no login prompt</text>
+<rect x="60" y="168" width="230" height="96" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="175.0" y="190" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Idle</text>
+<text x="175.0" y="208" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">camera released · display blanked</text>
+<text x="175.0" y="223" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">processor capped</text>
+<rect x="400" y="168" width="230" height="96" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="515.0" y="190" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Wake</text>
+<text x="515.0" y="208" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">tap signature over BLE</text>
+<text x="515.0" y="223" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">camera opens, sweep begins</text>
+<rect x="740" y="168" width="280" height="96" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="880.0" y="190" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Session</text>
+<text x="880.0" y="208" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">10 s listening · 5 s grading</text>
+<text x="880.0" y="223" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">one composed request</text>
+<rect x="380" y="306" width="460" height="60" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="610.0" y="330" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Battery</text>
+<text x="610.0" y="348" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">sized from the idle draw plus the duty cycle of a session</text>
+<path d="M175,98 L175,168" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<text x="188" y="136" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">power cut restores the device</text>
+<path d="M290,216 L400,216" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-2563EB)"/>
+<text x="300" y="204" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#2563EB" text-anchor="start" font-weight="400" letter-spacing="0">tap signature</text>
+<path d="M630,216 L740,216" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<text x="640" y="204" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">face found</text>
+<path d="M880,264 L880,296 L175,296 L175,264" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#a-6B7280)"/>
+<text x="430" y="290" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">session ends, or times out, back to Idle</text>
 </svg>

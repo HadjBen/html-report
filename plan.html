@@ -79,6 +79,41 @@
 <p>Behaviour is specified in the <a href="requirements.html">Requirements Specification</a>. The Requirement column of the work breakdown names the family each task delivers; the specification's traceability matrix carries the full identifiers and the test for each. The structure that satisfies them is the <a href="design.html">Software Design Document</a>: the layered architecture, its dependency rule, the component model and the four architectural alternatives scored in its Section 5.</p>
 <h2 id="5-work-breakdown">5. Work breakdown</h2>
 <p>Three levels: work package, task, output. The work is grouped by <strong>workstream</strong> — the same stream names used on the project board — so the effort and status of each stream can be read on its own. Hours are working estimates per task, sized for a full course load with AI assistance; package rows carry the sum for the stream.</p>
+<p>Workstreams and where each stands:</p>
+<table>
+<thead>
+<tr>
+<th>Workstream</th>
+<th>Status at this date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Systems</td>
+<td>8 done, 1 planned (8.2)</td>
+</tr>
+<tr>
+<td>Edge-AI</td>
+<td>5 done, 1 partial (2.6)</td>
+</tr>
+<tr>
+<td>FSR-Fusion and connectivity</td>
+<td>4 done, 1 planned (3.5)</td>
+</tr>
+<tr>
+<td>Cloud-UX</td>
+<td>7 done</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>2 done, 2 planned (7.3, 8.4)</td>
+</tr>
+<tr>
+<td>Power-Chassis and mechanical</td>
+<td>2 planned (8.1, 8.3)</td>
+</tr>
+</tbody>
+</table>
 <h3 id="51-systems-device-platform-session-machine-composition-49-h">5.1 Systems — device platform, session machine, composition (49 h)</h3>
 <table>
 <thead>
@@ -581,64 +616,10 @@
 </tr>
 </tbody>
 </table>
-<table>
-<thead>
-<tr>
-<th>Workstream</th>
-<th>Tasks</th>
-<th>Hours</th>
-<th>Status at this date</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Systems</td>
-<td>9</td>
-<td>49</td>
-<td>8 done, 1 planned (8.2)</td>
-</tr>
-<tr>
-<td>Edge-AI</td>
-<td>6</td>
-<td>33</td>
-<td>5 done, 1 partial (2.6)</td>
-</tr>
-<tr>
-<td>FSR-Fusion and connectivity</td>
-<td>5</td>
-<td>24</td>
-<td>4 done, 1 planned (3.5)</td>
-</tr>
-<tr>
-<td>Cloud-UX</td>
-<td>7</td>
-<td>38</td>
-<td>7 done</td>
-</tr>
-<tr>
-<td>Validation</td>
-<td>4</td>
-<td>28</td>
-<td>2 done, 2 planned (7.3, 8.4)</td>
-</tr>
-<tr>
-<td>Power-Chassis and mechanical</td>
-<td>2</td>
-<td>36</td>
-<td>2 planned (8.1, 8.3)</td>
-</tr>
-<tr>
-<td><strong>All streams</strong></td>
-<td><strong>33</strong></td>
-<td><strong>208</strong></td>
-<td>132 h delivered, 76 h planned</td>
-</tr>
-</tbody>
-</table>
 <p>Notes: the interface work (6.0) was not in the original breakdown; it was expected to be part of 1.0 and became its own package when the screens were rebuilt around five views. Tasks 2.6 and 3.5 are partial by decision: the servo is designed and not fitted, and force calibration is deferred during the Capstone II work that measures it.</p>
 <h2 id="6-schedule">6. Schedule</h2>
 <p><img alt="Figure 1 — schedule from October to April" src="figures/schedule_gantt.png" /></p>
-<p><em>Figure 1 — build tasks in blue, Capstone II tasks in red; the dashed line marks the end of the year.</em></p>
+<p><em>Figure 1 — critical-path tasks in dark blue, other build tasks in light blue, Capstone II in red; the dashed line marks the new year.</em></p>
 <p>Bars overlap because one developer interleaved the tasks: a bar's length is elapsed time, not effort, and the effort behind each package is the Hours column in Section 5. No two tasks were worked on at the same time by different people.</p>
 <p>The critical path is device platform → landmark capture and matching → session state machine → interface → validation. A slip in any of those delays the working window; composition, the caregiver path and the trained encoder could each have slipped a week without moving it.</p>
 <h2 id="7-deliverables-and-milestones">7. Deliverables and milestones</h2>
@@ -714,88 +695,8 @@
 </div>
 <div style="margin:0 0 16px;font-size:13px;color:#6b7280">Hours come from the work breakdown and assume a full course load with AI assistance: roughly 9 h a week through the fall term, and about 5 h a week in Capstone II alongside six courses.</div>
 
-<p><strong>Parts.</strong></p>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Estimate (CAD)</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Compute board, 4 GB</td>
-<td>100</td>
-<td>Purchased, in use</td>
-</tr>
-<tr>
-<td>Storage and cooling</td>
-<td>25</td>
-<td>Purchased, in use</td>
-</tr>
-<tr>
-<td>USB camera</td>
-<td>45</td>
-<td>Purchased, in use</td>
-</tr>
-<tr>
-<td>Worn-node controller</td>
-<td>8</td>
-<td>Purchased, in use</td>
-</tr>
-<tr>
-<td>Capacitive controller and electrode stock</td>
-<td>8</td>
-<td>Purchased, in use</td>
-</tr>
-<tr>
-<td>Force sensor</td>
-<td>12</td>
-<td>Purchased, in use</td>
-</tr>
-<tr>
-<td>Amplifier and speaker</td>
-<td>12</td>
-<td>Purchased, in use</td>
-</tr>
-<tr>
-<td>Enclosure, wiring, connectors</td>
-<td>35</td>
-<td>Partly used, node on a breadboard</td>
-</tr>
-<tr>
-<td>Parts spent</td>
-<td>245</td>
-<td></td>
-</tr>
-<tr>
-<td>Pan head with servo</td>
-<td>20</td>
-<td>Deferred</td>
-</tr>
-<tr>
-<td>Display module</td>
-<td>15</td>
-<td>Deferred</td>
-</tr>
-<tr>
-<td>Cell, protection and charge module</td>
-<td>20</td>
-<td>Deferred</td>
-</tr>
-<tr>
-<td>Portable supply</td>
-<td>40</td>
-<td>Deferred</td>
-</tr>
-<tr>
-<td>Parts deferred</td>
-<td>95</td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p><img alt="Figure 2 — parts by workstream" src="figures/cost_parts.png" /></p>
+<p><em>Figure 2 — parts spend by workstream; the paler segment is deferred to Capstone II.</em></p>
 <p><strong>Labour</strong>, at an assumed $40 an hour.</p>
 <table>
 <thead>
@@ -829,9 +730,90 @@
 </table>
 <p>The rate is a student cost rate and a planning assumption, not a market price. Parts figures are estimates from the opening list; the board and the camera are the only lines priced from an actual purchase. The parts total sits above the indicative $300 in the requirements for the same reason it did at the start: the portable supply and the enclosure.</p>
 <h2 id="9-resource-plan">9. Resource plan</h2>
-<p>One developer, working part time. Tools: a development machine, the board, the node, a camera, the repository and an editor. There are no other staff, no subcontractors and no rented equipment, so resource scheduling is the work breakdown itself. The only resource with a plan is the developer's time, costed in Section 8.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Resource</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>People</td>
+<td>Developer, one</td>
+<td>all work; hours in Section 8</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Compute board, 4 GB, with storage and cooling</td>
+<td>runs the application</td>
+</tr>
+<tr>
+<td></td>
+<td>USB camera</td>
+<td>frame capture</td>
+</tr>
+<tr>
+<td></td>
+<td>Worn node: ESP32, capacitive controller, electrode, force sensor</td>
+<td>touch and force input</td>
+</tr>
+<tr>
+<td></td>
+<td>Amplifier and speaker</td>
+<td>spoken output</td>
+</tr>
+<tr>
+<td></td>
+<td>Enclosure, wiring, connectors</td>
+<td>packaging; the node is on a breadboard today</td>
+</tr>
+<tr>
+<td></td>
+<td>Pan servo and display panel</td>
+<td>deferred to Capstone II (tasks 8.1, 8.2)</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Operating system and Python runtime</td>
+<td>platform</td>
+</tr>
+<tr>
+<td></td>
+<td>Qt (PySide6), OpenCV, MediaPipe, NumPy</td>
+<td>interface and vision</td>
+</tr>
+<tr>
+<td></td>
+<td>Piper voices</td>
+<td>on-device speech</td>
+</tr>
+<tr>
+<td></td>
+<td>Git repository and GitHub issues</td>
+<td>version control, task tracking</td>
+</tr>
+<tr>
+<td></td>
+<td>Editor and build scripts</td>
+<td>development</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>GitHub (private), caregiver dashboard host, Twilio for WhatsApp</td>
+<td>the only parts of the system that use a network</td>
+</tr>
+<tr>
+<td>Facilities</td>
+<td>Home workspace with multimeter and 5 V bench supply</td>
+<td>assembly and measurement</td>
+</tr>
+</tbody>
+</table>
+<p>There is one person, no subcontractor and no rented equipment, so the only resource that is scheduled is the developer's time — costed in Section 8. The hardware is itemised in Section 8 (parts) and the software versions in the build notes.</p>
 <h2 id="10-quality-plan">10. Quality plan</h2>
-<p><strong>Success criteria.</strong> The build is complete when the five screens open on the board, a patient can be registered and their vocabulary recorded, a tap signature opens the listening window, a gesture is spoken aloud and published to the dashboard and the phone, the automated suites and the acceptance run pass, and anything not built appears in Section 16 with a date in Capstone II.</p>
+<p><strong>Success criteria.</strong> The build is complete when the five screens open on the board, a patient can be registered and their vocabulary recorded, a tap signature opens the listening window, a gesture is spoken aloud and published to the dashboard and the phone, the automated suites and the acceptance run pass, and anything not built appears in <a href="#16-deferred-to-capstone-ii">Section 16</a> with a date in Capstone II.</p>
 <table>
 <thead>
 <tr>
@@ -844,12 +826,12 @@
 <tr>
 <td>Requirements</td>
 <td>Every mandatory requirement carries a verification method and an acceptance test</td>
-<td>Traceability matrix in the Specification</td>
+<td><a href="requirements.html#8-requirements-traceability-matrix">Traceability matrix</a> and <a href="requirements.html#9-verification-summary">verification summary</a> in the Specification</td>
 </tr>
 <tr>
 <td>Design</td>
 <td>Decisions recorded with the alternatives considered and the consequence accepted</td>
-<td><a href="design.html">Design Document</a>, Section 5</td>
+<td><a href="design.html#5-alternate-designs">Design Document, Section 5</a></td>
 </tr>
 <tr>
 <td>Code</td>
@@ -864,7 +846,7 @@
 <tr>
 <td>Definition of done</td>
 <td>Verified, or explicitly deferred with a reason</td>
-<td>Section 16 of this plan</td>
+<td><a href="#16-deferred-to-capstone-ii">Section 16</a> of this plan</td>
 </tr>
 </tbody>
 </table>
@@ -882,27 +864,27 @@
 <tr>
 <td>Physical</td>
 <td>The unit is closed: the camera and the worn node are the only parts a patient touches, and no USB port is exposed once the case is closed</td>
-<td>Design, Section 2; enclosure</td>
+<td><a href="design.html#2-high-level-design">Design, Section 2</a></td>
 </tr>
 <tr>
 <td>Identity</td>
 <td>The patient is identified by face against the enrolment image; no card, password or token is carried</td>
-<td>identity module; <span class="req" tabindex="0" data-req="FR-ID">FR-ID</span> tests</td>
+<td><a href="requirements.html#2-functional-requirements"><span class="req" tabindex="0" data-req="FR-ID">FR-ID</span> requirements</a></td>
 </tr>
 <tr>
 <td>Node link</td>
 <td>The node is paired to one board and holds no credentials, so a lost node cannot publish a request; a tap only opens a listening window, and the gesture is still matched against the patient's bank</td>
-<td>tactile module; <span class="req" tabindex="0" data-req="FR-TAC">FR-TAC</span> tests</td>
+<td><a href="requirements.html#2-functional-requirements"><span class="req" tabindex="0" data-req="FR-TAC">FR-TAC</span> requirements</a></td>
 </tr>
 <tr>
 <td>Data at rest</td>
 <td>Face image, signatures and recorded clips stay in the patient profile on the device; deleting the profile deletes all of it</td>
-<td>profiles module; Design, Section 4</td>
+<td><a href="design.html#4-data-design">Design, Section 4</a></td>
 </tr>
 <tr>
 <td>Data in transit</td>
 <td>Only the composed request leaves the device, over outbound HTTPS; no inbound port is opened; the record carries text, patient id, priority and time, and no image, embedding or audio</td>
-<td>cloud module; RR-04</td>
+<td><a href="requirements.html#7-regulatory-requirements">RR-04</a></td>
 </tr>
 <tr>
 <td>Accounts</td>
@@ -922,11 +904,12 @@
 <tr>
 <td>Next phase</td>
 <td>A fuller assessment — threat model, BLE pairing, key storage — is scheduled in Capstone II, task 8.4</td>
-<td>Section 5.5</td>
+<td><a href="#5-work-breakdown">task 8.4</a></td>
 </tr>
 </tbody>
 </table>
 <h2 id="12-risk-management">12. Risk management</h2>
+<p>The charter's register is carried forward in full, with the same mitigations, and marked where the plan adds a likelihood and impact or a new risk of its own.</p>
 <table>
 <thead>
 <tr>
@@ -934,44 +917,114 @@
 <th>Likelihood</th>
 <th>Impact</th>
 <th>Mitigation</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Servo jitter or a current spike disturbs the camera</td>
-<td>Medium</td>
-<td>Medium</td>
-<td>Separate 5 V rail, bulk capacitance at the servo, sweep limits</td>
-</tr>
-<tr>
-<td>Idle draw makes all-day operation impossible</td>
+<td>Standby draw makes all-day operation impossible</td>
 <td>High</td>
 <td>Medium</td>
-<td>Measure in January; fallback is a nightly charge and a stated operating model</td>
+<td>Measure in January; idle state caps the processor, releases the camera and blanks the display; fallback is a nightly charge with a stated operating model</td>
+<td>Charter, plan</td>
+</tr>
+<tr>
+<td>Loss of fail-safe behaviour after removing the microcontroller</td>
+<td>Low</td>
+<td>High</td>
+<td>Hardware watchdog, service supervision, an externally accessible power cycle; recovery time measured and recorded as residual risk</td>
+<td>Charter</td>
+</tr>
+<tr>
+<td>Reduced security posture of a general-purpose operating system</td>
+<td>Medium</td>
+<td>High</td>
+<td>Dedicated account, restricted remote access, host firewall, automatic updates, read-only root where practical</td>
+<td>Charter</td>
+</tr>
+<tr>
+<td>Worn node battery safety and life</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Protected cell with a charge module, low event-driven duty cycle, measured sleep current, documented charging procedure</td>
+<td>Charter</td>
+</tr>
+<tr>
+<td>Force sensing is imprecise; light taps read zero</td>
+<td>High</td>
+<td>Medium</td>
+<td>Grade into calibrated bands rather than measuring; per-patient calibration; rise-dwell-release; priority may escalate but never create a request</td>
+<td>Charter, plan</td>
+</tr>
+<tr>
+<td>Capacitive detection affected by electrode size, wiring or clothing</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Oversized electrode, short screened wiring, touch and release tested at bring-up</td>
+<td>Charter</td>
+</tr>
+<tr>
+<td>Camera cable or supply rail fault after packaging; servo jitter</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Separate 5 V rail with bulk capacitance at the servo, cable retention, sweep limits, a bring-up check that exercises camera and servo together</td>
+<td>Charter, plan</td>
+</tr>
+<tr>
+<td>Gesture detected at the near or far end of the expected distance</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Normalisation retained, wide-angle framing, test at both extremes</td>
+<td>Charter</td>
+</tr>
+<tr>
+<td>Hardware lead time</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Order from the list at the start, substitute the supply or the enclosure, continue bench work while parts are outstanding</td>
+<td>Charter, plan</td>
+</tr>
+<tr>
+<td>Hosting cold starts on a free tier</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Warm the dashboard before the demonstration; record the hosting limits</td>
+<td>Charter</td>
+</tr>
+<tr>
+<td>Scope creep into Capstone II</td>
+<td>Medium</td>
+<td>High</td>
+<td>Explicit out-of-scope list; a scope change needs a recorded decision; a parking list for ideas</td>
+<td>Charter</td>
+</tr>
+<tr>
+<td>Premature extension of the vocabulary library</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Start from the three inherited slots; grow only after the composition path is proven</td>
+<td>Charter</td>
+</tr>
+<tr>
+<td>Spoken output not understood by the intended listeners</td>
+<td>Low</td>
+<td>High</td>
+<td>Phrase library reviewed with a listener; four-band volume scale; consistent sentence structure</td>
+<td>Charter</td>
 </tr>
 <tr>
 <td>Panel and unattended start expand to fill February</td>
 <td>Medium</td>
 <td>High</td>
 <td>Panel shows four states and nothing else; no new interaction</td>
-</tr>
-<tr>
-<td>Force sensor cannot grade light taps</td>
-<td>Medium</td>
-<td>Medium</td>
-<td>Capacitive channel stays the detector, priority declared coarse</td>
+<td>Plan</td>
 </tr>
 <tr>
 <td>Turn-on signature a patient cannot produce</td>
 <td>Medium</td>
 <td>Medium</td>
-<td>One-patient operation remains the fallback, limit stated</td>
-</tr>
-<tr>
-<td>Parts arrive late</td>
-<td>Medium</td>
-<td>Medium</td>
-<td>Order from the list at the start; substitution options for the supply and the enclosure</td>
+<td>One-patient operation remains the fallback; the limit is stated</td>
+<td>Plan</td>
 </tr>
 </tbody>
 </table>
@@ -1057,8 +1110,8 @@
 <p>Two items are incomplete rather than deferred: force calibration, where light presses still read zero on many attempts, and the per-patient turn-on signature, which is designed and not implemented.</p>
 <h2 id="17-unattended-operation-and-power">17. Unattended operation and power</h2>
 <p>The device cannot be off when a patient wants it, and the board is a full computer running an operating system. Three constraints shape the answer. The board has to stay awake to hear the node, because the Bluetooth radio is on the board and a suspended board has no radio. Most of the power goes to the processor and the camera, not the radio. And the patient needs evidence that the device is listening, which is why the status panel and the power design are one problem.</p>
-<p><img alt="Figure 2 — power states of an unattended device" src="figures/power_states.png" /></p>
-<p><em>Figure 2 — the device never sleeps, the camera does: power-on puts it in Idle, a tap signature wakes the camera for one session, and the session ends back in Idle. Battery capacity follows from the idle draw plus the duty cycle of a session.</em></p>
+<p><img alt="Figure 3 — power states of an unattended device" src="figures/power_states.png" /></p>
+<p><em>Figure 3 — the device never sleeps, the camera does: power-on puts it in Idle, a tap signature wakes the camera for one session, and the session ends back in Idle. Battery capacity follows from the idle draw plus the duty cycle of a session.</em></p>
 <p>A second option is worth measuring alongside it: a small controller of the node's class holding the radio while the board powers down until a session begins. That costs less power and more complexity, and the January measurement decides between the two.</p>
 <h2 id="18-assumptions-and-constraints">18. Assumptions and constraints</h2>
 <table>
