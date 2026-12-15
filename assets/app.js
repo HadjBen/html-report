@@ -65,14 +65,12 @@
   document.addEventListener('focusout', schedule);
   window.addEventListener('scroll', function () { if (!tip.matches(':hover')) schedule(); }, {passive:true});
 
-  // collapsible groups
+  // clicking a section with subsections toggles them; the arrow follows the state
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.tocbtn');
-    if (!b) return;
-    var g = b.closest('.tocgroup');
-    var collapsed = g.classList.toggle('collapsed');
-    b.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-    b.innerHTML = collapsed ? '&#9656;' : '&#9662;';
+    var a = e.target.closest && e.target.closest('.tocside a[data-toggle]');
+    if (!a) return;
+    var g = a.closest('.tocgroup');
+    if (g) g.classList.toggle('collapsed');
   });
 
   // underline the section the reader is in

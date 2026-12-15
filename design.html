@@ -16,7 +16,7 @@
   <a href="plan.html">Plan</a></nav>
 </div></div>
 <div class="layout">
-<aside class="tocside"><div class="tocgroup"><div class="tocrow"><a href="#1-architecture" data-sec="1-architecture" title="1. Architecture">1. Architecture</a><button class="tocbtn" type="button" aria-expanded="true" aria-label="Collapse section">&#9662;</button></div><div class="tocsub"><a href="#11-style" data-sec="11-style" title="1.1 Style">1.1 Style</a><a href="#12-component-view" data-sec="12-component-view" title="1.2 Component view">1.2 Component view</a><a href="#13-runtime-structure" data-sec="13-runtime-structure" title="1.3 Runtime structure">1.3 Runtime structure</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#2-high-level-design" data-sec="2-high-level-design" title="2. High-level design">2. High-level design</a><button class="tocbtn" type="button" aria-expanded="true" aria-label="Collapse section">&#9662;</button></div><div class="tocsub"><a href="#21-interaction" data-sec="21-interaction" title="2.1 Interaction">2.1 Interaction</a><a href="#22-session-state-model" data-sec="22-session-state-model" title="2.2 Session state model">2.2 Session state model</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#3-class-model" data-sec="3-class-model" title="3. Class model">3. Class model</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#4-data-design" data-sec="4-data-design" title="4. Data design">4. Data design</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#5-alternate-designs" data-sec="5-alternate-designs" title="5. Alternate designs">5. Alternate designs</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#6-human-interface-design" data-sec="6-human-interface-design" title="6. Human interface design">6. Human interface design</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#7-low-level-design" data-sec="7-low-level-design" title="7. Low-level design">7. Low-level design</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#8-traceability" data-sec="8-traceability" title="8. Traceability">8. Traceability</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#9-what-this-design-does-not-cover" data-sec="9-what-this-design-does-not-cover" title="9. What this design does not cover">9. What this design does not cover</a></div></div></aside>
+<aside class="tocside"><div class="tocgroup"><div class="tocrow"><a href="#1-architecture" data-sec="1-architecture" title="1. Architecture" data-toggle="1">1. Architecture<span class="arw">&#9662;</span></a></div><div class="tocsub"><a href="#11-style" data-sec="11-style" title="1.1 Style">1.1 Style</a><a href="#12-component-view" data-sec="12-component-view" title="1.2 Component view">1.2 Component view</a><a href="#13-runtime-structure" data-sec="13-runtime-structure" title="1.3 Runtime structure">1.3 Runtime structure</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#2-high-level-design" data-sec="2-high-level-design" title="2. High-level design" data-toggle="1">2. High-level design<span class="arw">&#9662;</span></a></div><div class="tocsub"><a href="#21-interaction" data-sec="21-interaction" title="2.1 Interaction">2.1 Interaction</a><a href="#22-session-state-model" data-sec="22-session-state-model" title="2.2 Session state model">2.2 Session state model</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#3-class-model" data-sec="3-class-model" title="3. Class model">3. Class model</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#4-data-design" data-sec="4-data-design" title="4. Data design">4. Data design</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#5-alternate-designs" data-sec="5-alternate-designs" title="5. Alternate designs">5. Alternate designs</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#6-human-interface-design" data-sec="6-human-interface-design" title="6. Human interface design">6. Human interface design</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#7-low-level-design" data-sec="7-low-level-design" title="7. Low-level design">7. Low-level design</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#8-traceability" data-sec="8-traceability" title="8. Traceability">8. Traceability</a></div></div><div class="tocgroup"><div class="tocrow"><a href="#9-what-this-design-does-not-cover" data-sec="9-what-this-design-does-not-cover" title="9. What this design does not cover">9. What this design does not cover</a></div></div></aside>
 <main>
 <h1 id="software-design-document-gesturevoice-20">Software Design Document — GestureVoice 2.0</h1>
 <table>
@@ -43,7 +43,7 @@
 </table>
 <p><strong>Related documents:</strong> Requirements are specified in the <a href="requirements.html">Requirements Specification</a>, where the identifiers FR, NFR, TR, BR, UR and RR are defined. Purpose, objectives and scope are in the <a href="charter.html">Project Charter</a>; the architectural model was first presented in the <a href="prototyping.html">Prototyping Models</a>; schedule and cost are in the <a href="plan.html">Project Plan</a>. This document describes how the delivered system is constructed.</p>
 <hr />
-<h2 id="1-architecture">1. Architecture</h2>
+<section class="card-sec"><h2 id="1-architecture">1. Architecture</h2>
 <h3 id="11-style">1.1 Style</h3>
 <p>The device is a layered, ports-and-adapters architecture inside one process. There is one deployable unit, but it is not monolithic in structure: every responsibility sits in its own layer, every external device is behind a port, and dependencies point in one direction only, from the outside in.</p>
 <p>Four layers are defined, and the dependency rule is the core design constraint:</p>
@@ -127,8 +127,7 @@
 </tr>
 </tbody>
 </table>
-<p>State is shared only through the core: the capture thread publishes an immutable frame reference; the Qt thread reads a snapshot of the session; the speech thread is fed work through a queue. The speech worker exists because phrases and short bites arrived out of order when two paths played them independently. One queue in gesture order is a design decision, recorded in §5.</p>
-<h2 id="2-high-level-design">2. High-level design</h2>
+<p>State is shared only through the core: the capture thread publishes an immutable frame reference; the Qt thread reads a snapshot of the session; the speech thread is fed work through a queue. The speech worker exists because phrases and short bites arrived out of order when two paths played them independently. One queue in gesture order is a design decision, recorded in §5.</p></section><section class="card-sec"><h2 id="2-high-level-design">2. High-level design</h2>
 <p>Each component is described by its responsibility, its input, its output and the components it collaborates with.</p>
 <p><strong>Camera:</strong> Owns the video source and the frame clock. <code>read_frame</code> returns the newest frame and discards those the engine has not consumed; <code>flush_buffer</code> clears stale frames before a decision so an old image is never paired with a current reading; <code>set_zoom</code> implements the digital crop with the crop centre held. Input: device index, file or still image. Output: a frame. Collaborates with <code>landmarks</code> and <code>states</code> (which opens and closes the camera for the window).</p>
 <p><strong>Head:</strong> Drives the pan servo. <code>centre</code>, <code>set_angle</code>, <code>sweep(lo, hi, step, dwell)</code> and <code>settle</code>. Angles are clamped to 15°–165° and the sweep reverses at each end, so the camera cable cannot wind. Three adapters — GPIO, simulated, none — selected at start-up. It is not fitted in Capstone I; the simulated adapter is what the tests exercise.</p>
@@ -153,12 +152,10 @@
 <h3 id="22-session-state-model">2.2 Session state model</h3>
 <p><img alt="Figure 3 — state machine of the session" src="figures/design_states.png" /></p>
 <p><em>Figure 3 — states of one session. Every transition out of Idle is initiated by the node; every other transition is driven by time, a match or an error.</em></p>
-<p>The machine has nine states and no path that waits indefinitely: every waiting state carries a deadline, and the session ends on timeout whether or not the patient acts. <code>Grading</code> and <code>Composing</code> are separate because the first collects evidence (force over five seconds) and the second applies rules (destination, escalate-only) — separating them is what allows the rule to be tested without hardware.</p>
-<h2 id="3-class-model">3. Class model</h2>
+<p>The machine has nine states and no path that waits indefinitely: every waiting state carries a deadline, and the session ends on timeout whether or not the patient acts. <code>Grading</code> and <code>Composing</code> are separate because the first collects evidence (force over five seconds) and the second applies rules (destination, escalate-only) — separating them is what allows the rule to be tested without hardware.</p></section><section class="card-sec"><h2 id="3-class-model">3. Class model</h2>
 <p><img alt="Figure 4 — class diagram of the core" src="figures/design_classes.png" /></p>
 <p><em>Figure 4 — the classes that carry state, and the associations between them. Arrows with an open head are uses; the diamond marks composition.</em></p>
-<p>The model is deliberately shallow. <code>SessionState</code> is the only object that knows the clock and the phase; <code>Composer</code> is stateless apart from policy; <code>Tactile</code> and <code>Activation</code> sit on the input path and hold no session state. <code>Profiles</code> composes <code>Bank</code>: a bank cannot exist without an owner, and deleting the owner deletes the banks. <code>Camera</code>, <code>Landmarks</code> and <code>Matcher</code> are dependencies in the use direction only; none of them stores a reference back into the session, which is what keeps the dependency arrows pointing inward.</p>
-<h2 id="4-data-design">4. Data design</h2>
+<p>The model is deliberately shallow. <code>SessionState</code> is the only object that knows the clock and the phase; <code>Composer</code> is stateless apart from policy; <code>Tactile</code> and <code>Activation</code> sit on the input path and hold no session state. <code>Profiles</code> composes <code>Bank</code>: a bank cannot exist without an owner, and deleting the owner deletes the banks. <code>Camera</code>, <code>Landmarks</code> and <code>Matcher</code> are dependencies in the use direction only; none of them stores a reference back into the session, which is what keeps the dependency arrows pointing inward.</p></section><section class="card-sec"><h2 id="4-data-design">4. Data design</h2>
 <p>All persistent state is one directory per patient, under <code>device/profiles/&lt;patient&gt;/</code>:</p>
 <pre><code class="language-text">profiles/&lt;patient&gt;/
     gestures.json      signatures by mode and slot, with name, sentence or clip, band
@@ -194,8 +191,7 @@
 </tbody>
 </table>
 <p>The published request carries no image, embedding or video. No egress is a property of this record, as required by RR-04.</p>
-<p><strong>Wireless event, 8 bytes:</strong> event_id u8, event_type u8, tap_count u8, duration_ms u16, band u8, battery_pct u8. Fixed width, so a notification is one packet and cannot be split by the stack.</p>
-<h2 id="5-alternate-designs">5. Alternate designs</h2>
+<p><strong>Wireless event, 8 bytes:</strong> event_id u8, event_type u8, tap_count u8, duration_ms u16, band u8, battery_pct u8. Fixed width, so a notification is one packet and cannot be split by the stack.</p></section><section class="card-sec"><h2 id="5-alternate-designs">5. Alternate designs</h2>
 <p>Four architectures were considered for the same requirements. Each was scored 1 to 5 against six criteria, weighted before scoring, and the totals were compared. Scores are argued in the prose below the table rather than left as numbers.</p>
 <table>
 <thead>
@@ -271,8 +267,7 @@
 <p><em>B</em> is functionally equivalent but pays for two extra boards in cost, power and assembly, and requires a second protocol between them. It scored 3.45 and was rejected on the same requirements it satisfies.</p>
 <p><em>C</em> fails the two heaviest criteria by construction: recognition in the cloud needs a network and a round trip, and it moves images off the device. 2.40, rejected.</p>
 <p><em>D</em> is the closest competitor at 4.00 and the most interesting: the same modularity, enforced by process boundaries rather than by interfaces. It lost on simplicity — four processes to start, supervise and debug on a device that has to run unattended. The interfaces in §1.1 capture most of what D offers without that cost; had the device needed to survive the failure of one component, D would have won.</p>
-<p>The weights reflect the requirements, not the outcome: offline operation and privacy are mandatory (<code><span class="req" tabindex="0" data-req="NFR-PORT">NFR-PORT</span></code>, <code>RR-04</code>), latency is the patient experience, cost and power are constrained by a student budget. If simplicity were weighted double, D would overtake A; that sensitivity is the reason the choice is recorded with its weights rather than as a bare preference.</p>
-<h2 id="6-human-interface-design">6. Human interface design</h2>
+<p>The weights reflect the requirements, not the outcome: offline operation and privacy are mandatory (<code><span class="req" tabindex="0" data-req="NFR-PORT">NFR-PORT</span></code>, <code>RR-04</code>), latency is the patient experience, cost and power are constrained by a student budget. If simplicity were weighted double, D would overtake A; that sensitivity is the reason the choice is recorded with its weights rather than as a bare preference.</p></section><section class="card-sec"><h2 id="6-human-interface-design">6. Human interface design</h2>
 <p>Five screens, mouse only. The screen is a commissioning surface: in normal use the device is unattended and nobody looks at it.</p>
 <table>
 <thead>
@@ -310,8 +305,7 @@
 </tr>
 </tbody>
 </table>
-<p>Controls outline on hover; there is no cursor sprite and no hover box over anything that is not a control. Colour is not the only carrier of state: every state is written in words as well as coloured.</p>
-<h2 id="7-low-level-design">7. Low-level design</h2>
+<p>Controls outline on hover; there is no cursor sprite and no hover box over anything that is not a control. Colour is not the only carrier of state: every state is written in words as well as coloured.</p></section><section class="card-sec"><h2 id="7-low-level-design">7. Low-level design</h2>
 <table>
 <thead>
 <tr>
@@ -398,8 +392,7 @@
 </tr>
 </tbody>
 </table>
-<p>Two recognition methods share the matcher interface: the geometric one described above, which needs no model file, and a trained encoder exported to NumPy weights (<code>models/*.npz</code>), selectable per column on the Models screen. Both return the same <code>Match</code> record, which is why composition, speech and publication did not change when the second was added.</p>
-<h2 id="8-traceability">8. Traceability</h2>
+<p>Two recognition methods share the matcher interface: the geometric one described above, which needs no model file, and a trained encoder exported to NumPy weights (<code>models/*.npz</code>), selectable per column on the Models screen. Both return the same <code>Match</code> record, which is why composition, speech and publication did not change when the second was added.</p></section><section class="card-sec"><h2 id="8-traceability">8. Traceability</h2>
 <table>
 <thead>
 <tr>
@@ -457,14 +450,13 @@
 <td>§4 published record carries text only</td>
 </tr>
 </tbody>
-</table>
-<h2 id="9-what-this-design-does-not-cover">9. What this design does not cover</h2>
+</table></section><section class="card-sec"><h2 id="9-what-this-design-does-not-cover">9. What this design does not cover</h2>
 <ul>
 <li>Pan hardware: <code>head</code> is complete against a simulated adapter; servo, bracket and 5 V rail are Capstone II.</li>
 <li>Status display: the screen is the status surface; a panel on the case is Capstone II.</li>
 <li>Power design: the two-rail arrangement is specified in the plan; sizing and wake behaviour are Capstone II.</li>
 <li>The hosted dashboard: unchanged in function and outside this document.</li>
-</ul>
+</ul></section>
 <div class="pager"><a href="requirements.html">&larr; Requirements</a><a href="plan.html">Plan &rarr;</a></div>
 <div class="footer">GestureVoice 2.0 — Hadj Benseddik, 151483237. Capstone I, SED700.</div>
 </main>
