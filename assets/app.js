@@ -65,6 +65,16 @@
   document.addEventListener('focusout', schedule);
   window.addEventListener('scroll', function () { if (!tip.matches(':hover')) schedule(); }, {passive:true});
 
+  // collapsible groups
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.tocbtn');
+    if (!b) return;
+    var g = b.closest('.tocgroup');
+    var collapsed = g.classList.toggle('collapsed');
+    b.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    b.innerHTML = collapsed ? '&#9656;' : '&#9662;';
+  });
+
   // underline the section the reader is in
   var links = Array.prototype.slice.call(document.querySelectorAll('.tocside a'));
   var heads = links.map(function (a) { return document.getElementById(a.getAttribute('data-sec')); });
