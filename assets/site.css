@@ -69,9 +69,10 @@ blockquote { margin:0 0 14px; padding:4px 16px; border-left:3px solid var(--acce
          border-top:1px solid var(--line); font-size:14px; }
 .pager a { font-weight:550; }
 .req { border-bottom:1px dotted #2563eb; cursor:help; white-space:nowrap; }
+.task { border-bottom:1px dotted #059669; cursor:help; white-space:nowrap; }
 #reqtip { position:absolute; z-index:100; display:none; max-width:440px; max-height:70vh; overflow:auto;
           background:#ffffff; color:#111827; border:1px solid #d1d5db; border-radius:10px;
-          box-shadow:0 14px 40px rgba(17,24,39,.18); padding:12px 14px; font-size:13.5px; line-height:1.45; }
+          box-shadow:0 14px 40px rgba(17,24,39,.18); padding:12px 14px; font-size:13.5px; line-height:1.45; user-select:text; cursor:text; }
 #reqtip h6 { margin:0 0 6px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
 #reqtip .item { margin:0 0 8px; }
 #reqtip .item b { font-family:ui-monospace,Consolas,monospace; font-weight:600; color:var(--accent); margin-right:6px; }
