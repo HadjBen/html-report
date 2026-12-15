@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charter — GestureVoice 2.0</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="top"><div class="inner">
+  <a class="brand" href="index.html">GestureVoice 2.0</a>
+  <nav><a href="charter.html" class="on">Charter</a>
+  <a href="prototyping.html">Prototyping</a>
+  <a href="requirements.html">Requirements</a>
+  <a href="design.html">Design</a>
+  <a href="plan.html">Plan</a>
+  <a href="demo.html">Demo script</a>
+  <a href="acceptance.html">Acceptance results</a>
+  <a href="srs.html">Requirements register</a>
+  <a href="architecture.html">Architecture</a>
+  <a href="status.html">Status</a>
+  <a href="traceability.html">Traceability</a></nav>
+</div></div>
+<main>
+<h1 id="project-charter-gesturevoice-20-capstone-i">Project Charter — GestureVoice 2.0 (Capstone I)</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Document ID</strong></td>
+<td>GV2-CHARTER-C1</td>
+</tr>
+<tr>
+<td><strong>Course</strong></td>
+<td>SED700 — Capstone I</td>
+</tr>
+<tr>
+<td><strong>Due</strong></td>
+<td>Sunday, October 4, 2026 (5%)</td>
+</tr>
+<tr>
+<td><strong>Based on</strong></td>
+<td>Week 2 Project Charter template</td>
+</tr>
+<tr>
+<td><strong>Sources</strong></td>
+<td>Capstone Proposal Draft (Part A); requirements baseline; market analysis; regulatory stance; system architecture</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>2.9.3</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Draft for advisor sign-off</td>
+</tr>
+<tr>
+<td><strong>Prepared by</strong></td>
+<td>Hadj Benseddik (Student ID 151483237)</td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>2026-10-04</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#a-general-information">A. General Information</a></li>
+<li><a href="#problem-and-purpose">Problem and purpose</a></li>
+<li><a href="#b-project-objective">B. Project Objective</a></li>
+<li><a href="#value-of-this-capstone">Value of this Capstone</a></li>
+<li><a href="#specific-objectives">Specific objectives</a></li>
+<li><a href="#recognition-method-and-its-successor">Recognition method and its successor</a></li>
+<li><a href="#product-staging-and-hardware-path">Product staging and hardware path</a></li>
+<li><a href="#design-illustrations">Design illustrations</a></li>
+<li><a href="#deliverables-success-measures-and-impact">Deliverables, success measures and impact</a></li>
+<li><a href="#c-project-scope">C. Project Scope</a></li>
+<li><a href="#in-scope">In scope</a></li>
+<li><a href="#out-of-scope">Out of scope</a></li>
+<li><a href="#d-project-milestones">D. Project Milestones</a></li>
+<li><a href="#e-roles-and-responsibilities">E. Roles and Responsibilities</a></li>
+<li><a href="#f-resources-and-constraints">F. Resources and Constraints</a></li>
+<li><a href="#g-high-level-risks-and-mitigations">G. High-Level Risks and Mitigations</a></li>
+<li><a href="#h-alternative-solutions-considered">H. Alternative Solutions Considered</a></li>
+<li><a href="#i-signatures">I. Signatures</a></li>
+</ul>
+<hr />
+<h2 id="a-general-information">A. General Information</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project title</strong></td>
+<td>GestureVoice 2.0 — Dedicated Assistive Communication Device</td>
+</tr>
+<tr>
+<td><strong>Brief description</strong></td>
+<td>Capstone I converts a laptop-tethered assistive alert prototype into a standalone, self-powered communication device that one person carries and another sits in front of. Vision computation moves onto the device, the device is built on a single computer board instead of three, activation moves from a motion sensor to a tactile control worn by the patient, and the patient's vocabulary expands from optical gestures alone to a composition of gesture, tap pattern and applied pressure.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="problem-and-purpose">Problem and purpose</h3>
+<p>People who have lost speech and most voluntary motor control, while retaining full comprehension, cannot express needs without assistance. They cannot use speech, a touchscreen, a keyboard or a joystick. Their caregivers consequently infer intent by offering options aloud and watching for a response, repeated many times a day. Up to 53.9 percent of mechanically ventilated intensive care patients require assistance with communication, more than 100,000 Canadians live with aphasia, and approximately 4.1 to 4.8 million Canadians report a communication disability.</p>
+<p>The design target is the most constrained capability profile, not the average case. The device is intended for a patient with no functional speech and minimal reliable voluntary movement, who can produce a single deliberate finger contact and a slow facial change, and who cannot reach, aim, grip or position equipment unaided. Fixing that as the target shapes the design directly: the tactile control is fitted by a caregiver rather than positioned by the patient, the camera acquires the patient without the patient cooperating, and the vocabulary is composed from the smallest set of movements a patient can make deliberately. A patient with more capability is served with margin by the same device, whereas designing for a less constrained user would leave the patients with the greatest need outside the product.</p>
+<p>GestureVoice provides an intentional channel from whatever voluntary motion a patient can perform controllably and consciously. In the most constrained case that motion is a single finger tap and a slow facial movement. Camera-tracked gestures and a worn tactile control become discrete caregiver alerts or spoken phrases. The product idea is a vocabulary the patient teaches themselves, rather than a gesture set a clinician programmes, so that limited motor ability still maps to a rich set of needs.</p>
+<p>Two properties distinguish the product from the available alternatives, and both are design constraints rather than aspirations. First, the tactile control is worn on the patient, so the device does not have to be reached, aimed or repositioned when the patient is moved between a wheelchair, a couch and a bed. Second, video is processed on the device and never transmitted, which addresses the principal objection to camera-based systems in care settings.</p>
+<p>Privacy is therefore part of the purpose. Only the composed message and its metadata leave the device.</p>
+<p>This Capstone continues a prior SEP600 prototype and is the first iteration toward a product. The limits of that system are summarised in Section B, which also states the staging path.</p>
+<hr />
+<h2 id="b-project-objective">B. Project Objective</h2>
+<h3 id="value-of-this-capstone">Value of this Capstone</h3>
+<p>Last term's demonstration proved the concept: an assistive alert reached a caregiver. It also established its limits. Compute ran on a laptop, so the system required a general-purpose computer to be present. The caregiver dashboard required a shared local network. Activation depended on a motion sensor, so the camera ran for anyone who entered the room and, once running, did not stop until an explicit reset. The tactile input did not exist. Three separate boards plus a sensor shield were required to deliver a display, two buttons, audio and a network connection.</p>
+<p>Capstone I addresses each of those limits and settles the architecture that Capstone II will build on. The result is a device that is standalone, portable, patient-activated, quieter about the patient's data, and capable of a larger vocabulary from a smaller movement.</p>
+<h3 id="specific-objectives">Specific objectives</h3>
+<ol>
+<li>
+<p>Consolidate the system onto a single compute board. Port the vision pipeline to a headless Raspberry Pi 5 and retire the microcontroller and the Wi-Fi module, retaining the microcontroller role in the worn tactile node where event-driven sensing and microamp standby are required. Record the capabilities given up by that consolidation and the mitigation for each.</p>
+</li>
+<li>
+<p>Make the device standalone. No external computer, no shared network and no cable in the operating path. The device captures frames, recognises gestures, composes the message and publishes it.</p>
+</li>
+<li>
+<p>Move activation to the patient. Replace the motion sensor, the ultrasonic ranger and its sweep with a tactile control worn on the wrist. The camera operates only during a session the patient started, and every session ends by timeout, by cancellation or by acknowledgement.</p>
+</li>
+<li>
+<p>Expand the patient's vocabulary by composition. Combine a visual or facial gesture with a tap pattern and an applied-pressure band so that a single gesture can encode several distinct meanings. Demonstrate a documented per-patient mapping as proof of concept, with the gesture-only path retained as a fallback.</p>
+</li>
+<li>
+<p>Add spoken output. Where the available products alert a caregiver, this device also speaks a phrase aloud, so that a patient can address the person in front of them as well as a remote caregiver. Two destination modes are supported: a local speech mode and a published alert mode.</p>
+</li>
+<li>
+<p>Package the device and the worn node with a battery system, an enclosure and a defined mounting interface, meeting runtime and temperature targets.</p>
+</li>
+<li>
+<p>Deliver the SED700 document set traced to the requirements baseline, and demonstrate the end-to-end path.</p>
+</li>
+</ol>
+<h3 id="recognition-method-and-its-successor">Recognition method and its successor</h3>
+<p>Recognition in Capstone I uses the same decision-making method as the prior prototype. Landmarks are extracted for the hand, the body pose and the face, then normalised so that a gesture performed at one distance matches the same gesture performed at another. The live signature is compared against the patient's stored examples and the closest match is taken, provided it falls inside a threshold set per mode, with joint weights applied in the pose mode. The method is deterministic, needs only a handful of recorded examples from a patient, and can be inspected when it goes wrong, which matters for a device that may raise a caregiver alert.</p>
+<p>It is a measure of similarity rather than a learned judgement, and it is the component a learned model is intended to replace. That model is being trained as project work in a concurrent computer vision course this term, separately from Capstone I. Capstone I retains the existing matcher and freezes the normalisation specification, so that a learned comparison can be substituted later without changing the stage in front of it. Integration of the learned model is a Capstone II increment. Recognition is therefore the one part of the system whose algorithm is deliberately held constant while its platform changes.</p>
+<h3 id="product-staging-and-hardware-path">Product staging and hardware path</h3>
+<p>The prototype is deliberately built on development hardware, and the document set states the production path so that the prototype is not mistaken for the product.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Hardware</th>
+<th>Purpose</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Laptop, microcontroller, Wi-Fi module</td>
+<td>Prove the concept</td>
+<td>Completed (SEP600)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Raspberry Pi 5 development board, single board</td>
+<td>Engineering prototype; establish the architecture, the interaction protocol and the software</td>
+<td>Capstone I and II</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Raspberry Pi Compute Module 5 on a custom carrier board</td>
+<td>Production form factor; only the required interfaces</td>
+<td>After Capstone II</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Application-specific board</td>
+<td>Volume manufacture</td>
+<td>Only if volume justifies it</td>
+</tr>
+</tbody>
+</table>
+<p>The application software is intended to transfer from Stage 2 to Stage 3 without modification, because it interacts with the operating system rather than with board-level hardware. The interfaces that must be preserved across that transition are identified in the system architecture document.</p>
+<p>A development board is not a product. The consolidation onto one board is what makes the production form factor reachable; the carrier board is where the remaining size, cost and power reductions are realised.</p>
+<h3 id="design-illustrations">Design illustrations</h3>
+<p>The figures below are concept illustrations generated from the written design description. They communicate the intended physical form and are not engineering drawings; dimensions, tolerances and part selection are established in the design package.</p>
+<p><img alt="Standalone device concept" src="../../assets/figures/figure_device_concept.jpg" /></p>
+<p><em>Figure 1. Standalone device concept. A light 3D-printed enclosure carrying the compute board, a camera head on a panning base, a colour display showing device state and a speaker, with a clamp plate on the underside forming the mounting interface.</em></p>
+<p><img alt="Mounting concept" src="../../assets/figures/figure_mount_concept.jpg" /></p>
+<p><em>Figure 2. Mounting concept. The device carried on an articulated arm attached to a wheelchair, so that it can be aimed at the patient rather than reached, held or positioned by the patient.</em></p>
+<p><img alt="Worn tactile node concept" src="../../assets/figures/figure_worn_node_concept.jpg" /></p>
+<p><em>Figure 3. Worn tactile node concept. A caregiver-fitted wrist cuff carrying the controller, radio and cell; flat cables routing over the back of the hand to a ring on the index finger; and a rigid backing plate locating the sensing pad under the finger. The cuff and the fingertip pad are fitted as one piece, which is what allows a caregiver to don it on a patient who cannot assist.</em></p>
+<h3 id="deliverables-success-measures-and-impact">Deliverables, success measures and impact</h3>
+<p>Each deliverable below states what it is, the measure that decides whether it succeeded, and what it changes in the system.</p>
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>What it is</th>
+<th>How success is measured</th>
+<th>What it affects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standalone edge device</td>
+<td>Headless service performing capture, recognition, composition and publication</td>
+<td>One board, headless, with no external computer in the operating path; at least 720p capture; at least 10 fps sustained, with 15 fps or more as a stretch target</td>
+<td>Vision compute leaves the laptop and the room: the vision application, the deployment model and the camera placement concept. The microcontroller and the Wi-Fi module are retired, taking two firmware baselines, an inter-board protocol and a second power rail with them</td>
+</tr>
+<tr>
+<td>Worn tactile node</td>
+<td>Microcontroller, capacitive detection, force sensing, battery, wireless link and enclosure, fitted by a caregiver</td>
+<td>Activation by the worn node with no motion or proximity sensing; intentional contact distinguished from incidental contact, with debounce and per-patient calibration documented</td>
+<td>The microcontroller role relocates to the patient as the sensing node: a new firmware target, a new battery and enclosure, and a patient-facing donning procedure</td>
+</tr>
+<tr>
+<td>Vocabulary composition</td>
+<td>Gesture, tap pattern and pressure band composed into a request carrying a destination and a priority; per-patient mapping and calibration</td>
+<td>At least three distinct request meanings from one optical gesture combined with tap and pressure patterns, with the mapping documented; three calibrated pressure bands per patient, where priority can escalate but never create a request</td>
+<td>The matcher, the composition layer, per-patient mapping and calibration, and how a caregiver reads a request and its priority</td>
+</tr>
+<tr>
+<td>Speech output</td>
+<td>Phrase library in the patient's preferred language, with on-device synthesis for composed text</td>
+<td>Audible phrase output at conversational volume, with the library present in the patient's preferred language and synthesis covering composed text</td>
+<td>The audio path moves to a digital amplifier, and the phrase library and language selection become product content</td>
+</tr>
+<tr>
+<td>Caregiver path</td>
+<td>Publicly hosted dashboard and messaging, published directly from the device</td>
+<td>Public HTTPS hosting, not a local-network-only process; acknowledgement and cancellation performed from the dashboard</td>
+<td>Caregiver viewing no longer depends on a shared network: publication moves into the device application, and the dashboard becomes the only acknowledgement path</td>
+</tr>
+<tr>
+<td>Power and packaging</td>
+<td>Battery system, enclosure with camera head, display, speaker and a defined mounting interface</td>
+<td>At least two hours under continuous inference load, with all-day operation demonstrated on a portable supply; compute element core below approximately 75 °C under load with the enclosure closed; a defined attachment interface demonstrated with at least one accessory arm</td>
+<td>Positioning as a dedicated assistive communication device: product definition, claim boundaries, the reimbursement pathway and documentation obligations</td>
+</tr>
+<tr>
+<td>Privacy and recovery</td>
+<td>Cross-cutting properties rather than a separate build item</td>
+<td>No video or image data leaves the device in operation; the device returns to service after a deliberate application failure, with the recovery time measured</td>
+<td>The security posture of a general-purpose operating system, closed deliberately through unique credentials, a restricted remote shell, a host firewall, automatic updates and a read-only root filesystem where practical</td>
+</tr>
+<tr>
+<td>Course package</td>
+<td>Charter, prototyping models, requirements package, design package and project plan</td>
+<td>Each package delivered to its SED700 gate and traced to the requirements baseline</td>
+<td>The requirements baseline is restated, setting the SED700 deliverable sequence and the advisor review artefacts</td>
+</tr>
+<tr>
+<td>Validation evidence</td>
+<td>End-to-end demonstration and acceptance checks</td>
+<td>Acceptance criteria met or waived with rationale; a complete end-to-end path demonstrated</td>
+<td>The Capstone II hand-off: a standalone device, a worn node, composition and speech, with learned recognition as the next increment</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="c-project-scope">C. Project Scope</h2>
+<h3 id="in-scope">In scope</h3>
+<ul>
+<li>Consolidation of the architecture onto a single compute board; retirement of the microcontroller and the Wi-Fi module; written record of the losses and their mitigations</li>
+<li>Port of the vision pipeline to a headless device, including capture, landmark extraction, identity and matching. The port is a migration of existing code rather than new research, and must reach the required frame rate on the selected board, whose sustained capability is not yet measured</li>
+<li>Worn tactile node: capacitive detection, force sensing, event encoding, wireless link, battery, enclosure and donning procedure, built on a low-cost development board with an external sensing electrode, one force sensor and a single-cell battery</li>
+<li>Patient-initiated activation; post-activation idle timeout; session boundaries</li>
+<li>Vocabulary composition: gesture, tap pattern and pressure band; per-patient mapping and calibration; gesture-only fallback</li>
+<li>Camera on a pan head for acquisition and coverage; wide framing of the seated patient, acquired across the expected placement distances with the distance normalisation retained from the prototype</li>
+<li>Speech output: phrase library in the patient's preferred language, and on-device synthesis for composed text</li>
+<li>Caregiver dashboard hosted publicly; publication directly from the device; retained messaging path. Student and hobby hosting is sufficient for course demonstrations</li>
+<li>Battery system, enclosure, mounting interface; runtime and thermal targets. The bench prototype runs on a portable supply rated at 5 volts and 3 amperes, because the architecture places no device on the board's USB ports</li>
+<li>Validation against the acceptance criteria, and the SED700 deliverables traced to the requirements baseline</li>
+</ul>
+<h3 id="out-of-scope">Out of scope</h3>
+<ul>
+<li>Learned recognition models replacing the current threshold matcher. The model is trained as project work in a concurrent computer vision course this term and is integrated in Capstone II; Capstone I retains the existing matcher and freezes the normalisation specification</li>
+<li>Clinical validation, trials with patients, or regulatory certification</li>
+<li>Multi-tenant cloud schema, authentication hardening, or large-scale stress testing</li>
+<li>Redesign of the caregiver dashboard feature set; the hosting migration remains in scope</li>
+<li>Production carrier board design and manufacture (Stage 3)</li>
+<li>Production mounting hardware; the accessory interface and one demonstration mount only</li>
+<li>Full multi-language coverage beyond the first targeted language</li>
+<li>Refactoring the inherited code beyond what the port requires. The inherited three-slot vocabulary is a placeholder, and the library is expected to expand well beyond it</li>
+<li>Additional force sensors beyond the first; these are a scale-out after Capstone I</li>
+<li>Per-patient mapping demonstrated across a cohort. Capstone I demonstrates one representative mapping, and the need case rests on the published clinical and market literature</li>
+</ul>
+<hr />
+<h2 id="d-project-milestones">D. Project Milestones</h2>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Deliverable</th>
+<th>Target date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Charter sign-off</td>
+<td>This Project Charter</td>
+<td>4 October 2026</td>
+</tr>
+<tr>
+<td>Architecture baseline</td>
+<td>Architecture, decisions and wiring specification</td>
+<td>Early October 2026</td>
+</tr>
+<tr>
+<td>Initial prototyping (course)</td>
+<td>Architectural, interface and algorithmic models</td>
+<td>20 October 2026</td>
+</tr>
+<tr>
+<td>Standalone device bring-up</td>
+<td>Compute board running capture, recognition and publication with no external computer</td>
+<td>Mid-October to early November 2026</td>
+</tr>
+<tr>
+<td>Worn node bring-up</td>
+<td>Capacitive and force sensing, wireless link, battery, donning procedure</td>
+<td>Early November 2026</td>
+</tr>
+<tr>
+<td>Requirements package (course)</td>
+<td>Requirements specification, traceability matrix, presentation</td>
+<td>10 November 2026</td>
+</tr>
+<tr>
+<td>Composition and speech</td>
+<td>Vocabulary composition, calibration, phrase library, spoken output</td>
+<td>Mid-November 2026</td>
+</tr>
+<tr>
+<td>Packaging v1</td>
+<td>Interconnect, enclosure, mounting interface, fit check</td>
+<td>Mid to late November 2026</td>
+</tr>
+<tr>
+<td>Design package (course)</td>
+<td>Software design document and alternate designs</td>
+<td>29 November 2026</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Acceptance criteria met or waived with rationale</td>
+<td>Early December 2026</td>
+</tr>
+<tr>
+<td>Project plan (course)</td>
+<td>Plan binder and presentation</td>
+<td>13 and 15 December 2026</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="e-roles-and-responsibilities">E. Roles and Responsibilities</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sponsor / Advisor</td>
+<td>Professor Miguel Watler</td>
+<td>Overall direction; approval of the charter and the plan; escalation of blockers; confirmation of course fit</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>Professor Mana Shahriari</td>
+<td>Insight on visual gesture detection, and planning for embedding the project in her course: training a model to make the decision rather than the current method</td>
+</tr>
+<tr>
+<td>Project manager / engineer</td>
+<td>Hadj Benseddik</td>
+<td>Plan, implement, document, demonstrate, weekly scrums</td>
+</tr>
+<tr>
+<td>Customer (proxy)</td>
+<td>Assistive-use stakeholders</td>
+<td>Need represented through the problem statement and the market analysis; feedback through advisor and course review</td>
+</tr>
+</tbody>
+</table>
+<p>Contact details for signatures are completed at advisor review.</p>
+<hr />
+<h2 id="f-resources-and-constraints">F. Resources and Constraints</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project budget</td>
+<td>Approximately CAD 250 to 300 (compute board, camera module, servo, display interface, tactile node components, portable supply, interconnect, enclosure materials). Estimate to be confirmed at purchase.</td>
+</tr>
+<tr>
+<td>Cloud and messaging</td>
+<td>Student and hobby hosting; existing messaging account; not an enterprise service level</td>
+</tr>
+<tr>
+<td>Personnel</td>
+<td>One student (solo arrangement approved)</td>
+</tr>
+<tr>
+<td>Effort</td>
+<td>Order of magnitude 210 hours across architecture, port, worn node, composition, speech, packaging, documentation and validation</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td>Bounded by SED700 deadlines through 15 December 2026</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Capstone laboratory rules for soldering and for lithium cells. A lithium cell worn on the body requires a protection circuit and a documented charging procedure.</td>
+</tr>
+<tr>
+<td>Code baseline</td>
+<td>SEP600 and GestureVoice repositories as reference. Refactoring is expected and budgeted.</td>
+</tr>
+<tr>
+<td>Hardware availability</td>
+<td>Parts must arrive early enough that device and sensing work are not blocked for the term. Until the compute board arrives, bench work proceeds on the sensing node, the interfaces and the software.</td>
+</tr>
+<tr>
+<td>Regulatory position</td>
+<td>Communication aid, not a medical device. Claim boundaries maintained in all documentation and demonstrations.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="g-high-level-risks-and-mitigations">G. High-Level Risks and Mitigations</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standby power consumption of the compute board limits runtime</td>
+<td>Measure standby current early; evaluate suspend and resume; reduce idle load; size the portable supply accordingly, or state a nightly-charge product position</td>
+</tr>
+<tr>
+<td>Loss of deterministic and fail-safe behaviour after removing the microcontroller</td>
+<td>Hardware watchdog; service supervision; externally accessible power cycle; recovery time measured and recorded as a residual risk</td>
+</tr>
+<tr>
+<td>Reduced security posture of a general-purpose operating system</td>
+<td>Unique credentials; remote shell restricted; host firewall; automatic security updates; read-only root filesystem where practical</td>
+</tr>
+<tr>
+<td>Worn node battery safety and life</td>
+<td>Protected cell with a charge module; low event-driven duty cycle; measured sleep current; documented charging procedure</td>
+</tr>
+<tr>
+<td>Force sensing is inherently imprecise</td>
+<td>Grade into calibrated bands rather than measuring; calibrate per patient; require a rise-dwell-release event; priority may escalate but never create a request</td>
+</tr>
+<tr>
+<td>Capacitive detection affected by electrode size, wiring or clothing</td>
+<td>Oversized electrode; short screened wiring; touch and release testing at bring-up</td>
+</tr>
+<tr>
+<td>Camera cable or supply rail faults after packaging</td>
+<td>Rail separation with a bulk capacitor at the servo; cable retention; bring-up checks that exercise camera and servo simultaneously</td>
+</tr>
+<tr>
+<td>Detection of a gesture at the near and far ends of the expected distance</td>
+<td>Normalisation retained from the baseline; wide-angle framing; test at both extremes</td>
+</tr>
+<tr>
+<td>Hardware lead time</td>
+<td>Bench work, sensing-node firmware, software and documentation proceed while the compute board is outstanding</td>
+</tr>
+<tr>
+<td>Hosting cold starts on a free tier</td>
+<td>Demonstration warm-up; hosting constraints documented</td>
+</tr>
+<tr>
+<td>Scope creep into Capstone II</td>
+<td>Explicit out-of-scope list; expanding the scope requires a formal change to this charter and the requirements baseline</td>
+</tr>
+<tr>
+<td>Premature extension of the vocabulary library</td>
+<td>The three inherited slots are treated as a placeholder; the library grows only after the composition path is proven</td>
+</tr>
+<tr>
+<td>Spoken output not understood by the intended listeners</td>
+<td>Target language chosen first; phrase library recorded with a native speaker where possible</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="h-alternative-solutions-considered">H. Alternative Solutions Considered</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Why not preferred for Capstone I</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retain the microcontroller and the Wi-Fi module</td>
+<td>Neither performs a function the consolidated board cannot perform; both add an inter-board protocol, a redundant radio, a second power rail, two firmware baselines and mass to a device intended to be portable</td>
+</tr>
+<tr>
+<td>Retain the motion sensor for activation</td>
+<td>Activates the camera for any person in the room, and preserves the baseline defect in which the camera does not stop until an explicit reset</td>
+</tr>
+<tr>
+<td>Mount the tactile control on the wheelchair</td>
+<td>Fails at the first transfer to a couch, bed or chair, which is a routine event</td>
+</tr>
+<tr>
+<td>A standalone sensing ring positioned by the patient</td>
+<td>Requires the patient to reach, grip and position the ring on their own finger, which the target capability profile does not permit. The selected design instead fits a wrist band as a single piece and uses a wire-guided fingertip pad to locate the sensing element under the index finger, so that the caregiver performs the fitting one-handed</td>
+</tr>
+<tr>
+<td>Detect force with a load cell instead of a force-sensing resistor</td>
+<td>Better repeatability, but requires a rigid mechanical assembly that is harder to wear; retained as an alternate design</td>
+</tr>
+<tr>
+<td>Use a consumer pan-tilt network camera</td>
+<td>Video arrives compressed in a format the compute board has no hardware decoder for, consuming roughly half the processor; adds an uncontrolled delay; requires a control protocol implementation; and the manufacturer's tracking behaviour is unavailable to third-party software</td>
+</tr>
+<tr>
+<td>Use a fixed wide-angle camera only</td>
+<td>A legitimate simplification, retained as an option if the pan head proves unnecessary at the intended placement distances</td>
+</tr>
+<tr>
+<td>Keep vision on a laptop as a fallback</td>
+<td>Reinstates the dependency this Capstone exists to remove</td>
+</tr>
+<tr>
+<td>Cloud video inference</td>
+<td>Conflicts with the on-device privacy position and requires a continuous uplink</td>
+</tr>
+<tr>
+<td>Implement the learned recognition model now</td>
+<td>Out of scope for Capstone I. The current matcher is adequate for the demonstration, and the learned model is the Capstone II increment</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="i-signatures">I. Signatures</h2>
+<p>The signatures below document approval of this Project Charter. The project manager is empowered to proceed as outlined herein.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Signature</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project sponsor / advisor</td>
+<td>Professor Miguel Watler</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>Professor Mana Shahriari</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Project manager</td>
+<td>Hadj Benseddik</td>
+<td><img src="../assets/figures/signature_benseddik.png" alt="Signature" width="150"></td>
+<td>2026-10-04</td>
+</tr>
+</tbody>
+</table>
+<div class="pager"><span></span><a href="prototyping.html">Prototyping &rarr;</a></div>
+<div class="footer">GestureVoice 2.0 — Hadj Benseddik, 151483237. Capstone I, SED700.</div>
+</main>
+</body>
+</html>

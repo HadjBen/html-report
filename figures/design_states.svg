@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790">
+<defs><marker id="a-111827" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111827"/></marker><marker id="a-6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6B7280"/></marker><marker id="a-2563EB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker><marker id="a-059669" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker><marker id="a-DC2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker></defs>
+<rect width="1120" height="790" fill="#FCFCFB"/>
+<text x="40" y="44" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27.3" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">Session state machine</text>
+<text x="40" y="68" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.2" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">Every wait carries a deadline: a session cannot be left listening indefinitely.</text>
+<rect x="90" y="120" width="190" height="56" rx="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+<text x="185.0" y="153" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Idle</text>
+<rect x="90" y="240" width="190" height="56" rx="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+<text x="185.0" y="266" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Activating</text>
+<text x="185.0" y="284" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">camera on, sweep</text>
+<rect x="90" y="360" width="190" height="56" rx="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+<text x="185.0" y="386" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Listening</text>
+<text x="185.0" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">10 s window</text>
+<rect x="90" y="480" width="190" height="56" rx="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+<text x="185.0" y="506" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Grading</text>
+<text x="185.0" y="524" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">5 s of force</text>
+<rect x="90" y="600" width="190" height="56" rx="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+<text x="185.0" y="633" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Composing</text>
+<rect x="500" y="560" width="190" height="56" rx="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+<text x="595.0" y="586" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Publishing</text>
+<text x="595.0" y="604" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">caregiver</text>
+<rect x="500" y="680" width="190" height="56" rx="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+<text x="595.0" y="706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Speaking</text>
+<text x="595.0" y="724" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">patient</text>
+<rect x="790" y="600" width="150" height="56" rx="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+<text x="865.0" y="633" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.9" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Ended</text>
+<circle cx="185" cy="92" r="7" fill="#111827"/>
+<path d="M185,99 L185,120" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-111827)"/>
+<circle cx="962" cy="628" r="7" fill="none" stroke="#111827" stroke-width="1.6"/>
+<circle cx="962" cy="628" r="3" fill="#111827"/>
+<path d="M940,628 L955,628" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-111827)"/>
+<path d="M185,176 L185,240" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<text x="198" y="216" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">tap or signature</text>
+<path d="M185,296 L185,360" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<text x="198" y="336" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">patient identified</text>
+<path d="M185,416 L185,480" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<text x="198" y="456" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">gesture matched</text>
+<path d="M185,536 L185,600" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<text x="198" y="576" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">5 s elapsed</text>
+<path d="M280,388 L330,388 L330,148 L280,148" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#a-6B7280)"/>
+<text x="338" y="268" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">timeout or cancel</text>
+<path d="M280,616 L380,616 L380,588 L500,588" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<text x="300" y="604" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">caregiver</text>
+<path d="M280,640 L380,640 L380,708 L500,708" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<text x="300" y="664" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">spoken</text>
+<path d="M690,588 L740,588 L740,628 L790,628" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<path d="M690,708 L740,708 L740,628" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<text x="700" y="574" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">acknowledged or timeout</text>
+<text x="744" y="740" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="end" font-weight="400" letter-spacing="0">audio finished</text>
+<path d="M790,656 L760,656 L760,760 L52,760 L52,148 L90,148" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#a-6B7280)"/>
+<text x="460" y="754" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">reset</text>
+<text x="40" y="782" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">Idle to Activating is the only transition a patient starts. Grading and Composing are separate so the urgency rule can be tested without hardware.</text>
+</svg>

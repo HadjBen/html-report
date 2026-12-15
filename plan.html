@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan — GestureVoice 2.0</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="top"><div class="inner">
+  <a class="brand" href="index.html">GestureVoice 2.0</a>
+  <nav><a href="charter.html">Charter</a>
+  <a href="prototyping.html">Prototyping</a>
+  <a href="requirements.html">Requirements</a>
+  <a href="design.html">Design</a>
+  <a href="plan.html" class="on">Plan</a>
+  <a href="demo.html">Demo script</a>
+  <a href="acceptance.html">Acceptance results</a>
+  <a href="srs.html">Requirements register</a>
+  <a href="architecture.html">Architecture</a>
+  <a href="status.html">Status</a>
+  <a href="traceability.html">Traceability</a></nav>
+</div></div>
+<main>
+<h1 id="project-plan-gesturevoice-20">Project Plan — GestureVoice 2.0</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author</td>
+<td>Hadj Benseddik, 151483237</td>
+</tr>
+<tr>
+<td>Date</td>
+<td><strong>15 December 2026</strong></td>
+</tr>
+<tr>
+<td>Version</td>
+<td>4.0.0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="0-project-documents">0. Project documents</h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Link</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Charter</td>
+<td><a href="charter.html">SED700_Project_Charter_Hadj_Benseddik.md</a></td>
+<td>business case, objectives, scope</td>
+</tr>
+<tr>
+<td>Requirements Specification</td>
+<td><a href="requirements.html">SED700_Requirements_Hadj_Benseddik.md</a></td>
+<td>numbered requirements and acceptance tests</td>
+</tr>
+<tr>
+<td>Software Design Document</td>
+<td><a href="design.html">SED700_Software_Design_Document_Hadj_Benseddik.md</a></td>
+<td>components, interfaces, design decisions</td>
+</tr>
+<tr>
+<td>Prototyping Models</td>
+<td><a href="prototyping.html">SED700_Prototyping_Models_Hadj_Benseddik.md</a></td>
+<td>the first architectural, UI and algorithmic model</td>
+</tr>
+<tr>
+<td>Acceptance results</td>
+<td><a href="acceptance.html">ACCEPTANCE_RESULTS.md</a></td>
+<td>what passed, what was run manually</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-business-case">1. Business case</h2>
+<p>A patient who cannot speak or write reliably has no way to say what they need except by gesture, and a caregiver who is in another room has no way to know what was meant. The usual solution in a care room is a call button: it says that something is needed and nothing else, so the caregiver walks to the room and begins the same trial and error the patient was trying to avoid.</p>
+<p>GestureVoice gives the patient a vocabulary — a small set of recorded gestures, in their own words — and a worn node through which they call the device before they use it. The request reaches the caregiver already composed: who asked, what they want, and whether it is urgent. The device works offline, keeps images and recordings on its own storage, and is built from parts costing roughly $340. The value is time and certainty: fewer round trips for the caregiver, and a patient who is understood without being asked to repeat themselves.</p>
+<h2 id="2-project-charter">2. Project charter</h2>
+<p>The charter records the objectives this plan is delivering: a working prototype that identifies the patient, opens a listening window on the patient's own tap signature, composes a request from a gesture, speaks it on the device and publishes it to the caregiver's dashboard and phone. The business case above and the objectives are the charter's; this plan turns them into work packages, dates and cost.</p>
+<h2 id="3-scope">3. Scope</h2>
+<p><strong>In scope for this build.</strong> Face enrolment and identification; hand and body gesture matching against a per-patient bank; a worn ESP32 node with one capacitive pad and one force sensor over Bluetooth; composition with priority; speech on the device; publication to the dashboard and a phone message; five screens for the caregiver to register a patient and record their vocabulary.</p>
+<p><strong>Not in scope.</strong> No diagnostic or therapeutic claim; no video or audio leaves the device; a pan head, an on-device status panel, a battery supply and multi-patient selection are deferred to Capstone II (Section 16).</p>
+<h2 id="4-requirements-and-design">4. Requirements and design</h2>
+<p>Behaviour is specified in the <a href="requirements.html">Requirements Specification</a>. The Requirement column of the work breakdown names the family each task delivers; the specification's traceability matrix carries the full identifiers and the test for each. The structure that satisfies them is the <a href="design.html">Software Design Document</a>: the layered architecture, its dependency rule, the component model and the four architectural alternatives scored in its Section 5.</p>
+<h2 id="5-work-breakdown">5. Work breakdown</h2>
+<p>Three levels: work package, task, output. Hours are estimates for the package as a whole. The Requirement column names the family of requirements in the Specification that the task delivers. Dates are the weeks the task ran, or is scheduled to run.</p>
+<table>
+<thead>
+<tr>
+<th>WBS</th>
+<th>Task</th>
+<th>Dates</th>
+<th>Status</th>
+<th>Hours</th>
+<th>Requirement</th>
+<th>Output</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>Device platform</td>
+<td>Oct 12 – Nov 20</td>
+<td>Done</td>
+<td>34</td>
+<td>FR-CORE</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>Board bring-up, headless start</td>
+<td>Oct 12–25</td>
+<td>Done</td>
+<td></td>
+<td>FR-CORE</td>
+<td>OS image, start-up</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Camera abstraction</td>
+<td>Oct 20–30</td>
+<td>Done</td>
+<td></td>
+<td>FR-VIS</td>
+<td>camera module, USB and file sources</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Session state machine</td>
+<td>Nov 1–10</td>
+<td>Done</td>
+<td></td>
+<td>FR-COMP</td>
+<td>states module</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>Speech output, one queue</td>
+<td>Nov 5–20</td>
+<td>Done</td>
+<td></td>
+<td>FR-SPEECH</td>
+<td>speech module</td>
+<td>1.2</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>Supervision and logging</td>
+<td>Nov 10–15</td>
+<td>Done</td>
+<td></td>
+<td>NFR</td>
+<td>service module</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>Vision and identity</td>
+<td>Oct 12 – Dec 5</td>
+<td>Done</td>
+<td>44</td>
+<td>FR-MAT</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>Landmark capture, normalisation</td>
+<td>Oct 12–25</td>
+<td>Done</td>
+<td></td>
+<td>FR-SIG</td>
+<td>landmarks module</td>
+<td>1.2</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Hand and body signature matching</td>
+<td>Oct 25 – Nov 8</td>
+<td>Done</td>
+<td></td>
+<td>FR-MAT</td>
+<td>signatures, matcher</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>Face enrolment and identification</td>
+<td>Nov 10–18</td>
+<td>Done</td>
+<td></td>
+<td>FR-ID</td>
+<td>identity, profiles</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Distance-tolerant zoom</td>
+<td>Nov 18–25</td>
+<td>Done</td>
+<td></td>
+<td>FR-VIS</td>
+<td>camera zoom</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>Trained encoder embedded</td>
+<td>Nov 25 – Dec 5</td>
+<td>Done</td>
+<td></td>
+<td>FR-MAT</td>
+<td>NumPy weights, selectable on Models</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>Pan control, software only</td>
+<td>Nov 20–26</td>
+<td>Partial</td>
+<td></td>
+<td>FR-VIS</td>
+<td>head, simulated adapter</td>
+<td>1.2</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>Worn node</td>
+<td>Oct 12 – Nov 22</td>
+<td>Done, on breadboard</td>
+<td>36</td>
+<td>FR-TAC</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3.1</td>
+<td>Electrode and force front end</td>
+<td>Oct 12–22</td>
+<td>Done</td>
+<td></td>
+<td>FR-TAC</td>
+<td>Node electronics</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>Event detection and banding firmware</td>
+<td>Oct 22 – Nov 5</td>
+<td>Done</td>
+<td></td>
+<td>FR-TAC</td>
+<td>Firmware</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Bluetooth link and protocol</td>
+<td>Nov 1–12</td>
+<td>Done</td>
+<td></td>
+<td>FR-TAC</td>
+<td>8-byte notification</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>Tap arming and window control</td>
+<td>Nov 12–22</td>
+<td>Done</td>
+<td></td>
+<td>FR-TAC</td>
+<td>tactile, activation</td>
+<td>3.3, 1.3</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>Force recalibration</td>
+<td>Feb</td>
+<td>Planned</td>
+<td></td>
+<td>FR-TAC</td>
+<td>Calibrated bands</td>
+<td>Capstone II</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>Composition</td>
+<td>Nov 3–20</td>
+<td>Done</td>
+<td>18</td>
+<td>FR-COMP</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4.1</td>
+<td>Family and destination rules</td>
+<td>Nov 3–10</td>
+<td>Done</td>
+<td></td>
+<td>FR-COMP</td>
+<td>composer</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>Priority and escalate-only rule</td>
+<td>Nov 10–15</td>
+<td>Done</td>
+<td></td>
+<td>FR-COMP</td>
+<td>composer</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>Two-phase window, 10 s and 5 s</td>
+<td>Nov 12–20</td>
+<td>Done</td>
+<td></td>
+<td>FR-COMP</td>
+<td>states machine</td>
+<td>1.3, 4.2</td>
+</tr>
+<tr>
+<td>5.0</td>
+<td>Caregiver path</td>
+<td>Nov 15 – Dec 5</td>
+<td>Done</td>
+<td>20</td>
+<td>FR-CLD</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5.1</td>
+<td>Publisher with retry</td>
+<td>Nov 15–22</td>
+<td>Done</td>
+<td></td>
+<td>FR-CLD</td>
+<td>cloud module</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Dashboard leg</td>
+<td>Nov 20–28</td>
+<td>Done</td>
+<td></td>
+<td>FR-CLD</td>
+<td>Request on dashboard</td>
+<td>5.1</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Phone notification</td>
+<td>Nov 28 – Dec 5</td>
+<td>Done</td>
+<td></td>
+<td>FR-CLD</td>
+<td>WhatsApp message via Twilio</td>
+<td>5.1</td>
+</tr>
+<tr>
+<td>6.0</td>
+<td>Interface</td>
+<td>Oct 20 – Dec 5</td>
+<td>Done</td>
+<td>36</td>
+<td>FR-UI</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6.1</td>
+<td>Five screens</td>
+<td>Oct 20 – Nov 25</td>
+<td>Done</td>
+<td></td>
+<td>FR-UI</td>
+<td>Qt window</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>6.2</td>
+<td>Live reading panel</td>
+<td>Nov 18–28</td>
+<td>Done</td>
+<td></td>
+<td>FR-UI</td>
+<td>Live screen columns</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td>6.3</td>
+<td>Gesture builder and tap recorder</td>
+<td>Nov 20 – Dec 2</td>
+<td>Done</td>
+<td></td>
+<td>FR-UI</td>
+<td>Bank screen</td>
+<td>6.1, 2.2</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td>Mouse-only and contrast pass</td>
+<td>Dec 1–5</td>
+<td>Done</td>
+<td></td>
+<td>FR-UI</td>
+<td>Five screens verified</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td>7.0</td>
+<td>Validation</td>
+<td>Nov 1 – Dec 15</td>
+<td>Done</td>
+<td>18</td>
+<td>all</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7.1</td>
+<td>Automated suites</td>
+<td>Nov 1 – Dec 5</td>
+<td>Done</td>
+<td></td>
+<td>all</td>
+<td>42 suites</td>
+<td>1.0 – 6.0</td>
+</tr>
+<tr>
+<td>7.2</td>
+<td>Acceptance runner and results</td>
+<td>Nov 20 – Dec 5</td>
+<td>Done</td>
+<td></td>
+<td>all</td>
+<td>ACCEPTANCE_RESULTS.md</td>
+<td>7.1</td>
+</tr>
+<tr>
+<td>7.3</td>
+<td>End-to-end run on the board</td>
+<td>Dec 15</td>
+<td>Planned</td>
+<td></td>
+<td>all</td>
+<td>Recorded session</td>
+<td>7.2</td>
+</tr>
+<tr>
+<td>8.0</td>
+<td>Capstone II</td>
+<td>Jan 11 – Apr 23</td>
+<td>Planned</td>
+<td>120</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8.1</td>
+<td>Pan head and camera mount</td>
+<td>Jan 11–29</td>
+<td>Planned</td>
+<td></td>
+<td>FR-VIS</td>
+<td>Sweep and face lock on hardware</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td>8.2</td>
+<td>Status panel and unattended start</td>
+<td>Feb 1–26</td>
+<td>Planned</td>
+<td></td>
+<td>FR-UI</td>
+<td>Panel, kiosk start</td>
+<td>8.1</td>
+</tr>
+<tr>
+<td>8.3</td>
+<td>Power and housing</td>
+<td>Mar 1–26</td>
+<td>Planned</td>
+<td></td>
+<td>FR-PWR</td>
+<td>Battery rail, worn node housing</td>
+<td>8.2</td>
+</tr>
+<tr>
+<td>8.4</td>
+<td>Multi-patient, final acceptance</td>
+<td>Apr 1–23</td>
+<td>Planned</td>
+<td></td>
+<td>FR-ID</td>
+<td>Turn-on signature, acceptance run</td>
+<td>8.3</td>
+</tr>
+</tbody>
+</table>
+<p>Notes: package 6.0 was not in the original breakdown; the interface was expected to be part of 1.0 and became its own package when the screens were rebuilt around five views. Packages 2.6 and 3.5 are partial by decision: the servo is designed and not fitted, and force calibration is deferred during the Capstone II work that measures it.</p>
+<h2 id="6-schedule">6. Schedule</h2>
+<p><img alt="Figure 1 — schedule from October to April" src="figures/schedule_gantt.png" /></p>
+<p><em>Figure 1 — build tasks in blue, Capstone II tasks in red; the dashed line marks the end of the year.</em></p>
+<p>Bars overlap because one developer interleaved the tasks: a bar's length is elapsed time, not effort, and the effort behind each package is the Hours column in Section 5. No two tasks were worked on at the same time by different people.</p>
+<p>The critical path is device platform → landmark capture and matching → session state machine → interface → validation. A slip in any of those delays the working window; composition, the caregiver path and the trained encoder could each have slipped a week without moving it.</p>
+<h2 id="7-deliverables-and-milestones">7. Deliverables and milestones</h2>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Date</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera to match to speech, first end-to-end path</td>
+<td>Oct 30</td>
+<td>Running pipeline on the board</td>
+</tr>
+<tr>
+<td>Identity and per-patient profile</td>
+<td>Nov 18</td>
+<td>Enrolment and identification</td>
+</tr>
+<tr>
+<td>Tap-armed window with the two-phase urgency rule</td>
+<td>Nov 22</td>
+<td>Node opens the window; band sets priority</td>
+</tr>
+<tr>
+<td>Five screens complete, mouse only</td>
+<td>Dec 5</td>
+<td>Screens verified</td>
+</tr>
+<tr>
+<td>Automated suites and acceptance run</td>
+<td>Dec 5</td>
+<td>ACCEPTANCE_RESULTS.md</td>
+</tr>
+<tr>
+<td>End-to-end run on the board</td>
+<td>Dec 15</td>
+<td>Recorded session</td>
+</tr>
+<tr>
+<td>Capstone II: pan; panel and unattended start; power and housing; multi-patient</td>
+<td>Jan 29, Feb 26, Mar 26, Apr 23</td>
+<td>Section 8.0 tasks</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-cost">8. Cost</h2>
+<p><strong>Parts.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Estimate (CAD)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute board, 4 GB</td>
+<td>100</td>
+<td>Purchased, in use</td>
+</tr>
+<tr>
+<td>Storage and cooling</td>
+<td>25</td>
+<td>Purchased, in use</td>
+</tr>
+<tr>
+<td>USB camera</td>
+<td>45</td>
+<td>Purchased, in use</td>
+</tr>
+<tr>
+<td>Worn-node controller</td>
+<td>8</td>
+<td>Purchased, in use</td>
+</tr>
+<tr>
+<td>Capacitive controller and electrode stock</td>
+<td>8</td>
+<td>Purchased, in use</td>
+</tr>
+<tr>
+<td>Force sensor</td>
+<td>12</td>
+<td>Purchased, in use</td>
+</tr>
+<tr>
+<td>Amplifier and speaker</td>
+<td>12</td>
+<td>Purchased, in use</td>
+</tr>
+<tr>
+<td>Enclosure, wiring, connectors</td>
+<td>35</td>
+<td>Partly used, node on a breadboard</td>
+</tr>
+<tr>
+<td>Parts spent</td>
+<td>245</td>
+<td></td>
+</tr>
+<tr>
+<td>Pan head with servo</td>
+<td>20</td>
+<td>Deferred</td>
+</tr>
+<tr>
+<td>Display module</td>
+<td>15</td>
+<td>Deferred</td>
+</tr>
+<tr>
+<td>Cell, protection and charge module</td>
+<td>20</td>
+<td>Deferred</td>
+</tr>
+<tr>
+<td>Portable supply</td>
+<td>40</td>
+<td>Deferred</td>
+</tr>
+<tr>
+<td>Parts deferred</td>
+<td>95</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labour.</strong> Hours from the work breakdown, at an assumed $40 an hour.</p>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Hours</th>
+<th>Rate</th>
+<th>Cost (CAD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build delivered in this phase (packages 1.0 – 7.0)</td>
+<td>206</td>
+<td>$40</td>
+<td>8,240</td>
+</tr>
+<tr>
+<td>Capstone II work (package 8.0)</td>
+<td>120</td>
+<td>$40</td>
+<td>4,800</td>
+</tr>
+<tr>
+<td>Total labour</td>
+<td>326</td>
+<td></td>
+<td>13,040</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CAD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parts spent to date</td>
+<td>245</td>
+</tr>
+<tr>
+<td>Labour to date</td>
+<td>8,240</td>
+</tr>
+<tr>
+<td><strong>Cost to deliver this phase</strong></td>
+<td><strong>8,485</strong></td>
+</tr>
+<tr>
+<td>Capstone II parts</td>
+<td>95</td>
+</tr>
+<tr>
+<td>Capstone II labour</td>
+<td>4,800</td>
+</tr>
+<tr>
+<td><strong>Whole-project cost</strong></td>
+<td><strong>13,380</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The rate is a student cost rate and a planning assumption, not a market price. Parts figures are estimates from the opening list; the board and the camera are the only lines priced from an actual purchase. The parts total sits above the indicative $300 in the requirements for the same reason it did at the start: the portable supply and the enclosure.</p>
+<h2 id="9-resource-plan">9. Resource plan</h2>
+<p>One developer, working part time. Tools: a development machine, the board, the node, a camera, the repository and an editor. There are no other staff, no subcontractors and no rented equipment, so resource scheduling is the work breakdown itself. The only resource with a plan is the developer's time, costed in Section 8.</p>
+<h2 id="10-quality-plan">10. Quality plan</h2>
+<p><strong>Success criteria.</strong> The build is complete when the five screens open on the board, a patient can be registered and their vocabulary recorded, a tap signature opens the listening window, a gesture is spoken aloud and published to the dashboard and the phone, the automated suites and the acceptance run pass, and anything not built appears in Section 16 with a date in Capstone II.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Practice</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements</td>
+<td>Every mandatory requirement carries a verification method and an acceptance test</td>
+<td>Traceability matrix in the Specification</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>Decisions recorded with the alternatives considered and the consequence accepted</td>
+<td>Design Document, Section 5</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>Hardware behind interfaces, simulated adapters, changes recorded with their reason</td>
+<td>Repository history</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>42 automated suites, a screen self-test, an acceptance runner that writes a results file</td>
+<td>device/tests, ACCEPTANCE_RESULTS.md</td>
+</tr>
+<tr>
+<td>Definition of done</td>
+<td>Verified, or explicitly deferred with a reason</td>
+<td>Section 16 of this plan</td>
+</tr>
+</tbody>
+</table>
+<p>Two acceptance tests are recorded as manual, cold start and dashboard reachability, because neither can be proved from inside a test process.</p>
+<h2 id="11-security-plan">11. Security plan</h2>
+<ul>
+<li><strong>Physical.</strong> The instrument is a fixed-package device: the camera and the node are the only things a patient touches, and the node is worn and cannot be opened without removing it. The instrument has no exposed USB ports once the case is closed.</li>
+<li><strong>Identity.</strong> The face is matched against the enrolled patient and decides whose vocabulary is active. No password, card or token is carried by the patient.</li>
+<li><strong>Node link.</strong> The node is paired to one board and sends fixed 8-byte notifications. It holds no credentials, so a lost node cannot publish a request; a tap only opens a listening window, and the gesture is still checked against the patient's bank.</li>
+<li><strong>Data at rest.</strong> Face images, gesture signatures and recorded clips stay in the patient profile on the device. Deleting a profile deletes all of them.</li>
+<li><strong>Data in transit.</strong> The only thing that leaves the device is the composed request, over outbound HTTPS: no inbound ports are opened. The published record carries text, patient identifier, priority and time — no image, embedding or audio.</li>
+<li><strong>Accounts.</strong> Dashboard accounts are separate from the device; no credential is stored on the device.</li>
+<li><strong>Capstone II.</strong> A fuller security assessment, covering threat model, BLE pairing and key storage, is scheduled as part of the next phase.</li>
+</ul>
+<h2 id="12-risk-management">12. Risk management</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servo jitter or a current spike disturbs the camera</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Separate 5 V rail, bulk capacitance at the servo, sweep limits</td>
+</tr>
+<tr>
+<td>Idle draw makes all-day operation impossible</td>
+<td>High</td>
+<td>Medium</td>
+<td>Measure in January; fallback is a nightly charge and a stated operating model</td>
+</tr>
+<tr>
+<td>Panel and unattended start expand to fill February</td>
+<td>Medium</td>
+<td>High</td>
+<td>Panel shows four states and nothing else; no new interaction</td>
+</tr>
+<tr>
+<td>Force sensor cannot grade light taps</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Capacitive channel stays the detector, priority declared coarse</td>
+</tr>
+<tr>
+<td>Turn-on signature a patient cannot produce</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>One-patient operation remains the fallback, limit stated</td>
+</tr>
+<tr>
+<td>Parts arrive late</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Order from the list at the start; substitution options for the supply and the enclosure</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-communication-plan">13. Communication plan</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Who</th>
+<th>When</th>
+<th>Channel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Progress, blockers, any change</td>
+<td>Developer to supervisor</td>
+<td>Weekly</td>
+<td>Scrum, with a written note kept in the repository</td>
+</tr>
+<tr>
+<td>Document revisions</td>
+<td>Developer to supervisor</td>
+<td>At each submission</td>
+<td>PDF with a short summary of what changed</td>
+</tr>
+<tr>
+<td>Change to scope, date or a recorded decision</td>
+<td>Developer to supervisor</td>
+<td>When it arises, before it is implemented</td>
+<td>Written note: item, reason, effect</td>
+</tr>
+<tr>
+<td>Task tracking</td>
+<td>Developer</td>
+<td>Continuous</td>
+<td>Issues in the repository, one per task or defect</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-lessons-learned">14. Lessons learned</h2>
+<ul>
+<li>Trimming documents to answer the length comments removed sections the rubric awards marks for. A rubric checklist should be walked before cutting, not after.</li>
+<li>Defects that appear only on the board — a stray PYTHONPATH, a launcher flag passed through to the window — are not found on the desk. Each task is now finished on the target hardware, not the development machine.</li>
+<li>The interface work grew beyond its estimate. It is recorded as its own work package rather than hidden inside the platform package.</li>
+<li>Parts were ordered late in the first weeks; ordering from the list at the start would have removed the lead-time risk from November.</li>
+</ul>
+<h2 id="15-change-control">15. Change control</h2>
+<p>A change to scope, a date or a recorded decision is written into the weekly note: the item, the reason, and the effect on the plan. The affected document is revised at the next revision, so the written record and the build do not drift apart. A change that would drop a mandatory requirement is agreed before it is made. The two changes of the year, the single-board consolidation and the interface rework, are recorded in those notes and in the work breakdown.</p>
+<h2 id="16-deferred-to-capstone-ii">16. Deferred to Capstone II</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Why it is not in this build</th>
+<th>What it requires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pan head and camera mount</td>
+<td>The sweep exists against a simulated servo; the servo, its bracket and its 5 V rail are not fitted. A pan that is wired but untested would fail under load, and a fixed camera that works is the better starting point</td>
+<td>Servo on the case, camera on the horn, separate 5 V rail, sweep and face lock tested with two people in frame</td>
+</tr>
+<tr>
+<td>Status panel on the device</td>
+<td>The screen is currently the status surface, and the device is only run with a screen attached</td>
+<td>Panel, driver, state rendering that does not depend on a window</td>
+</tr>
+<tr>
+<td>Unattended start and power states</td>
+<td>Related to the panel; described in Section 17</td>
+<td>Start on power, idle behaviour, wake path, measured draw</td>
+</tr>
+<tr>
+<td>Node housing</td>
+<td>Electronics work; form does not</td>
+<td>Wristband or glove, strain relief, electrode placement, fitting procedure</td>
+</tr>
+</tbody>
+</table>
+<p>Two items are incomplete rather than deferred: force calibration, where light presses still read zero on many attempts, and the per-patient turn-on signature, which is designed and not implemented.</p>
+<h2 id="17-unattended-operation-and-power">17. Unattended operation and power</h2>
+<p>The device cannot be off when a patient wants it, and the board is a full computer running an operating system. Three constraints shape the answer. The board has to stay awake to hear the node, because the Bluetooth radio is on the board and a suspended board has no radio. Most of the power goes to the processor and the camera, not the radio. And the patient needs evidence that the device is listening, which is why the status panel and the power design are one problem.</p>
+<p>The design is therefore not to sleep the computer. It is to keep the board running, put the camera to sleep, and let the node wake the device.</p>
+<p><strong>Start:</strong> the session starts at power-on, the application runs as a system service with no login prompt, so a power cut restores the device without a keyboard present.</p>
+<p><strong>Idle:</strong> the camera is released, the display is blanked, the processor governor is capped. The draw in that state is measured rather than assumed.</p>
+<p><strong>Wake:</strong> a tap signature arrives over Bluetooth, the camera opens, the sweep begins, the panel shows the device is looking.</p>
+<p><strong>Battery:</strong> capacity is sized from the measured idle draw plus the duty cycle of a session.</p>
+<p>A second option is worth measuring alongside it: a small controller of the node's class holding the radio while the board powers down until a session begins. That costs less power and more complexity, and the January measurement decides between the two.</p>
+<h2 id="18-assumptions-and-constraints">18. Assumptions and constraints</h2>
+<ul>
+<li>Recognition and speech run entirely on the device; the only network use is publishing a composed request.</li>
+<li>The camera is a fixed USB camera with digital zoom. The pan head is deferred to 8.1, so until then the patient must be in the frame at the start of a window.</li>
+<li>One patient at a time in the current build; several patients in one room, each with a turn-on signature, is task 8.4.</li>
+<li>The worn node is one ESP32 with a single capacitive pad and a single force sensor, sending fixed 8-byte notifications over Bluetooth.</li>
+<li>The device is powered from mains. Battery capacity, suspend and wake behaviour are deferred to 8.3.</li>
+<li>Force readings are reliable on firm presses only; priority depends on the capacitive channel until calibration (task 3.5).</li>
+<li>Parts are ordered from the list in Section 8 with no lead-time buffer; a late delivery moves the affected task, not the schedule.</li>
+</ul>
+<div class="pager"><a href="design.html">&larr; Design</a><a href="demo.html">Demo script &rarr;</a></div>
+<div class="footer">GestureVoice 2.0 — Hadj Benseddik, 151483237. Capstone I, SED700.</div>
+</main>
+</body>
+</html>

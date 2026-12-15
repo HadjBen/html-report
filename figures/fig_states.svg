@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="200" viewBox="0 0 1080 200">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6B7280"/></marker>
+<marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="1080" height="200" fill="#FFFFFF"/>
+<text x="24" y="30" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">Device states — what the unit is doing, and what put it there</text>
+<rect x="880" y="14" width="176" height="24" rx="12" fill="#F3F4F6" stroke="#D1D5DB"/>
+<text x="968" y="30" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#6B7280" text-anchor="middle" font-weight="600" letter-spacing="0">one state at a time</text>
+<rect x="20" y="40" width="176" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="34" y="67" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">IDLE</text>
+<text x="34" y="89" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">power on; waiting for</text>
+<text x="34" y="103" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">a touch</text>
+<rect x="236" y="40" width="176" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="250" y="67" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">ACQUIRING</text>
+<text x="250" y="89" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">service started;</text>
+<text x="250" y="103" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">looking for a face</text>
+<rect x="452" y="40" width="176" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="466" y="67" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">IDENTIFIED</text>
+<text x="466" y="89" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">a face matched an</text>
+<text x="466" y="103" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">enrolled patient</text>
+<rect x="668" y="40" width="176" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="682" y="67" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">LISTENING</text>
+<text x="682" y="89" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">a touch arrived;</text>
+<text x="682" y="103" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">window open 10 s</text>
+<rect x="884" y="40" width="176" height="84" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="898" y="67" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">REQUEST</text>
+<text x="898" y="89" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">a gesture was held for</text>
+<text x="898" y="103" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">two seconds</text>
+<path d="M199,82.0 L232,82.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M415,82.0 L448,82.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M631,82.0 L664,82.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M847,82.0 L880,82.0" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="20" y="136" width="300" height="50" rx="9" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.7"/>
+<text x="170.0" y="157.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" fill="#111827" text-anchor="middle" font-weight="700" letter-spacing="0">FAULT</text>
+<text x="170.0" y="177.0" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">shown, never hidden</text>
+<path d="M322,161 L356,161" fill="none" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ard)"/>
+<text x="362" y="152" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">any state, on failure: camera returns no picture · worn node silent · server unreachable</text>
+<text x="362" y="170" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">recovery returns to IDLE · a window that expires, or a request that is published, returns to IDENTIFIED</text>
+</svg>

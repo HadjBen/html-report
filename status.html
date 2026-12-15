@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status — GestureVoice 2.0</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="top"><div class="inner">
+  <a class="brand" href="index.html">GestureVoice 2.0</a>
+  <nav><a href="charter.html">Charter</a>
+  <a href="prototyping.html">Prototyping</a>
+  <a href="requirements.html">Requirements</a>
+  <a href="design.html">Design</a>
+  <a href="plan.html">Plan</a>
+  <a href="demo.html">Demo script</a>
+  <a href="acceptance.html">Acceptance results</a>
+  <a href="srs.html">Requirements register</a>
+  <a href="architecture.html">Architecture</a>
+  <a href="status.html" class="on">Status</a>
+  <a href="traceability.html">Traceability</a></nav>
+</div></div>
+<main>
+<h1 id="project-status-21-november-2026">Project status — 21 November 2026</h1>
+<h2 id="where-the-code-lives-now">Where the code lives now</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Working copy</strong></td>
+<td><code>C:\Users\Admin\Documents\Capstone_one\SED700_Capstone1_GestureVoice</code> — the one to work in</td>
+</tr>
+<tr>
+<td><strong>Remote</strong></td>
+<td><code>github.com/HadjBen/SED700_Capstone1_GestureVoice</code> — the only channel between machines</td>
+</tr>
+<tr>
+<td><strong>Board</strong></td>
+<td>clones the same repository, <code>git pull</code>, then <code>device/scripts/run.sh</code></td>
+</tr>
+<tr>
+<td><strong>Google Drive copy</strong></td>
+<td>kept as an archive this week, then to be deleted</td>
+</tr>
+<tr>
+<td><strong>Personal repository</strong></td>
+<td>retired; its figure generators are now in <code>scripts/figures/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-is-built">What is built</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Application</strong></td>
+<td>One window, Qt, at <code>device/</code>; <code>GestureVoice.bat</code> on Windows, <code>scripts/run.sh</code> on the board</td>
+</tr>
+<tr>
+<td><strong>Recognition and composition</strong></td>
+<td>Faces detected and matched; per-patient bank; tap rhythm opens the window; two phases (10 s + 5 s); urgency press sets the band</td>
+</tr>
+<tr>
+<td><strong>Speech</strong></td>
+<td>Piper voices on the device, one answer queue so bites and sentences play in order</td>
+</tr>
+<tr>
+<td><strong>Camera</strong></td>
+<td>USB camera, digital zoom aimed at the patient, released 2.5 s after the face leaves</td>
+</tr>
+<tr>
+<td><strong>Worn node</strong></td>
+<td>On a breadboard: touch, FSR, three bands, BLE events, the 12 ms / 45 ms timing</td>
+</tr>
+<tr>
+<td><strong>Caregiver path</strong></td>
+<td>Publication implemented and tested against a stub; the phone leg is unverified</td>
+</tr>
+<tr>
+<td><strong>Tests</strong></td>
+<td>42 suites; window self-test 35/35; pipeline 50/50; voices 20/20; 15 of 20 acceptance tests automated</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-the-board-fixed-this-week">What the board fixed this week</h2>
+<p>Six commits from the Pi, all found by running the runners for real: <code>--no-pull</code> was being forwarded
+to the window; the doctor's repair used <code>pip</code> in a uv-built venv that has none; two OpenCV packages
+owned <code>cv2</code> on aarch64; a stray <code>PYTHONPATH</code> loaded another interpreter's numpy; the voice suite
+aborted with SIGABRT after passing. All merged and re-verified on the PC.</p>
+<h2 id="what-does-not-exist-yet">What does not exist yet</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>state</th>
+<th>consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pan servo</strong></td>
+<td>Not fitted; <code>servo.py</code> is tested against a simulated rig</td>
+<td>FR-VIS-01…04 and AT-DEV-04 open</td>
+</tr>
+<tr>
+<td><strong>Power</strong></td>
+<td>Both boards on mains adapters</td>
+<td>FR-PWR-01…05, TR-PWR-01…03 open</td>
+</tr>
+<tr>
+<td><strong>Enclosure</strong></td>
+<td>Nothing printed; node on a breadboard</td>
+<td>FR-MECH-01…04, TR-MECH-01…04 open</td>
+</tr>
+<tr>
+<td><strong>Phone notification</strong></td>
+<td>Dashboard leg implemented; WhatsApp/SMS never exercised</td>
+<td>FR-CLD-03 open</td>
+</tr>
+<tr>
+<td><strong>FSR light taps</strong></td>
+<td>Firm presses read 2700–2944 counts; many ordinary presses read 0</td>
+<td>Light-tap behaviour unproven</td>
+</tr>
+</tbody>
+</table>
+<h2 id="next-in-order">Next, in order</h2>
+<ol>
+<li><strong>Demo the functionality</strong> (next week). What exists is enough: identity, rhythm, window, composition,
+   speech, dashboard against the stub. Decide beforehand whether the servo is demonstrated as
+   simulated or left out.</li>
+<li><strong>Servo head.</strong> Mount the camera on the horn, separate 5 V rail, run the servo cases on real
+   hardware. Closes FR-VIS-01…04 and AT-DEV-04.</li>
+<li><strong>Power.</strong> USB-C PD pack for the Pi, separate rail for the servo, cell for the node; measure two
+   hours of typical use.</li>
+<li><strong>Enclosure.</strong> Case with camera aperture, ventilation, stand.</li>
+<li><strong>Design package — due 6 December.</strong> Modules, interfaces, and the build plan for the above.</li>
+<li><strong>Project plan — due 13 December.</strong></li>
+</ol>
+<h2 id="ticket-state">Ticket state</h2>
+<p>300 issues: 111 open, 189 closed. Requirement register, tests and screens are all in the project
+board, sliceable by requirement type, workstream and kind.</p>
+<div class="pager"><a href="architecture.html">&larr; Architecture</a><a href="traceability.html">Traceability &rarr;</a></div>
+<div class="footer">GestureVoice 2.0 — Hadj Benseddik, 151483237. Capstone I, SED700.</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traceability — GestureVoice 2.0</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="top"><div class="inner">
+  <a class="brand" href="index.html">GestureVoice 2.0</a>
+  <nav><a href="charter.html">Charter</a>
+  <a href="prototyping.html">Prototyping</a>
+  <a href="requirements.html">Requirements</a>
+  <a href="design.html">Design</a>
+  <a href="plan.html">Plan</a>
+  <a href="demo.html">Demo script</a>
+  <a href="acceptance.html">Acceptance results</a>
+  <a href="srs.html">Requirements register</a>
+  <a href="architecture.html">Architecture</a>
+  <a href="status.html">Status</a>
+  <a href="traceability.html" class="on">Traceability</a></nav>
+</div></div>
+<main>
+<h1 id="issue-naming-and-traceability">Issue naming and traceability</h1>
+<p>Every issue in this repository starts with a prefix that says what kind of thing it is. The prefix
+is the first token of the title, so the list, the board and a search all sort the same way.</p>
+<p>Counts below are as at 19 November 2026: <strong>300 issues</strong>.</p>
+<h2 id="the-four-families">The four families</h2>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Family</th>
+<th>What it is</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FR-</code>, <code>NFR-</code>, <code>TR-</code>, <code>BR-</code>, <code>UR-</code>, <code>RR-</code></td>
+<td><strong>Requirement</strong></td>
+<td>A statement of what must be true. Not a piece of work; the thing work is judged against.</td>
+<td><code>Requirement</code></td>
+</tr>
+<tr>
+<td><code>AT-</code></td>
+<td><strong>Test</strong></td>
+<td>A procedure that checks one or more requirements and records pass or fail.</td>
+<td><code>Test</code></td>
+</tr>
+<tr>
+<td><code>TASK-</code></td>
+<td><strong>Task</strong></td>
+<td>A unit of work that is neither: a document, a purchase, a repository change, a voice recording.</td>
+<td><code>Task</code></td>
+</tr>
+<tr>
+<td><code>ADR-</code></td>
+<td><strong>Decision</strong></td>
+<td>A design decision, recorded with its context, the options considered and the consequences.</td>
+<td><code>Task</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Kind</code> exists because a requirement and its test are different objects. A test is not a requirement
+with a tick next to it; it is evidence. Decisions are neither: they explain why a requirement or a
+design changed, and they are what you read when someone asks "why is it built this way?".</p>
+<h2 id="every-prefix-in-use">Every prefix in use</h2>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Meaning</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FR-</code></td>
+<td>Functional requirement — behaviour of the device</td>
+<td>70</td>
+</tr>
+<tr>
+<td><code>NFR-</code></td>
+<td>Non-functional requirement — performance, privacy, safety, usability, reliability, security, portability, maintainability</td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>TR-</code></td>
+<td>Technical requirement — interface, protocol, hardware, fixed implementation choice</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>BR-</code></td>
+<td>Business requirement — market, cost, deployment, delivery model</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>UR-</code></td>
+<td>User requirement — a need of the patient or the caregiver</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>RR-</code></td>
+<td>Regulatory requirement — claims, privacy, radio, data protection</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>AT-</code></td>
+<td>Acceptance test — the evidence for one or more requirements</td>
+<td>80</td>
+</tr>
+<tr>
+<td><code>TASK-</code></td>
+<td>Task — work that is neither a requirement nor a test</td>
+<td>92</td>
+</tr>
+<tr>
+<td><code>ADR-</code></td>
+<td>Architecture decision record</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="requirement-prefixes-in-detail">Requirement prefixes in detail</h2>
+<p>Functional and non-functional requirements carry a family: <code>FR-VIS-05</code> is the Vision family,
+requirement 5. Families:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Subject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CORE</code></td>
+<td>application shell, service, start-up</td>
+</tr>
+<tr>
+<td><code>VIS</code></td>
+<td>camera, pan, zoom</td>
+</tr>
+<tr>
+<td><code>ID</code></td>
+<td>face identity and enrolment</td>
+</tr>
+<tr>
+<td><code>TAC</code></td>
+<td>worn node: touch, force, BLE</td>
+</tr>
+<tr>
+<td><code>COMP</code></td>
+<td>listening window, composition, sequencing</td>
+</tr>
+<tr>
+<td><code>VOC</code></td>
+<td>gesture bank and vocabulary</td>
+</tr>
+<tr>
+<td><code>SPEECH</code></td>
+<td>spoken output, voices</td>
+</tr>
+<tr>
+<td><code>UI</code></td>
+<td>screens, layout, controls</td>
+</tr>
+<tr>
+<td><code>CLD</code></td>
+<td>caregiver path: dashboard, phone, publication</td>
+</tr>
+<tr>
+<td><code>PWR</code></td>
+<td>power</td>
+</tr>
+<tr>
+<td><code>MECH</code></td>
+<td>enclosure, stand, worn band</td>
+</tr>
+<tr>
+<td><code>PERF</code></td>
+<td>latency, frame rate, responsiveness</td>
+</tr>
+<tr>
+<td><code>PRIV</code></td>
+<td>data leaving the device</td>
+</tr>
+<tr>
+<td><code>SEC</code></td>
+<td>credentials, transport</td>
+</tr>
+<tr>
+<td><code>REL</code></td>
+<td>recovery, offline behaviour</td>
+</tr>
+<tr>
+<td><code>SAFE</code></td>
+<td>escalation, claims of harm</td>
+</tr>
+<tr>
+<td><code>USA</code></td>
+<td>usability</td>
+</tr>
+<tr>
+<td><code>PORT</code></td>
+<td>portability between machines</td>
+</tr>
+<tr>
+<td><code>MAINT</code></td>
+<td>testability, single repository</td>
+</tr>
+</tbody>
+</table>
+<h2 id="test-numbering">Test numbering</h2>
+<p><code>AT-&lt;area&gt;-&lt;nn&gt;</code> — for example <code>AT-TAC-05</code>, <code>AT-CLD-02</code>. The area matches the requirement family it
+checks, so <code>AT-VIS-03</code> is a vision test.</p>
+<p>A letter after the number marks a follow-on rather than a new test: <code>AT-TAC-02b</code> and <code>AT-TAC-02c</code>
+extend <code>AT-TAC-02</code>; <code>AT-PWR-01R</code>, <code>AT-PWR-02R</code>, <code>AT-PWR-03R</code> and <code>AT-VAL-01R</code> are rebuilds after the
+architecture change of 29 September. Test issues created before the requirement register existed keep
+their numbers; two that shared a number were renumbered rather than merged (<code>AT-VIS-06</code>).</p>
+<h2 id="task-numbering">Task numbering</h2>
+<p><code>TASK-&lt;area&gt;-&lt;nn&gt;</code> — for example <code>TASK-DEV-04</code>, <code>TASK-PM-02</code>, <code>TASK-UI-03</code>. The area is the work
+package the task belongs to, not the requirement it serves; a task's requirement labels say what it
+serves.</p>
+<h2 id="decision-records">Decision records</h2>
+<p><code>ADR-&lt;nnn&gt;</code> — currently one, <code>ADR-001</code>, the move of the interface from drawn OpenCV to Qt. An ADR
+states the context, the options that were considered, the decision and its consequences. It is
+labelled <code>decision</code> as well as carrying a requirement label, because a decision both serves a
+requirement (<code>NFR-USA-02</code>) and stands on its own.</p>
+<h2 id="how-a-requirement-points-at-its-tests">How a requirement points at its tests</h2>
+<p>A requirement names its evidence in two places:</p>
+<ul>
+<li>the <code>Tests</code> column on the project board — the suite and the test issue, e.g.
+  <code>#202 · test_tap_arming.py · AT-TAC-05</code></li>
+<li>its own description, under <strong>Verified by</strong>, where <code>#202</code> is a link that opens the test issue</li>
+</ul>
+<p>A requirement with no test says so: <code>none — power path not built</code>. That is a true statement about
+the project and it belongs on the board rather than in a footnote.</p>
+<h2 id="what-is-not-a-requirement">What is not a requirement</h2>
+<p>The 92 tasks are the project's own housekeeping: bills of materials, the risk register, the
+version-control practice, the meeting log, the screen tickets. They carry requirement labels because
+they serve those requirements, but they are not requirements and they are not tests.</p>
+<div class="pager"><a href="status.html">&larr; Status</a><span></span></div>
+<div class="footer">GestureVoice 2.0 — Hadj Benseddik, 151483237. Capstone I, SED700.</div>
+</main>
+</body>
+</html>

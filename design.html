@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design — GestureVoice 2.0</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="top"><div class="inner">
+  <a class="brand" href="index.html">GestureVoice 2.0</a>
+  <nav><a href="charter.html">Charter</a>
+  <a href="prototyping.html">Prototyping</a>
+  <a href="requirements.html">Requirements</a>
+  <a href="design.html" class="on">Design</a>
+  <a href="plan.html">Plan</a>
+  <a href="demo.html">Demo script</a>
+  <a href="acceptance.html">Acceptance results</a>
+  <a href="srs.html">Requirements register</a>
+  <a href="architecture.html">Architecture</a>
+  <a href="status.html">Status</a>
+  <a href="traceability.html">Traceability</a></nav>
+</div></div>
+<main>
+<h1 id="software-design-document-gesturevoice-20">Software Design Document — GestureVoice 2.0</h1>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author</td>
+<td>Hadj Benseddik, 151483237</td>
+</tr>
+<tr>
+<td>Date</td>
+<td><strong>14 December 2026</strong></td>
+</tr>
+<tr>
+<td>Version</td>
+<td>2.1.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Related documents:</strong> Requirements are specified in the Requirements Specification, where the identifiers FR, NFR, TR, BR, UR and RR are defined. Purpose, objectives and scope are in the Project Charter; the architectural model was first presented in the Prototyping Models; schedule and cost are in the Project Plan. This document describes how the delivered system is constructed.</p>
+<hr />
+<h2 id="1-architecture">1. Architecture</h2>
+<h3 id="11-style">1.1 Style</h3>
+<p>The device is a layered, ports-and-adapters architecture inside one process. There is one deployable unit, but it is not monolithic in structure: every responsibility sits in its own layer, every external device is behind a port, and dependencies point in one direction only, from the outside in.</p>
+<p>Four layers are defined, and the dependency rule is the core design constraint:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Components</th>
+<th>May depend on</th>
+<th>Must not depend on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device I/O</td>
+<td>camera, head, tactile, speech, display, cloud</td>
+<td>—</td>
+<td>perception, decision</td>
+</tr>
+<tr>
+<td>Perception</td>
+<td>landmarks, signatures, matcher, identity</td>
+<td>Device I/O</td>
+<td>Decision</td>
+</tr>
+<tr>
+<td>Decision (core)</td>
+<td>activation, states, composer, profiles, bank</td>
+<td>abstractions of I/O</td>
+<td>Qt, OpenCV, MediaPipe, BLE, HTTP</td>
+</tr>
+<tr>
+<td>Presentation</td>
+<td>five screens (Qt)</td>
+<td>Decision</td>
+<td>Device I/O directly</td>
+</tr>
+</tbody>
+</table>
+<p>The decision layer holds no import of Qt, mediapipe, opencv, bleak or requests. It receives frames, signatures and events as plain data and returns decisions, which is why a complete session can be executed in a test with no camera, no node and no window. This is also the reason the build is a single process and not a set of services: the modularity lives in the interfaces, and the costs of inter-process boundaries — serialisation, lifecycle management, a second scheduler — would buy nothing that the dependency rule does not already give.</p>
+<p>Hardware sits behind ports with interchangeable adapters: camera (USB, CSI, image file), head (GPIO servo, simulated), speech (Piper on the device, silent for tests), display (Qt, console), cloud (HTTP, stub). An adapter is selected at start-up from configuration, so the same decision code runs on a desk and on the board.</p>
+<h3 id="12-component-view">1.2 Component view</h3>
+<p><img alt="Figure 1 — component diagram of the delivered architecture" src="figures/design_architecture.png" /></p>
+<p><em>Figure 1 — components grouped by layer. The numbered arrows are the order of one request: 1 notification over BLE, 2 tap opens the window, 3 frames, 4–5 signatures, 6 match confirmed, 7 composition, 8 spoken, 9–10 published. Unnumbered arrows are supporting reads. The worn node and the caregiver dashboard are the only elements outside the process.</em></p>
+<p>The diagram shows the two entry points into the core. The first is a silent one: an 8-byte notification from the worn node reaches <code>tactile</code>, is classified into a band, and <code>activation</code> decides whether it opens a session window. The second is continuous: the camera feeds <code>landmarks</code>, which produces signatures; <code>matcher</code> compares the live signature against the active patient's recorded bank; <code>states</code> accepts a match only after it is confirmed over consecutive frames. <code>identity</code> runs alongside and decides whose bank is active. Once <code>states</code> closes the window it hands one composed request to <code>composer</code>, which chooses the destination, and the request leaves through <code>speech</code> or through <code>cloud</code>.</p>
+<h3 id="13-runtime-structure">1.3 Runtime structure</h3>
+<p>One process, four threads. The threads exist to isolate blocking, not to isolate logic.</p>
+<table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Loop</th>
+<th>Owns</th>
+<th>Must never</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capture</td>
+<td>camera read</td>
+<td>newest frame only</td>
+<td>wait on the engine</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>recognition, session state, composition</td>
+<td>every state transition</td>
+<td>wait on the screen</td>
+</tr>
+<tr>
+<td>Qt</td>
+<td>event loop, painting</td>
+<td>input and drawing</td>
+<td>make a decision</td>
+</tr>
+<tr>
+<td>Speech</td>
+<td>one worker, one queue</td>
+<td>audio order</td>
+<td>block the caller</td>
+</tr>
+</tbody>
+</table>
+<p>State is shared only through the core: the capture thread publishes an immutable frame reference; the Qt thread reads a snapshot of the session; the speech thread is fed work through a queue. The speech worker exists because phrases and short bites arrived out of order when two paths played them independently. One queue in gesture order is a design decision, recorded in §5.</p>
+<h2 id="2-high-level-design">2. High-level design</h2>
+<p>Each component is described by its responsibility, its input, its output and the components it collaborates with.</p>
+<p><strong>Camera:</strong> Owns the video source and the frame clock. <code>read_frame</code> returns the newest frame and discards those the engine has not consumed; <code>flush_buffer</code> clears stale frames before a decision so an old image is never paired with a current reading; <code>set_zoom</code> implements the digital crop with the crop centre held. Input: device index, file or still image. Output: a frame. Collaborates with <code>landmarks</code> and <code>states</code> (which opens and closes the camera for the window).</p>
+<p><strong>Head:</strong> Drives the pan servo. <code>centre</code>, <code>set_angle</code>, <code>sweep(lo, hi, step, dwell)</code> and <code>settle</code>. Angles are clamped to 15°–165° and the sweep reverses at each end, so the camera cable cannot wind. Three adapters — GPIO, simulated, none — selected at start-up. It is not fitted in Capstone I; the simulated adapter is what the tests exercise.</p>
+<p><strong>Landmarks:</strong> Runs the MediaPipe graphs and turns a frame into normalised signatures: hand, body pose and blendshapes. Normalisation translates to a reference origin and scales by a reference distance, which is what allows a gesture to match at different distances. A face crop can be passed to the face pass so the model is given the patient's pixels rather than the whole room.</p>
+<p><strong>Signatures:</strong> Converts landmark geometry into words: finger states, palm facing, pointing direction, which arm, which side. This is the layer the operator reads, and it exists so a wrong reading is visible before it becomes a wrong request.</p>
+<p><strong>Matcher:</strong> Compares a live signature with the stored signatures of the active bank. Weighted joint distance, per-mode thresholds, confirmation over consecutive frames and a cooldown after a match. Returns a <code>Match</code> record. It has no knowledge of meaning: a match is a slot index, not a sentence.</p>
+<p><strong>Identity:</strong> Owns face detection and recognition. <code>enrol</code> produces the embedding stored with a patient; <code>identify</code> returns the nearest patient above a threshold, or none. Identity decides whose bank is active; it never decides what a gesture means.</p>
+<p><strong>Profiles:</strong> The patient registry on disk. Creates, loads, lists and deletes a profile directory, and guarantees that deleting a patient removes every recording, image and clip with it.</p>
+<p><strong>Bank:</strong> The patient's vocabulary: up to nine slots per mode, each with a name, a sentence or a recorded clip, a recorded signature and a band. Nothing exists in a slot until it is recorded, so a patient is offered only what they demonstrated.</p>
+<p><strong>Activation:</strong> Interprets tactile events: which contact opens the window, and which pattern counts as the signature. Held as configuration (<code>GV_TAP_ARMING</code>) so the rule can be changed without touching the state machine.</p>
+<p><strong>States (session):</strong> The core state machine. <code>tick(now)</code> advances deadlines, <code>open_window</code> and <code>close_window</code> move the session, <code>phase()</code> reports the current phase for the screen. Time is passed in, not read, so every scenario is deterministic under test.</p>
+<p><strong>Composer:</strong> Turns a matched slot plus a band into a request: family, description, destination, priority. Applies the escalate-only rule, which allows priority to rise within a session and never to fall.</p>
+<p><strong>Speech:</strong> On-device synthesis (Piper) behind one queue. <code>say</code> for a phrase, <code>play</code> for a recorded clip, both serialised so they cannot overlap.</p>
+<p><strong>Cloud:</strong> Publishes the composed request over HTTPS with retry and backoff, and records the outcome. Failure never blocks the spoken path.</p>
+<p><strong>Tactile:</strong> BLE client for the worn node. Decodes 8-byte notifications, suppresses duplicates by event identifier, classifies force into the patient's bands and reports battery level.</p>
+<p><strong>Display:</strong> The five screens and their redraw rules (Section 6).</p>
+<p><strong>Node firmware (separate device):</strong> ESP32 sampling: capacitive contact and force. A press is reported only after a minimum dwell and after the inter-event gap, so one firm tap is one event and a resting hand is none. Bands, event identifier and battery are encoded into the notification.</p>
+<h3 id="21-interaction">2.1 Interaction</h3>
+<p><img alt="Figure 2 — sequence for one request" src="figures/design_sequence.png" /></p>
+<p><em>Figure 2 — one complete request from two taps to delivery. The window is opened by the node, not by the camera.</em></p>
+<p>The sequence shows the division of labour. The node is the only thing that can start a session; the camera cannot open its own window. The gesture is matched during the ten-second listening window, and the window closes immediately on a confirmed match. Priority is taken from the node during the following five seconds, which is why the grading phase is owned by <code>states</code> and not by <code>composer</code>. Delivery is a single call to either <code>speech</code> or <code>cloud</code>, chosen by destination.</p>
+<h3 id="22-session-state-model">2.2 Session state model</h3>
+<p><img alt="Figure 3 — state machine of the session" src="figures/design_states.png" /></p>
+<p><em>Figure 3 — states of one session. Every transition out of Idle is initiated by the node; every other transition is driven by time, a match or an error.</em></p>
+<p>The machine has nine states and no path that waits indefinitely: every waiting state carries a deadline, and the session ends on timeout whether or not the patient acts. <code>Grading</code> and <code>Composing</code> are separate because the first collects evidence (force over five seconds) and the second applies rules (destination, escalate-only) — separating them is what allows the rule to be tested without hardware.</p>
+<h2 id="3-class-model">3. Class model</h2>
+<p><img alt="Figure 4 — class diagram of the core" src="figures/design_classes.png" /></p>
+<p><em>Figure 4 — the classes that carry state, and the associations between them. Arrows with an open head are uses; the diamond marks composition.</em></p>
+<p>The model is deliberately shallow. <code>SessionState</code> is the only object that knows the clock and the phase; <code>Composer</code> is stateless apart from policy; <code>Tactile</code> and <code>Activation</code> sit on the input path and hold no session state. <code>Profiles</code> composes <code>Bank</code>: a bank cannot exist without an owner, and deleting the owner deletes the banks. <code>Camera</code>, <code>Landmarks</code> and <code>Matcher</code> are dependencies in the use direction only; none of them stores a reference back into the session, which is what keeps the dependency arrows pointing inward.</p>
+<h2 id="4-data-design">4. Data design</h2>
+<p>All persistent state is one directory per patient, under <code>device/profiles/&lt;patient&gt;/</code>:</p>
+<pre><code class="language-text">profiles/&lt;patient&gt;/
+    gestures.json      signatures by mode and slot, with name, sentence or clip, band
+    settings.json      threshold, language, default destination, calibration bands
+    profile.jpg        enrolment reference image
+    audio/             recorded clips referenced by a slot
+    &lt;mode&gt;/&lt;slot&gt;.jpg  reference image per recorded gesture
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Fields</th>
+<th>Lifetime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gesture record</td>
+<td>name, joints, source, sentence or clip, band</td>
+<td>With the profile</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>matched slot, family, destination, priority, phase</td>
+<td>Memory and log</td>
+</tr>
+<tr>
+<td>Published request</td>
+<td>alert_type, description, patient, priority, route, device_id, timestamp</td>
+<td>Sent; logged</td>
+</tr>
+</tbody>
+</table>
+<p>The published request carries no image, embedding or video. No egress is a property of this record, as required by RR-04.</p>
+<p><strong>Wireless event, 8 bytes:</strong> event_id u8, event_type u8, tap_count u8, duration_ms u16, band u8, battery_pct u8. Fixed width, so a notification is one packet and cannot be split by the stack.</p>
+<h2 id="5-alternate-designs">5. Alternate designs</h2>
+<p>Four architectures were considered for the same requirements. Each was scored 1 to 5 against six criteria, weighted before scoring, and the totals were compared. Scores are argued in the prose below the table rather than left as numbers.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Weight</th>
+<th>A. Single board, layered</th>
+<th>B. Three boards: laptop, node, radio module</th>
+<th>C. Thin client, cloud recognition</th>
+<th>D. Modular processes on one board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works offline</td>
+<td>0.25</td>
+<td>5</td>
+<td>5</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Response latency</td>
+<td>0.20</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Privacy by construction</td>
+<td>0.15</td>
+<td>5</td>
+<td>5</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>0.15</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>0.10</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Simplicity of build and deploy</td>
+<td>0.15</td>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Weighted total</strong></td>
+<td><strong>1.00</strong></td>
+<td><strong>4.35</strong></td>
+<td><strong>3.45</strong></td>
+<td><strong>2.40</strong></td>
+<td><strong>4.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>A — chosen.</em> Scores highest on the three criteria that matter most to the patient: it recognises with no network, answers within a window the patient can perceive, and keeps every image on the device. It loses on power and simplicity because one board does everything.</p>
+<p><em>B</em> is functionally equivalent but pays for two extra boards in cost, power and assembly, and requires a second protocol between them. It scored 3.45 and was rejected on the same requirements it satisfies.</p>
+<p><em>C</em> fails the two heaviest criteria by construction: recognition in the cloud needs a network and a round trip, and it moves images off the device. 2.40, rejected.</p>
+<p><em>D</em> is the closest competitor at 4.00 and the most interesting: the same modularity, enforced by process boundaries rather than by interfaces. It lost on simplicity — four processes to start, supervise and debug on a device that has to run unattended. The interfaces in §1.1 capture most of what D offers without that cost; had the device needed to survive the failure of one component, D would have won.</p>
+<p>The weights reflect the requirements, not the outcome: offline operation and privacy are mandatory (<code>NFR-PORT</code>, <code>RR-04</code>), latency is the patient experience, cost and power are constrained by a student budget. If simplicity were weighted double, D would overtake A; that sensitivity is the reason the choice is recorded with its weights rather than as a bare preference.</p>
+<h2 id="6-human-interface-design">6. Human interface design</h2>
+<p>Five screens, mouse only. The screen is a commissioning surface: in normal use the device is unattended and nobody looks at it.</p>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Carries</th>
+<th>Why separate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Live</td>
+<td>camera view, recognised pose in words, patient, window phase, band, last request</td>
+<td>The only screen used while running; must answer what the device thinks it sees at a glance</td>
+</tr>
+<tr>
+<td>Models</td>
+<td>per-column method choice (geometric or trained encoder), model state, thresholds</td>
+<td>Changing the recogniser is commissioning, not operation</td>
+</tr>
+<tr>
+<td>Patient</td>
+<td>list, create, select, delete, enrolment</td>
+<td>Identity is set once per patient</td>
+</tr>
+<tr>
+<td>Bank</td>
+<td>nine slots per mode, name, sentence or clip, record, re-record, insert a part</td>
+<td>The patient's vocabulary is the product; recording must be possible with one hand</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td>composed requests with destination, priority, outcome</td>
+<td>Proves delivery; what a caregiver checks after the fact</td>
+</tr>
+</tbody>
+</table>
+<p>Controls outline on hover; there is no cursor sprite and no hover box over anything that is not a control. Colour is not the only carrier of state: every state is written in words as well as coloured.</p>
+<h2 id="7-low-level-design">7. Low-level design</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Interface</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config</code></td>
+<td>constants, env overrides</td>
+<td>Paths, thresholds, timings, servo limits, feature flags</td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td><code>open_source</code>, <code>read_frame</code>, <code>flush_buffer</code>, <code>set_zoom</code>, <code>release</code></td>
+<td>USB, CSI, image, video; crop-and-scale zoom</td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td><code>centre</code>, <code>set_angle</code>, <code>sweep</code>, <code>settle</code></td>
+<td>Clamped 15°–165°, reversing sweep</td>
+</tr>
+<tr>
+<td><code>landmarks</code></td>
+<td><code>hand_signature</code>, <code>pose_signature</code>, <code>blendshape_signature</code>, <code>normalise</code></td>
+<td>MediaPipe; pose weights mask the face</td>
+</tr>
+<tr>
+<td><code>identity</code></td>
+<td><code>enrol</code>, <code>identify</code>, <code>match</code></td>
+<td>YuNet detection, SFace embedding</td>
+</tr>
+<tr>
+<td><code>profiles</code></td>
+<td><code>list</code>, <code>create</code>, <code>load</code>, <code>delete</code>, <code>save_settings</code></td>
+<td>One directory per patient</td>
+</tr>
+<tr>
+<td><code>bank</code></td>
+<td><code>record</code>, <code>save</code>, <code>load</code>, <code>slots</code>, <code>definition</code></td>
+<td>Nine slots per mode</td>
+</tr>
+<tr>
+<td><code>matcher</code></td>
+<td><code>compare</code>, <code>threshold</code></td>
+<td>Distance, confirmation, cooldown</td>
+</tr>
+<tr>
+<td><code>signatures</code></td>
+<td><code>describe_hand</code>, <code>describe_body</code>, <code>describe_face</code>, <code>finger_direction</code></td>
+<td>Geometry to words</td>
+</tr>
+<tr>
+<td><code>tactile</code></td>
+<td><code>poll</code>, <code>band_of</code>, <code>calibrate</code>, <code>battery</code></td>
+<td>Duplicate suppression, banding</td>
+</tr>
+<tr>
+<td><code>composer</code></td>
+<td><code>from_gesture</code>, <code>escalate_only</code></td>
+<td>Family, destination, priority</td>
+</tr>
+<tr>
+<td><code>states</code></td>
+<td><code>tick</code>, <code>open_window</code>, <code>close_window</code>, <code>phase</code></td>
+<td>Session machine with injected clock</td>
+</tr>
+<tr>
+<td><code>speech</code></td>
+<td><code>say</code>, <code>play</code>, <code>queue</code>, <code>stop</code></td>
+<td>Piper, one worker</td>
+</tr>
+<tr>
+<td><code>cloud</code></td>
+<td><code>publish</code>, <code>health</code></td>
+<td>HTTPS POST, retry, outcome</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td><code>start</code>, <code>stop</code>, <code>watchdog</code></td>
+<td>Entry, logging, supervision</td>
+</tr>
+</tbody>
+</table>
+<p>Two recognition methods share the matcher interface: the geometric one described above, which needs no model file, and a trained encoder exported to NumPy weights (<code>models/*.npz</code>), selectable per column on the Models screen. Both return the same <code>Match</code> record, which is why composition, speech and publication did not change when the second was added.</p>
+<h2 id="8-traceability">8. Traceability</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement family</th>
+<th>Design elements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-TAC</td>
+<td><code>tactile</code>, node firmware, §4 event record</td>
+</tr>
+<tr>
+<td>FR-SIG, FR-MAT</td>
+<td><code>landmarks</code>, <code>signatures</code>, <code>matcher</code>, §2.1</td>
+</tr>
+<tr>
+<td>FR-ID</td>
+<td><code>identity</code>, <code>profiles</code>, §4 profile store</td>
+</tr>
+<tr>
+<td>FR-COMP</td>
+<td><code>composer</code>, <code>states</code>, §2.2</td>
+</tr>
+<tr>
+<td>FR-SPK</td>
+<td><code>speech</code>, §6 Live</td>
+</tr>
+<tr>
+<td>FR-CLD</td>
+<td><code>cloud</code>, §4 published record</td>
+</tr>
+<tr>
+<td>FR-UI</td>
+<td><code>display</code>, §6</td>
+</tr>
+<tr>
+<td>FR-VIS</td>
+<td><code>camera</code>, <code>head</code>; pan not fitted</td>
+</tr>
+<tr>
+<td>NFR-PERF</td>
+<td>capture thread, frame flush, §1.3</td>
+</tr>
+<tr>
+<td>NFR-USA</td>
+<td><code>signatures</code> words, Live screen</td>
+</tr>
+<tr>
+<td>TR-*</td>
+<td>§4 records, §7 interfaces</td>
+</tr>
+<tr>
+<td>RR-04</td>
+<td>§4 published record carries text only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-what-this-design-does-not-cover">9. What this design does not cover</h2>
+<ul>
+<li>Pan hardware: <code>head</code> is complete against a simulated adapter; servo, bracket and 5 V rail are Capstone II.</li>
+<li>Status display: the screen is the status surface; a panel on the case is Capstone II.</li>
+<li>Power design: the two-rail arrangement is specified in the plan; sizing and wake behaviour are Capstone II.</li>
+<li>The hosted dashboard: unchanged in function and outside this document.</li>
+</ul>
+<div class="pager"><a href="requirements.html">&larr; Requirements</a><a href="plan.html">Plan &rarr;</a></div>
+<div class="footer">GestureVoice 2.0 — Hadj Benseddik, 151483237. Capstone I, SED700.</div>
+</main>
+</body>
+</html>

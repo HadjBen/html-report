@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototyping — GestureVoice 2.0</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="top"><div class="inner">
+  <a class="brand" href="index.html">GestureVoice 2.0</a>
+  <nav><a href="charter.html">Charter</a>
+  <a href="prototyping.html" class="on">Prototyping</a>
+  <a href="requirements.html">Requirements</a>
+  <a href="design.html">Design</a>
+  <a href="plan.html">Plan</a>
+  <a href="demo.html">Demo script</a>
+  <a href="acceptance.html">Acceptance results</a>
+  <a href="srs.html">Requirements register</a>
+  <a href="architecture.html">Architecture</a>
+  <a href="status.html">Status</a>
+  <a href="traceability.html">Traceability</a></nav>
+</div></div>
+<main>
+<h1 id="initial-prototyping-models">Initial Prototyping Models</h1>
+<p><strong>GestureVoice 2.0</strong> — a touch-and-gesture communication device for a non-verbal patient</p>
+<p>Hadj Benseddik · 151483237 · SED700 Capstone I · 31 October 2026</p>
+<hr />
+<h2 id="1-purpose">1. Purpose</h2>
+<p>GestureVoice is an assistive communication device for people who have lost speech and fine motor control but retain cognitive comprehension. Patients who cannot use touchscreens, keyboards, or standard call buttons can still communicate using small voluntary movements. The patient taps a worn tactile sensor to open a communication window. A camera identifies the person, tracks their hand, body, or facial gesture, and matches it against a personalized dictionary of recorded requests (such as water, washroom, or pain). The composed request is spoken aloud in the room, shown on the device screen, and sent over the internet to a caregiver dashboard and phone.</p>
+<p>Three models are presented:</p>
+<ul>
+<li><em>Architectural model</em> — system blocks, component responsibilities, communication links, and data boundaries.</li>
+<li><em>User interface model</em> — operational displays, system states, and caregiver workflows.</li>
+<li><em>Algorithmic model</em> — image processing, landmark normalization, gesture matching, and request composition.</li>
+</ul>
+<p>This document is the specification for all three models, for the bench prototype and for the product build that follows it.</p>
+<hr />
+<h2 id="2-architectural-model">2. Architectural model</h2>
+<h3 id="21-three-domains">2.1 Three domains</h3>
+<p><img alt="Figure 1 — the three domains and what crosses between them" src="figures/prototyping_system.svg" /></p>
+<p>The system is divided into three functional domains:</p>
+<p>The worn node contains sensing and short-range wireless communication only. It contains no camera, display, identity storage, or external network connection beyond a Bluetooth Low Energy (BLE) link to the main unit. It is designed to be worn on a wrist or hand, to run from a single rechargeable lithium cell and to sleep between touches; the bench build is powered from USB and does not yet sleep.</p>
+<p>The main unit handles all primary computation: video capture, landmark extraction, facial identification, gesture matching, request composition, audio synthesis, and cloud publishing. Hosted on a Raspberry Pi 5 single-board computer, it is the sole component that interprets gesture meanings. The enclosure and battery pack belong to the product build; the bench unit runs from a USB supply.</p>
+<p>The caregiver path operates over the internet. The main unit sends composed alerts to a cloud service using outbound HTTPS. The cloud service pushes real-time updates to the caregiver's browser dashboard and routes urgent notifications to mobile phones via a messaging API. The main unit holds no messaging credentials and maintains no persistent cloud state.</p>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Payload</th>
+<th>Protocol</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node → Main Unit</td>
+<td>8-byte touch event</td>
+<td>BLE GATT Notification</td>
+<td>Inbound to unit (with ACK)</td>
+</tr>
+<tr>
+<td>Main Unit → Cloud</td>
+<td>Composed request (<code>alert_type</code>, <code>description</code>, <code>patient</code>)</td>
+<td>HTTPS POST (<code>/api/alert</code>)</td>
+<td>Outbound only</td>
+</tr>
+<tr>
+<td>Main Unit → Cloud</td>
+<td>Device heartbeat (every 5 seconds)</td>
+<td>HTTPS POST (<code>/api/state</code>)</td>
+<td>Outbound only</td>
+</tr>
+<tr>
+<td>Cloud → Dashboard</td>
+<td>Live alerts, state updates, cancellations</td>
+<td>WebSocket (Socket.IO)</td>
+<td>Server push</td>
+</tr>
+<tr>
+<td>Cloud → Caregiver</td>
+<td>Notification text</td>
+<td>HTTPS (Twilio WhatsApp API)</td>
+<td>Outbound from cloud</td>
+</tr>
+</tbody>
+</table>
+<p>Video frames are processed in memory and never leave the main unit. The unit opens no inbound network ports, protecting patient privacy in home and care settings.</p>
+<h3 id="22-architectural-partitioning-rationale">2.2 Architectural Partitioning Rationale</h3>
+<p>The architecture follows a clear division of responsibility: the worn node detects events, and the main unit decides.</p>
+<p>Keeping the worn node simple keeps it small, inexpensive, and low-power, allowing it to be built around a compact rechargeable battery rather than a larger pack. Because the node holds no patient data and makes no routing decisions, a node malfunction cannot misroute an alert or misidentify a patient. All configuration, vision models, and dictionary updates remain on the main unit, where they can be serviced without disturbing the patient. Limiting the node to basic contact reporting also keeps the communication interface small: a single 8-byte record with a link-layer acknowledgement.</p>
+<p>The trade-off is that the main unit is on the critical path for all outputs. If the unit battery runs flat, requests cannot be processed. To handle this, the unit sends a heartbeat every five seconds so the dashboard can immediately distinguish an idle device from an offline unit.</p>
+<h3 id="23-components">2.3 Components</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raspberry Pi 5 (4 GB)</td>
+<td>Core compute board for computer vision and system services</td>
+<td>System host</td>
+</tr>
+<tr>
+<td>MicroSD card (32 GB, A2)</td>
+<td>Operating system, application code, and patient profile storage</td>
+<td>On-board slot</td>
+</tr>
+<tr>
+<td>Active Cooler</td>
+<td>Thermal management under sustained vision processing</td>
+<td>Dedicated 2-pin PWM fan header</td>
+</tr>
+<tr>
+<td>Camera Module 3 Wide (102° FOV)</td>
+<td>Primary camera for patient tracking</td>
+<td>CSI-0 via flexible flat cable *</td>
+</tr>
+<tr>
+<td>Pan servo (SG90 class)</td>
+<td>Horizontal camera aiming during user acquisition</td>
+<td>GPIO 12 (Pin 32), hardware PWM</td>
+</tr>
+<tr>
+<td>ST7735 1.8-inch display</td>
+<td>Screen showing device state and composed requests</td>
+<td>SPI0 (Data/Command GPIO 24, Reset GPIO 25)</td>
+</tr>
+<tr>
+<td>Bluetooth speaker</td>
+<td>Local room audio for spoken requests</td>
+<td>Bluetooth A2DP audio</td>
+</tr>
+<tr>
+<td>USB-C power bank (5 V $\ge$ 3 A)</td>
+<td>Portable power supply for untethered operation</td>
+<td>USB-C power input</td>
+</tr>
+<tr>
+<td>ESP32-C3 Super Mini</td>
+<td>Microcontroller for touch sensing, force sampling, and BLE</td>
+<td>BLE radio, 3.7 V cell input *</td>
+</tr>
+<tr>
+<td>TTP223 capacitive module</td>
+<td>Zero-force proximity and touch detection</td>
+<td>D18 (GPIO 18) on bench, GPIO 3 on final PCB</td>
+</tr>
+<tr>
+<td>FSR402 force-sensing resistor</td>
+<td>Force measurement for priority escalation</td>
+<td>ADC1 (GPIO 34 on bench, GPIO 4 on final PCB, 10 kΩ pull-down)</td>
+</tr>
+<tr>
+<td>Sensing electrode (25–40 mm)</td>
+<td>Contact target area for finger or hand placement</td>
+<td>TTP223 input terminal</td>
+</tr>
+<tr>
+<td>TP4056 charge controller</td>
+<td>Single-cell lithium battery charging and protection</td>
+<td>Direct battery interface</td>
+</tr>
+<tr>
+<td>MT3608 boost converter</td>
+<td>3.7 V to 5.0 V step-up for bench microcontroller board</td>
+<td>Bench breadboard only</td>
+</tr>
+</tbody>
+</table>
+<p>Components marked with an asterisk (*) are temporary bench substitutions: a standard USB webcam and an ESP32-WROOM board substitute for the CSI camera and ESP32-C3 respectively. They provide functional equivalence and are easier to rewire on a breadboard during firmware bring-up.</p>
+<h3 id="24-worn-node-electrical-interconnect-and-power-distribution">2.4 Worn Node Electrical Interconnect and Power Distribution</h3>
+<p><img alt="Figure 2 — the worn node: pins, divider, pull-down and power path" src="figures/prototyping_node_wiring.svg" /></p>
+<p>Four wiring rules protect components and ensure stable sensor readings:</p>
+<ul>
+<li>The capacitive sensor runs from the regulated 3.3 V rail so its output matches the microcontroller logic level.</li>
+<li>The force sensor is read on ADC1 (GPIO 34 on bench, GPIO 4 on C3), because ADC2 cannot be used reliably while Wi-Fi or Bluetooth is active.</li>
+<li>All modules share a common ground plane to prevent floating voltage references.</li>
+<li>The boost converter must be set to 5.0 V with a multimeter before connecting the microcontroller board.</li>
+</ul>
+<p>The force sensor tabs must be connected using flexible stranded wire rather than solid core, which can break under repeated wrist band movement.</p>
+<h3 id="25-deployment">2.5 Deployment</h3>
+<table>
+<thead>
+<tr>
+<th>Subsystem</th>
+<th>Platform</th>
+<th>Execution Model</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device service</td>
+<td>Raspberry Pi 5</td>
+<td>Background service; starts at boot once installed on the unit</td>
+<td>Camera capture, landmarking, matching, speech, publication</td>
+</tr>
+<tr>
+<td>Setup tool</td>
+<td>Pi 5 or bench PC</td>
+<td>Manual execution during fitting</td>
+<td>Patient enrollment, photo capture, gesture bank recording</td>
+</tr>
+<tr>
+<td>Node firmware</td>
+<td>ESP32</td>
+<td>Embedded boot loop</td>
+<td>Touch detection, force sampling, BLE notification dispatch</td>
+</tr>
+<tr>
+<td>Cloud backend</td>
+<td>Public cloud server</td>
+<td>Persistent service</td>
+<td>Alert ingestion, dashboard WebSockets, WhatsApp messaging</td>
+</tr>
+</tbody>
+</table>
+<p>The device service and setup tool share the same landmark and gesture library. Gestures recorded during setup are immediately usable by the runtime service without file conversion. The setup tool is used only for configuration; the deployed unit runs headless.</p>
+<hr />
+<h2 id="3-user-interface-model">3. User interface model</h2>
+<h3 id="31-user-roles-and-interaction-surfaces">3.1 User Roles and Interaction Surfaces</h3>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Target User</th>
+<th>Interaction Pattern</th>
+<th>Design Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integrated display</td>
+<td>Patient and bedside attendants</td>
+<td>Read-only visual feedback</td>
+<td>High-contrast viewing across a room, using color before text</td>
+</tr>
+<tr>
+<td>Web dashboard</td>
+<td>Remote caregivers</td>
+<td>Multi-patient status, alert intake, request clearing</td>
+<td>Fast comprehension and minimal effort without training</td>
+</tr>
+<tr>
+<td>Setup tool</td>
+<td>Clinician or caregiver during fitting</td>
+<td>Patient enrollment, photo registration, gesture recording</td>
+<td>Step-by-step review, confirmation, and safe file saving</td>
+</tr>
+</tbody>
+</table>
+<p>The patient does not operate menus or buttons. They only need to touch the worn sensor to start an interaction, and can confirm status by looking at the screen color and text.</p>
+<h3 id="32-device-states">3.2 Device states</h3>
+<p><img alt="Figure 3 — the five states the patient's unit passes through, and the fault state" src="figures/fig_states.svg" /></p>
+<p>Each state uses a distinct background color on the screen so caregivers and patients can read the status at a glance across the room:</p>
+<ul>
+<li><strong>Unidentified (Gray):</strong> The unit is on and searching for an enrolled patient in frame.</li>
+<li><strong>Identified (Blue):</strong> The patient is recognized. The unit is idle and waiting for a touch.</li>
+<li><strong>Listening (Yellow):</strong> The patient touched the sensor. A 10-second window is open, during which one or more gestures may be signed.</li>
+<li><strong>Hold (Orange):</strong> A matching gesture is recognized and must be held for two seconds.</li>
+<li><strong>Request (Green):</strong> The request is confirmed, displayed, spoken aloud, and sent to the cloud.</li>
+<li><strong>Fault (Red):</strong> An issue occurred (such as a disconnected camera), alerting caregivers.</li>
+</ul>
+<p>If the 10-second listening window expires without a gesture, the unit returns quietly to the identified idle state. This is treated as a cancelled attempt rather than an error.</p>
+<p><img alt="Figure 4 — the bench viewer's live pipeline, in the LISTENING state" src="figures/fig_viewer_live.png" /></p>
+<p><em>The live pipeline after a window has closed: the frame and landmark skeleton, what the camera is reading across the bottom of the picture, the state panel with the nearest recorded gesture and its error, and the window's record of every motion in order. The completed three-part definition appears as the span <code>(9–11) = test3</code>, and the lines stay on screen after the close so the operator can read back what was signed.</em></p>
+<h3 id="33-the-dashboard">3.3 The dashboard</h3>
+<p><img alt="Figure 5 — the deployed caregiver dashboard" src="figures/fig_dash_live.png" /></p>
+<p><em>The deployed dashboard: one bar per meaning in the analytics — including the three-part definition <code>test3</code>, which has no fixed category of its own — the digital twin of the patient's own screen, reporting the unit idle and waiting for a touch, and the paged feed, which carries the request that definition produced.</em></p>
+<p>The web dashboard displays a single overview page with four sections. The feed is paged, twenty records at a time, with the pager above the list; the chart counts the whole record rather than the page, so a figure read off it is never a figure read off the visible slice. A request produced by a multi-part definition is carried under that definition's own name, so it appears in both the chart and the feed as itself rather than being folded into one of the fixed categories.</p>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Content</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header</td>
+<td>Patient selector, connection status, clear button</td>
+<td>Ensures displayed alerts and metrics apply to the selected individual</td>
+</tr>
+<tr>
+<td>Digital Twin</td>
+<td>Real-time replica of the patient's local display</td>
+<td>Shows remote staff exactly what the patient sees on their screen</td>
+</tr>
+<tr>
+<td>Live Feed</td>
+<td>Chronological list of incoming requests with timestamps</td>
+<td>Shows active requests immediately, sorted newest first</td>
+</tr>
+<tr>
+<td>Activity Chart</td>
+<td>One bar per meaning for the selected scope, definitions included</td>
+<td>Shows daily patterns without confusing total counts with pending needs</td>
+</tr>
+</tbody>
+</table>
+<p>Three practical behaviors are implemented:</p>
+<ul>
+<li>Withdrawn requests remain visible in the feed with a strike-through badge so caregivers know an alert was cancelled rather than missed.</li>
+<li>The page updates automatically via WebSockets without requiring a browser refresh.</li>
+<li>If a device stops sending heartbeats for 12 seconds, the dashboard marks it offline so caregivers do not mistake an inoperative unit for an idle one.</li>
+</ul>
+<h3 id="34-the-setup-tool">3.4 The setup tool</h3>
+<p>Because motor capability varies between patients, gesture dictionaries cannot be hardcoded. The setup tool allows a caregiver or clinician to configure a personalized dictionary across five screens:</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Displayed Information</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Live Pipeline</td>
+<td>Camera stream with tracked landmark skeleton</td>
+<td>Verifies camera framing and tracking before recording</td>
+</tr>
+<tr>
+<td>Landmark Regions</td>
+<td>Cropped views for hand, body, and face models</td>
+<td>Verifies image detail sent to each landmark model</td>
+</tr>
+<tr>
+<td>Patient Record</td>
+<td>Enrolled name, reference photo, and profile data</td>
+<td>Interface for profile management and identification checks</td>
+</tr>
+<tr>
+<td>Gesture Dictionary</td>
+<td>Table of enrolled gestures with thumbnail images</td>
+<td>Editable view of recorded gesture mappings</td>
+</tr>
+<tr>
+<td>Telemetry Log</td>
+<td>Outbound alert events and server responses</td>
+<td>Separates vision recognition testing from network debugging</td>
+</tr>
+</tbody>
+</table>
+<p>Recording a gesture requires explicit review:</p>
+<ol>
+<li>Select a slot in the gesture bank (e.g., Slot 1: Water).</li>
+<li>Choose tracking focus: hand, body pose, or face.</li>
+<li>Check the live preview to verify framing.</li>
+<li>Hold the gesture for two seconds until the progress indicator fills.</li>
+<li>Review the captured thumbnail, then save or discard.</li>
+</ol>
+<p>The hold timer resets if landmarks leave the frame, ensuring only stable postures are saved. All controls use standard mouse input, avoiding complex keyboard shortcuts during patient setup.</p>
+<p>A definition of several parts is built from gestures already recorded: the operator selects them in the order they should be signed, reviews the sequence and names the result. No new movement is taught, so a vocabulary can be extended during a fitting session.</p>
+<p>Each part is recorded on its own and carries the tracking focus it was captured with, so a definition whose first part is a facial expression, second a hand shape and third a body posture is three parts in three modes, each compared at match time against only the model it was recorded with. Parts can be re-recorded or renamed individually once the definition exists, without disturbing the others, and the bank can be filtered by how many parts a definition holds so that a dictionary of many definitions stays navigable.</p>
+<p><img alt="Figure 6 — the gesture bank, as the operator sees it" src="figures/fig_viewer_bank.png" /></p>
+<p><em>The gesture bank filtered to three-part definitions: each part with the frame it was recorded from and the tracking family it was captured in — the second definition begins with a face part and continues with two hand parts — followed by the thresholds the bank was recorded against.</em></p>
+<h3 id="35-fault-handling-and-exception-modes">3.5 Fault Handling and Exception Modes</h3>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Display Indication</th>
+<th>System Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera blocked or disconnected</td>
+<td>Red Fault screen</td>
+<td>Skips frame, logs warning, waits for recovery</td>
+</tr>
+<tr>
+<td>Face not recognized</td>
+<td>Stays on Unidentified screen</td>
+<td>Does not open session or attribute requests</td>
+</tr>
+<tr>
+<td>Gesture not recognized</td>
+<td>Returns to Identified screen</td>
+<td>Closes listening window; sends nothing</td>
+</tr>
+<tr>
+<td>Worn node battery dead</td>
+<td>Main unit stays idle</td>
+<td>Reports normal unit state; logs missing node</td>
+</tr>
+<tr>
+<td>Internet disconnected</td>
+<td>Warning badge in logs</td>
+<td>Stores alert locally to retry; displays locally</td>
+</tr>
+<tr>
+<td>Clear button clicked with no patient</td>
+<td>Dialog prompt</td>
+<td>Clears only the latest request</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-algorithmic-model">4. Algorithmic model</h2>
+<h3 id="41-frame-processing-pipeline">4.1 Frame Processing Pipeline</h3>
+<p><img alt="Figure 7 — one frame through the pipeline, and the window it fills" src="figures/fig_loop.svg" /></p>
+<p>Each video frame passes through a straightforward processing sequence:</p>
+<ol>
+<li><em>Frame Capture:</em> Reads the camera frame and checks image validity.</li>
+<li><em>Landmark Extraction:</em> Runs MediaPipe models to extract coordinates for hands, body pose, and face mesh.</li>
+<li><em>Identification:</em> Compares face landmarks against enrolled patient embeddings.</li>
+<li><em>Window Check:</em> Checks if a tactile touch event opened the listening window. If closed, frame processing stops here.</li>
+<li><em>Matching:</em> In an open window, compares live landmarks against the patient's recorded gesture dictionary.</li>
+<li><em>Hold Verification:</em> Requires the candidate gesture to be held continuously for two seconds.</li>
+<li><em>Window Recording:</em> Enters the held gesture into the window record, once, in the order it was signed. Nothing is sent while the window is open.</li>
+<li><em>Window Interpretation:</em> At the close of the window, reads the complete record and reduces it to the requests it makes (Section 4.4).</li>
+<li><em>Request Synthesis:</em> Composes each request, speaks it aloud, updates the display, and posts it to the cloud.</li>
+</ol>
+<p>Facial identification runs continuously so the device always knows who is present. Gesture matching runs only after a touch. This saves compute power and prevents ambient movements from triggering accidental requests. The window closes on the ten-second timeout or on a cancel; a match never closes it early, because a gesture signed afterwards can change what the whole window means.</p>
+<h3 id="42-how-a-gesture-is-identified">4.2 How a Gesture Is Identified</h3>
+<p>Every gesture is identified the same way: by comparison with the dictionary. A live frame is reduced to a signature, that signature is compared with the recordings in the bank for the same family, and the closest one is accepted if it falls inside that family's tolerance. If nothing falls inside it, the frame is not a gesture. Nothing is learned at recognition time, and a new recording enters the dictionary without any retraining.</p>
+<p>What differs between the three families is what is compared.</p>
+<p><strong>A hand is compared by description.</strong> Both the live hand and the recorded one are first put into the same frame: the wrist at the origin, the wrist-to-knuckle axis turned upright, and the hand's own size — wrist to knuckles — divided out. Three readings are then taken from that frame, and they are what the comparison uses:</p>
+<ol>
+<li><strong>Which fingers are extended</strong>, measured as the distance from each fingertip to the wrist divided by the distance from that finger's own first joint to the wrist, with the test set at 1.25. On the recorded gestures an extended finger reads 1.70 to 1.91 and a closed one 0.46 to 0.94, so the test is not marginal.</li>
+<li><strong>Which way the hand points</strong>, from the angle of the wrist-to-knuckle axis: up, down, left or right, accepted within 45° of the recorded angle.</li>
+<li><strong>Which side of the hand faces the camera</strong>, from the sign of the cross product of the index-knuckle and little-knuckle directions, read against a constant calibrated to the camera.</li>
+</ol>
+<p>Two hands are the same gesture when all three agree: the same fingers extended, the same palm side, and a direction within 45°. Coordinates are not compared at all. That is why an index held at ten degrees or at thirty is the same index, why the same hand palm-away is a different gesture from palm-towards, and why a fist is not an index finger however carefully it is placed.</p>
+<p><strong>Body and face are compared numerically.</strong> Neither reduces to a short list of readings, so both are compared as normalized coordinates against two limits — the largest single-point error and the average over all points. A body pose is centred on the left shoulder and scaled by shoulder width, and is checked a second time on its shape: the distances between its landmarks divided by their mean, so that a posture in the right place with the limbs arranged differently fails even when its points sit inside the same box. A face is measured in units of the distance between the eyes, and its expression is compared separately on the blendshape channels.</p>
+<p>The principle is therefore the same in all three families — compare against the dictionary, accept within tolerance — while the measure changes with the thing measured: a short vocabulary of readings for a hand, because a hand gesture is a short vocabulary, and distance plus shape for a body and a face, because they are not. Section 4.3 gives the numbers each family is held to.</p>
+<p>A meaning need not be a single gesture. A definition may be an ordered combination of gestures the patient already knows (Section 3.4), so the dictionary can hold meanings built from movements already recorded, and Section 4.4 describes how a window containing several of them is read.</p>
+<h3 id="43-matching-criteria-and-thresholds">4.3 Matching Criteria and Thresholds</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Identity</th>
+<th>Bounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hand</td>
+<td>Which fingers are extended, which way they point, which side faces the camera</td>
+<td>Orientation within 45°; at least 90 % of the 21 landmarks visible</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>33 pose landmarks, plus hands and head when both recordings have them</td>
+<td>0.45 maximum, 0.25 average; geometry 0.60 maximum, 0.18 average</td>
+</tr>
+<tr>
+<td>Face, shape</td>
+<td>65 shape points in units of inter-eye distance</td>
+<td>0.20 maximum, 0.08 average</td>
+</tr>
+<tr>
+<td>Face, expression</td>
+<td>The compared blendshape channels</td>
+<td>0.40 maximum, 0.20 average</td>
+</tr>
+</tbody>
+</table>
+<p>Body weights reduce the influence of torso shifting or head turns during hand gestures: torso and head × 0.10, elbows × 0.15, hands and arms × 0.70–1.00. Face thresholds are far tighter than the body's because a face is measured in units of the distance between the eyes, where one unit is roughly sixty pixels on the bench camera; they were set from measurement, so that a still face does not match and a mouth corner moving by about five pixels does.</p>
+<p>The interface reports the reading itself — "left open hand pointing up, palm toward the camera" — rather than naming the dictionary entry it resembles, because one pose may begin several definitions and the interface cannot know which was meant until the run completes.</p>
+<p>This is a deliberate limitation as well as a simplification. The device does not learn what an index finger is from examples; it is told the rule and applies it to landmarks. Two hands that differ only in a way the description does not capture — the same fingers held together or splayed apart — are the same gesture to it.</p>
+<p>Recognising a gesture from the way a person performs it, rather than from a rule about fingers and angles, is what the learned comparison model being built in SEA710 (Advanced Computer Vision) does: it is trained on examples of a patient's own movements instead of being given thresholds, so that splay, thumb placement and individual style count as part of the gesture. That model is developed alongside this work and integrated in Capstone II; the dictionary built here remains the source of truth in both, giving the caregiver final control over what each gesture means.</p>
+<h3 id="44-window-interpretation-and-combined-definitions">4.4 Window Interpretation and Combined Definitions</h3>
+<p>A listening window is one activation and at most ten seconds. Within it the patient may sign one gesture, several gestures, or a combination for which a definition exists. The unit records every held gesture once and sends nothing while the window is open; the record is read as a whole when the window closes.</p>
+<p>The record is read from left to right, with definitions considered longest first. At each position, the first definition whose gestures match the ones that follow, in the same order and in the same tracking families, consumes them and becomes one request; the reading continues after them. A gesture that no definition consumes is a request in its own right. One window can therefore produce several requests, and the order in which the patient signed them is preserved.</p>
+<p>A withdraw is recorded like any other gesture, and it is held to a stricter test: the posture must be maintained for 0.8 s before it counts. A cancel discards the whole window, so a hand passing through the shape for a single frame must not throw a request away.</p>
+<table>
+<thead>
+<tr>
+<th>Signed within the window</th>
+<th>Sent to the caregiver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Water</td>
+<td>Water</td>
+</tr>
+<tr>
+<td>Water, then Pain, where Hungry is defined as those two in that order</td>
+<td>Hungry</td>
+</tr>
+<tr>
+<td>Water, then Pain, then Water</td>
+<td>Hungry, Water</td>
+</tr>
+<tr>
+<td>Water, then Pain, then Pain</td>
+<td>Hungry, Pain</td>
+</tr>
+<tr>
+<td>Pain, then Water, the reverse order</td>
+<td>Pain, Water</td>
+</tr>
+<tr>
+<td>Ten unrelated gestures</td>
+<td>Ten requests, in order</td>
+</tr>
+</tbody>
+</table>
+<p>A definition is never claimed on a prefix. Water then Pain becomes Hungry only when those are the gestures the definition describes at that position; a gesture after them does not cancel the definition, it follows it as a further request. Equally, a gesture is never discarded because a definition happened to end before it. While the window is open the device states the gesture it has taken and, when a definition is still reachable, names it as a possibility ("could be Hungry, part 1 of 2"). This is displayed as a hint and is not announced as a request; nothing is spoken or transmitted until the window closes.</p>
+<p>A meaning is sent once per window, however many times it was signed. A patient who signs Water three times while considering it has asked for water once; the repetition is how a person waits, not a second question, and three notifications for it would misreport the request.</p>
+<p>Because a definition is composed of gestures the patient has already recorded, the vocabulary grows without any new movement being taught and without any model being retrained. Three recorded gestures yield three single requests and six ordered pairs; ten yield ten and ninety. The limit on a patient's dictionary is the range of movement the patient can perform, not the number of meanings that can be built from it.</p>
+<p>The rule is implemented and exercised by automated tests: a definition built from recorded gestures, a definition followed by a further gesture, the same definition signed twice, the reverse order, a window of ten unrelated gestures, and a window in which no definition exists at all. Each case asserts what is sent and in what order. No learned model takes part in any of them; the dictionary is built and used with the deterministic matcher of Section 4.2 alone. This establishes that a patient's dictionary can be constructed as specified without the comparison model scheduled for Capstone II, and that the number of available combinations is bounded only by the gestures that patient can perform.</p>
+<h3 id="45-worn-node-acquisition-and-transmission-protocol">4.5 Worn Node Acquisition and Transmission Protocol</h3>
+<p><img alt="Figure 8 — one touch, from contact to an acknowledged record" src="figures/process_2.svg" /></p>
+<p>The worn node uses an event-driven routine to minimize battery draw. A capacitive pad detects <strong>contact</strong> — it is a touch sensor, not a proximity sensor, and it does not register a hand held near it. Once contact is confirmed, the microcontroller samples the force-sensing resistor (FSR) on ADC1 and classifies the pressure into four discrete bands (unclassified, routine, elevated, urgent). Using calibrated bands rather than raw analog voltages accounts for sensor tolerances and drift across individual hardware units. The boundaries in the current build are 700 and 2000 ADC counts, set from presses measured with the pad held in the sending posture, and they divide those presses into routine, elevated and urgent in the order the patient would expect.</p>
+<p>The state machine requires a clear contact sequence, and the timings below are the ones measured on the bench node: the contact must survive a <strong>60 ms debounce</strong>, last at least <strong>80 ms</strong>, and end inside <strong>four seconds</strong>. A contact shorter than the minimum is discarded as noise; one held longer than four seconds is treated as a resting hand and produces nothing (FR-TAC-04).</p>
+<p>The band is taken from the <strong>highest</strong> force reading during the contact, not from the reading at the moment of release, so a press that eases off before the finger is lifted still carries the pressure that was actually applied.</p>
+<p>The event is emitted <strong>on release</strong>, not on contact. The listening window on the main unit is opened by that event, so <strong>the window opens as the finger is lifted</strong>, and nothing at all is published while a hand rests on the pad. This is the property the window depends on: a resting hand cannot open a listening window, and a stretch made while resting cannot become a request.</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+<th>Width</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>event identifier</td>
+<td>1 byte</td>
+<td>Sequence counter (0–255), used for link-layer acknowledgement</td>
+</tr>
+<tr>
+<td>1</td>
+<td>event type</td>
+<td>1 byte</td>
+<td>Event classification (0: activation, 1: route, 2: cancel, 3: battery status, 4: calibration)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>tap count</td>
+<td>1 byte</td>
+<td>Count of consecutive taps within the interaction window</td>
+</tr>
+<tr>
+<td>3</td>
+<td>band</td>
+<td>1 byte</td>
+<td>Quantized force level (0: unclassified, 1: routine, 2: elevated, 3: urgent)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>battery</td>
+<td>1 byte</td>
+<td>Remaining battery percentage</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td>duration</td>
+<td>2 bytes</td>
+<td>Contact duration in milliseconds (little-endian unsigned 16-bit integer)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>reserved</td>
+<td>1 byte</td>
+<td>Alignment padding reserved for future telemetry extensions</td>
+</tr>
+</tbody>
+</table>
+<p>Tactile events are transmitted via BLE GATT notifications upon release; the main unit never polls the node. Upon decoding the packet, the main unit immediately returns an acknowledgement matching the event identifier. If unacknowledged, the worn node retransmits the record at 150 ms intervals up to three times before timing out.</p>
+<h3 id="46-multimodal-request-composition-and-architectural-safety-constraints">4.6 Multimodal Request Composition and Architectural Safety Constraints</h3>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Semantic Meaning</th>
+<th>Published Code</th>
+<th>Default Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Water</td>
+<td>W</td>
+<td>Routine</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Washroom</td>
+<td>B</td>
+<td>Elevated</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Pain / Emergency</td>
+<td>P</td>
+<td>Urgent</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Cancel / Reset</td>
+<td>R</td>
+<td>Routine</td>
+</tr>
+</tbody>
+</table>
+<p>A request combines three independent inputs:</p>
+<ol>
+<li><strong>Gesture (Camera):</strong> Defines the message meaning (e.g., Water, Washroom, Pain).</li>
+<li><strong>Tap Pattern (Touch):</strong> Selects destination, once tap-count routing is enabled (Section 4.7). Until then the destination comes from the slot definition.</li>
+<li><strong>Pressure Band (Force):</strong> Modulates request priority (Routine, Elevated, Urgent).</li>
+</ol>
+<p>A fundamental safety rule is that pressure can only raise priority; it can never create a request on its own. This is enforced in two places:</p>
+<ol>
+<li><em>Software interface:</em> The composition function requires a valid gesture match ID before it accepts a pressure band. No code path exists to emit a request from tactile data alone.</li>
+<li><em>State machine:</em> The request state can only be reached from a confirmed gesture hold. A touch event alone only opens the listening window; it cannot trigger an alert.</li>
+</ol>
+<p>A window is delivered in one of two ways. It can be published as a request to the dashboard, or spoken aloud in the room and not published at all; a spoken window leaves no dashboard record and sends no notification. The choice is made on the device as the window closes, and it is the patient's rather than the caregiver's.</p>
+<p>Furthermore, message destinations are bound directly to caregiver-configured profiles and local device policy. The worn node sends raw event primitives, preventing any firmware fault on the node from misdirecting an alert.</p>
+<h3 id="47-protocol-provisions-for-extended-composition">4.7 Protocol Provisions for Extended Composition</h3>
+<p>Two features are provisioned in the communication protocol and scheduled for software implementation:</p>
+<ul>
+<li><em>Personalized pressure calibration:</em> Replaces default force thresholds with values tailored to the patient's individual grip strength during fitting.</li>
+<li><em>Tap-count routing:</em> Maps single vs. double taps to different destinations (e.g., single tap for local speaker, double tap for remote caregiver).</li>
+</ul>
+<p>The 8-byte packet already carries these fields; the composition rules will be enabled once the node's events are composed with the visual path rather than tested beside it.</p>
+<hr />
+<h2 id="5-impact-on-society-and-environment">5. Impact on society and environment</h2>
+<p>The device provides an intentional communication channel for patients with minimal voluntary movement, allowing them to express direct physical needs rather than waiting passively for someone to offer help.</p>
+<p>For caregivers, the device removes the stress of constant guesswork. Caring for a non-verbal patient often involves trial-and-error questioning or trying to interpret subtle facial twitches, leading to fatigue and delayed care. An intentional system that delivers clear requests with urgency levels gives caregivers immediate clarity and improves care quality.</p>
+<p>Three design choices reduce broader impacts:</p>
+<ul>
+<li><strong>Privacy:</strong> Video is processed entirely in memory on the device and never uploaded. Only short text alert records leave the unit.</li>
+<li><strong>Energy:</strong> The unit is designed to run from a battery, drawing only a few watts and requiring no special electrical wiring.</li>
+<li><strong>Repairability:</strong> Built using standard commercial components (Raspberry Pi, standard camera, off-the-shelf display) that can be individually replaced if damaged, reducing electronic waste. The worn node is intentionally the simplest and most affordable component.</li>
+</ul>
+<hr />
+<div style="page-break-before: always"></div>
+
+<h2 id="6-implementation-progress-and-next-milestones">6. Implementation Progress and Next Milestones</h2>
+<p>As of this submission the two halves of the system work, separately. The vision half runs end to end in the development environment: capture, landmarks, identity, deterministic matching against a recorded dictionary, combined definitions, and the window rule that holds a record until the window closes and then reduces it to the requests it makes. The caregiver path — dashboard, alert records and WhatsApp messages — is deployed and receiving. The worn node works on the bench: capacitive contact detection, force banding against measured thresholds, the rise, dwell and release rule, and both indicators.</p>
+<p>What has not been done is the join between them. No event has yet travelled from the node to the unit over Bluetooth, so the acknowledgement path is written on both sides but has never been exercised, and the tactile and visual channels have only ever been run side by side.</p>
+<p>The next milestone is therefore narrow: bring the link up and receive one event, acknowledge it and confirm the retransmission stops, then compose the event with a gesture so that a touch opens the window and a pressure band raises the priority of whatever the gesture produces. Only when that path is closed can the multi-sensory dictionary be explored — the same movement meaning different things according to how it is delivered.</p>
+<div class="pager"><a href="charter.html">&larr; Charter</a><a href="requirements.html">Requirements &rarr;</a></div>
+<div class="footer">GestureVoice 2.0 — Hadj Benseddik, 151483237. Capstone I, SED700.</div>
+</main>
+</body>
+</html>

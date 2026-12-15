@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6B7280"/></marker>
+<marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="900" height="620" fill="#FFFFFF"/>
+<rect x="20" y="20" width="860" height="580" rx="6" fill="#FAFAFA" stroke="#CBD5E1" stroke-width="1.4"/><text x="30" y="38" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#64748B" text-anchor="start" font-weight="700" letter-spacing="0">BROWSER — page</text>
+<rect x="36" y="46" width="828" height="54" rx="6" fill="#FAFAFA" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 4"/><text x="46" y="64" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#64748B" text-anchor="start" font-weight="700" letter-spacing="0">HEADER</text>
+<text x="48" y="82" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">GestureVoice</text>
+<rect x="196" y="60" width="200" height="26" rx="5" fill="#FFFFFF" stroke="#94A3B8"/>
+<text x="206" y="78" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.5" fill="#111827" text-anchor="start" font-weight="500" letter-spacing="0">patient:  Maria S.   ▾</text>
+<rect x="410" y="60" width="120" height="26" rx="13" fill="#DCFCE7" stroke="#16A34A"/>
+<text x="470" y="78" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700" letter-spacing="0">IDLE</text>
+<rect x="700" y="60" width="150" height="26" rx="6" fill="#FFFFFF" stroke="#94A3B8"/>
+<text x="775" y="78" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="8.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">CLEAR LAST REQUEST</text>
+<rect x="36" y="116" width="236" height="300" rx="6" fill="#FAFAFA" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 4"/><text x="46" y="134" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#64748B" text-anchor="start" font-weight="700" letter-spacing="0">DEVICE TWIN</text>
+<rect x="66" y="150" width="176" height="212" rx="10" fill="#0F172A"/>
+<rect x="76" y="164" width="156" height="184" rx="6" fill="#111827" stroke="#334155"/>
+<text x="154" y="200" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="13.0" fill="#34D399" text-anchor="middle" font-weight="700" letter-spacing="0">REQUEST</text>
+<text x="154" y="232" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20.0" fill="#F8FAFC" text-anchor="middle" font-weight="700" letter-spacing="0">Water</text>
+<text x="154" y="258" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.0" fill="#94A3B8" text-anchor="middle" font-weight="400" letter-spacing="0">for Maria S.</text>
+<text x="154" y="300" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#64748B" text-anchor="middle" font-weight="400" letter-spacing="0">sent 14:22</text>
+<text x="154" y="384" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.5" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">what the patient's own display shows</text>
+<rect x="288" y="116" width="576" height="300" rx="6" fill="#FAFAFA" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 4"/><text x="298" y="134" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#64748B" text-anchor="start" font-weight="700" letter-spacing="0">LIVE FEED — newest first, this patient</text>
+<rect x="302" y="148" width="548" height="64" rx="8" fill="#FFFFFF" stroke="#059669"/>
+<text x="318" y="174" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="13.5" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">07:42  Water</text>
+<text x="318" y="194" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">tap + gesture · band routine</text>
+<text x="834" y="174" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.5" fill="#059669" text-anchor="end" font-weight="700" letter-spacing="0">delivered</text>
+<rect x="302" y="224" width="548" height="64" rx="8" fill="#FFFFFF" stroke="#059669"/>
+<text x="318" y="250" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="13.5" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">07:41  Washroom</text>
+<text x="318" y="270" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B">tap + gesture · band routine</text>
+<text x="834" y="250" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.5" fill="#059669" text-anchor="end" font-weight="700" letter-spacing="0">delivered</text>
+<rect x="302" y="300" width="548" height="64" rx="8" fill="#FFFFFF" stroke="#94A3B8"/>
+<text x="318" y="326" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="13.5" fill="#94A3B8" text-anchor="start" font-weight="700" letter-spacing="0">07:31  Pain</text>
+<text x="318" y="346" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748B" text-decoration="line-through">tap + gesture · band routine</text>
+<text x="834" y="326" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.5" fill="#94A3B8" text-anchor="end" font-weight="700" letter-spacing="0">withdrawn</text>
+<rect x="36" y="432" width="828" height="148" rx="6" fill="#FAFAFA" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 4"/><text x="46" y="450" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#64748B" text-anchor="start" font-weight="700" letter-spacing="0">REQUESTS — this patient, today</text>
+<rect x="90" y="530" width="46" height="26" rx="3" fill="#93C5FD"/>
+<rect x="194" y="542" width="46" height="14" rx="3" fill="#93C5FD"/>
+<rect x="298" y="522" width="46" height="34" rx="3" fill="#93C5FD"/>
+<rect x="402" y="534" width="46" height="22" rx="3" fill="#93C5FD"/>
+<rect x="506" y="512" width="46" height="44" rx="3" fill="#93C5FD"/>
+<rect x="610" y="538" width="46" height="18" rx="3" fill="#93C5FD"/>
+<rect x="714" y="526" width="46" height="30" rx="3" fill="#93C5FD"/>
+<text x="90" y="570" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.5" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">bar per request, withdrawn requests marked in the caption</text>
+<text x="870" y="570" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.5" fill="#6B7280" text-anchor="end" font-weight="400" letter-spacing="0">3 still standing of 7</text>
+</svg>

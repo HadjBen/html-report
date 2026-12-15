@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1060" viewBox="0 0 1120 1060">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6B7280"/></marker>
+<marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B91C1C"/></marker>
+</defs>
+<rect width="1120" height="1060" fill="#FFFFFF"/>
+<text x="24" y="28" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">The recognition loop — one frame, and the window it fills</text>
+<rect x="390.0" y="56" width="340" height="52" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.7"/>
+<text x="560.0" y="78.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="700" letter-spacing="0">frame from the camera</text>
+<text x="560.0" y="98.0" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">640 × 480, every frame</text>
+<path d="M560,108 L560,132" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<polygon points="560,132 715,168 560,204 405,168" fill="#FEF3C7" stroke="#B45309" stroke-width="1.7"/>
+<text x="560" y="172.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">picture present?</text>
+<path d="M405,168 L296,168" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="360" y="160" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#6B7280" text-anchor="start" font-weight="700" letter-spacing="0">no</text>
+<rect x="56" y="140" width="230" height="56" rx="9" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7"/>
+<text x="171.0" y="164.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="700" letter-spacing="0">warn, skip the frame</text>
+<text x="171.0" y="184.0" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.5" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">a covered lens says so</text>
+<path d="M560,204 L560,228" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="570" y="220" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">yes</text>
+<rect x="390.0" y="228" width="340" height="52" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.7"/>
+<text x="560.0" y="250.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="700" letter-spacing="0">landmarks for this frame</text>
+<text x="560.0" y="270.0" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">hands 21 · pose 140 · face 65 points + 52 scores</text>
+<path d="M560,280 L560,304" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="390.0" y="304" width="340" height="52" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.7"/>
+<text x="560.0" y="326.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="700" letter-spacing="0">face → identity</text>
+<text x="560.0" y="346.0" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">YuNet detection, SFace vector, cosine ≥ 0.363</text>
+<path d="M560,356 L560,380" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<polygon points="560,378 715,416 560,454 405,416" fill="#FEF3C7" stroke="#B45309" stroke-width="1.7"/>
+<text x="560" y="420.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">window open?</text>
+<path d="M715,416 L764,416" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="760" y="408" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#6B7280" text-anchor="end" font-weight="700" letter-spacing="0">no</text>
+<rect x="764" y="392" width="190" height="48" rx="9" fill="#F8FAFC" stroke="#64748B" stroke-width="1.7"/>
+<text x="859.0" y="412.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#111827" text-anchor="middle" font-weight="700" letter-spacing="0">state IDENTIFIED</text>
+<text x="859.0" y="432.0" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="9.5" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">waits for a touch</text>
+<path d="M560,454 L560,478" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="570" y="470" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">yes</text>
+<rect x="390.0" y="478" width="340" height="52" rx="9" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.7"/>
+<text x="560.0" y="500.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="700" letter-spacing="0">distance to every recorded slot</text>
+<text x="560.0" y="520.0" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">21 / 140 / 65 points + 52 scores, normalized</text>
+<path d="M560,530 L560,554" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<polygon points="560,552 735,590 560,628 385,590" fill="#FEF3C7" stroke="#B45309" stroke-width="1.7"/>
+<text x="560" y="594.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">within thresholds?</text>
+<path d="M735,590 L980,590 L980,82 L732.0,82" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="990" y="330" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.5" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">no — the frame</text>
+<text x="990" y="346" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.5" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">passes through</text>
+<path d="M560,628 L560,652" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="570" y="644" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.0" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">closest slot accepted</text>
+<rect x="390.0" y="652" width="340" height="52" rx="9" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.7"/>
+<text x="560.0" y="674.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="700" letter-spacing="0">hold it for two seconds</text>
+<text x="560.0" y="694.0" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">every frame must match; a miss restarts</text>
+<path d="M560,704 L560,728" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<polygon points="560,728 715,764 560,800 405,764" fill="#FEF3C7" stroke="#B45309" stroke-width="1.7"/>
+<text x="560" y="768.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.0" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">still held?</text>
+<path d="M715,764 L930,764 L930,592" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="938" y="700" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="10.5" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">no — start over</text>
+<path d="M560,800 L560,824" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="390.0" y="824" width="340" height="52" rx="9" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7"/>
+<text x="560.0" y="846.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="700" letter-spacing="0">record it in the window</text>
+<text x="560.0" y="866.0" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">once per hold, in order; nothing is sent yet</text>
+<path d="M560,876 L560,900" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="390.0" y="900" width="340" height="52" rx="9" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7"/>
+<text x="560.0" y="922.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="700" letter-spacing="0">window closes: read it all</text>
+<text x="560.0" y="942.0" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">a definition takes its run; the rest stand alone</text>
+<path d="M560,952 L560,976" fill="none" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="390.0" y="976" width="340" height="52" rx="9" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7"/>
+<text x="560.0" y="998.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="700" letter-spacing="0">speak, show, publish</text>
+<text x="560.0" y="1018.0" font-family="'Cascadia Mono', Consolas, 'Courier New', monospace" font-size="11.5" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">one request each, then back to IDENTIFIED</text>
+<text x="24" y="1048" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">The window is opened by a touch from the worn node and by nothing else; identification runs whether or not it is open.</text>
+</svg>

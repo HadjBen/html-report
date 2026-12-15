@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="800" viewBox="0 0 1320 800">
+<defs><marker id="a-111827" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111827"/></marker><marker id="a-6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6B7280"/></marker><marker id="a-2563EB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker><marker id="a-059669" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker><marker id="a-DC2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker></defs>
+<rect width="1320" height="800" fill="#FCFCFB"/>
+<text x="40" y="44" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27.3" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">One request, from two taps to delivery</text>
+<text x="40" y="68" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.2" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">The worn node opens the window. The camera never opens its own.</text>
+<rect x="40.0" y="96" width="140" height="46" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="110" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Patient</text>
+<line x1="110" y1="142" x2="110" y2="700" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="200.0" y="96" width="140" height="46" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="270" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">Worn node</text>
+<line x1="270" y1="142" x2="270" y2="700" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="350.0" y="96" width="140" height="46" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="420" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">tactile</text>
+<line x1="420" y1="142" x2="420" y2="700" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="520.0" y="96" width="140" height="46" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="590" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">states</text>
+<line x1="590" y1="142" x2="590" y2="700" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="700.0" y="96" width="180" height="46" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="790" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">camera · landmarks · matcher</text>
+<line x1="790" y1="142" x2="790" y2="700" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="920.0" y="96" width="140" height="46" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="990" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">composer</text>
+<line x1="990" y1="142" x2="990" y2="700" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="1090.0" y="96" width="180" height="46" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="1180" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">speech · cloud</text>
+<line x1="1180" y1="142" x2="1180" y2="700" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="110" y1="180" x2="270" y2="180" stroke="#111827" stroke-width="1.6" marker-end="url(#a-111827)"/>
+<text x="190.0" y="173" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#111827" text-anchor="middle" font-weight="400" letter-spacing="0">two taps</text>
+<line x1="270" y1="222" x2="420" y2="222" stroke="#111827" stroke-width="1.6" marker-end="url(#a-111827)"/>
+<text x="345.0" y="215" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#111827" text-anchor="middle" font-weight="400" letter-spacing="0">notification, 8 bytes</text>
+<line x1="420" y1="264" x2="590" y2="264" stroke="#2563EB" stroke-width="1.6" marker-end="url(#a-2563EB)"/>
+<text x="584" y="257" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#2563EB" text-anchor="end" font-weight="400" letter-spacing="0">activation: signature matches</text>
+<line x1="590" y1="306" x2="790" y2="306" stroke="#2563EB" stroke-width="1.6" marker-end="url(#a-2563EB)"/>
+<text x="690.0" y="299" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#2563EB" text-anchor="middle" font-weight="400" letter-spacing="0">open camera, start 10 s window</text>
+<line x1="110" y1="348" x2="790" y2="348" stroke="#111827" stroke-width="1.6" marker-end="url(#a-111827)"/>
+<text x="450.0" y="341" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#111827" text-anchor="middle" font-weight="400" letter-spacing="0">performs a gesture</text>
+<line x1="790" y1="390" x2="590" y2="390" stroke="#111827" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a-111827)"/>
+<text x="584" y="383" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#111827" text-anchor="end" font-weight="400" letter-spacing="0">match confirmed</text>
+<path d="M 616 424 h 34 v 22 h -34" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#a-111827)"/>
+<text x="656" y="430" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#111827" text-anchor="start" font-weight="400" letter-spacing="0">close window, start 5 s grading</text>
+<line x1="110" y1="476" x2="420" y2="476" stroke="#111827" stroke-width="1.6" marker-end="url(#a-111827)"/>
+<text x="265.0" y="469" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#111827" text-anchor="middle" font-weight="400" letter-spacing="0">press and hold on the node</text>
+<line x1="420" y1="518" x2="990" y2="518" stroke="#111827" stroke-width="1.6" marker-end="url(#a-111827)"/>
+<text x="705.0" y="511" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#111827" text-anchor="middle" font-weight="400" letter-spacing="0">band after 5 s</text>
+<line x1="590" y1="560" x2="990" y2="560" stroke="#2563EB" stroke-width="1.6" marker-end="url(#a-2563EB)"/>
+<text x="790.0" y="553" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#2563EB" text-anchor="middle" font-weight="400" letter-spacing="0">from_gesture(slot, band)</text>
+<line x1="990" y1="602" x2="1180" y2="602" stroke="#111827" stroke-width="1.6" marker-end="url(#a-111827)"/>
+<text x="1174" y="595" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#111827" text-anchor="end" font-weight="400" letter-spacing="0">request: family, destination, priority</text>
+<line x1="1180" y1="644" x2="590" y2="644" stroke="#111827" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a-111827)"/>
+<text x="584" y="637" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#111827" text-anchor="end" font-weight="400" letter-spacing="0">spoken or published</text>
+<path d="M 616 678 h 34 v 22 h -34" fill="none" stroke="#111827" stroke-width="1.5" marker-end="url(#a-111827)"/>
+<text x="656" y="684" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#111827" text-anchor="start" font-weight="400" letter-spacing="0">session ended</text>
+<text x="40" y="760" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">Dashed arrows are returns. The five-second grading phase is owned by states, which is why the band reaches the composer through it.</text>
+</svg>

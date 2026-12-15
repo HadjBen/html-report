@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requirements — GestureVoice 2.0</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="top"><div class="inner">
+  <a class="brand" href="index.html">GestureVoice 2.0</a>
+  <nav><a href="charter.html">Charter</a>
+  <a href="prototyping.html">Prototyping</a>
+  <a href="requirements.html" class="on">Requirements</a>
+  <a href="design.html">Design</a>
+  <a href="plan.html">Plan</a>
+  <a href="demo.html">Demo script</a>
+  <a href="acceptance.html">Acceptance results</a>
+  <a href="srs.html">Requirements register</a>
+  <a href="architecture.html">Architecture</a>
+  <a href="status.html">Status</a>
+  <a href="traceability.html">Traceability</a></nav>
+</div></div>
+<main>
+<h1 id="software-requirements-specification-gesturevoice-20">Software Requirements Specification — GestureVoice 2.0</h1>
+<p><strong>SED700 Capstone I — Requirements (20 %)</strong>
+Hadj Benseddik · 151483237 · Fall 2026 · solo project</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td>1.0 — submission</td>
+</tr>
+<tr>
+<td>Date</td>
+<td><strong>17 November 2026</strong></td>
+</tr>
+<tr>
+<td>Basis</td>
+<td>The intended final installation: device in a case on a bedside stand, camera on a pan servo, node worn on the wrist, battery power</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-purpose-and-scope">1. Purpose and scope</h2>
+<p>The device serves a patient who cannot speak clearly and cannot reliably use a call button. It gives
+them three channels that still work — <strong>a hand gesture, a rhythm of taps on a worn pad, and a firm
+press for urgency</strong> — and turns them into one request that is spoken aloud and sent to a caregiver's
+dashboard and phone.</p>
+<p>Capstone I delivers the device application on a Raspberry Pi 5, the worn ESP32 node, per-patient
+gesture banks, offline speech, the caregiver path, the pan-and-zoom camera, and the enclosure and
+power design. It does not deliver learned models, clinical validation or multi-patient operation.</p>
+<p><img alt="Context: patient, device and caregiver" src="figures/device_context.png" /></p>
+<p><em>Figure 1 — Context. The patient has two channels into the device; only the request text
+leaves it.</em></p>
+<p>Priority: <strong>M</strong> must, <strong>S</strong> should. Verification: <strong>T</strong> test, <strong>D</strong> demonstration, <strong>I</strong> inspection, <strong>A</strong> analysis.</p>
+<hr />
+<h2 id="2-functional-requirements">2. Functional requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>P</th>
+<th>V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Device and session</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FR-CORE-01</td>
+<td>The device shall start with no network, node or servo attached and state which are absent.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-CORE-02</td>
+<td>It shall return to watching after every window without operator action.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-CORE-03</td>
+<td>It shall identify the patient before attributing a request to them.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-CORE-04</td>
+<td>It shall be operable by mouse alone in normal use.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td><strong>Camera, pan and distance</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FR-VIS-01</td>
+<td>The camera shall pan 15–165° in ~5° steps, reversing at each limit so the cable cannot wind.</td>
+<td>M</td>
+<td>T, D</td>
+</tr>
+<tr>
+<td>FR-VIS-02</td>
+<td>The pan shall stop on a detected face long enough for recognition to answer.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-VIS-03</td>
+<td>It shall hold the direction in which an enrolled patient was recognised.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-VIS-04</td>
+<td>Eight seconds with no face shall resume the sweep.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-VIS-05</td>
+<td>The picture shall zoom digitally up to 3× until the face is ~22 % of frame height.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-VIS-06</td>
+<td>The zoom shall stay aimed at the patient and never crop a gesturing hand out of frame.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-VIS-07</td>
+<td>Without a servo it shall run on a fixed camera and say so.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td><strong>Identity</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FR-ID-01</td>
+<td>Faces shall be detected (YuNet) and compared (SFace) against enrolment photographs.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-ID-02</td>
+<td>Recognition shall run at least every 120 ms while nobody is identified.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-ID-03</td>
+<td>An unrecognised face shall open no window, load no profile and send nothing.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-ID-04</td>
+<td>Identification shall load that patient's bank, voice and tap rhythm.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td><strong>Worn node</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FR-TAC-01</td>
+<td>Contact shall be detected capacitively, without requiring force.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-TAC-02</td>
+<td>Force shall be measured by an FSR, 12-bit, averaged, with resting baseline removed.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-TAC-03</td>
+<td>A contact becomes an event only after rise, ≥12 ms dwell and release.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-TAC-04</td>
+<td>Events shall be ≥45 ms apart so rapid tapping survives and one press cannot double-fire.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-TAC-05</td>
+<td>A press shall be classed by its rise: 1 under 700 counts, 2 from 700, 3 from 2000.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-TAC-06</td>
+<td>Each event shall be an 8-byte BLE notification carrying id, type, taps, band, battery, duration and peak.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-TAC-07</td>
+<td>Events shall be retransmitted until acknowledged; a live sample shall stream every 250 ms while held.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-TAC-08</td>
+<td>A press longer than 4 s shall be treated as a rest, not a request.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td><strong>Listening window</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FR-COMP-01</td>
+<td>The patient's tap rhythm shall open the listening window, matched on contact durations and gaps, independent of force.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-COMP-02</td>
+<td>With no rhythm recorded, any contact shall open the window.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-COMP-03</td>
+<td>The window shall accept gestures for 10 s and urgency for a further 5 s.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-COMP-04</td>
+<td>In the last 5 s, a press held ≥300 ms at ≥700 counts shall raise the request's band.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-COMP-05</td>
+<td>With no urgency press the request shall be routine.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-COMP-06</td>
+<td>A contact that does not complete the rhythm shall not open a window, and the reason shall be shown.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-COMP-07</td>
+<td>Gestures shall be held until the window closes; nothing is sent while it is open.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td><strong>Composition and vocabulary</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FR-COMP-08</td>
+<td>A window shall be read as a sequence: definitions take their consecutive parts, every other gesture is its own request.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-COMP-09</td>
+<td>Each meaning shall be sent at most once per window.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-COMP-10</td>
+<td>Gestures and definitions shall be editable — add a part at any position, re-record a part, edit a tap part, rename — with no restart.</td>
+<td>M</td>
+<td>T, D</td>
+</tr>
+<tr>
+<td>FR-VOC-01</td>
+<td>Each patient shall have an independent gesture bank stored on the device.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-VOC-02</td>
+<td>A gesture shall store a pose sample, a still, a name and a meaning (text, recorded bite, or both).</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td><strong>Spoken output</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FR-SPEECH-01</td>
+<td>The request shall be spoken aloud in the patient's own phrase, offline.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-SPEECH-02</td>
+<td>A recorded sound bite may replace the sentence.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-SPEECH-03</td>
+<td>Answers shall play one at a time, in the order the requests were made.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-SPEECH-04</td>
+<td>At least three female and three male voices shall be selectable, with a sample before choosing.</td>
+<td>S</td>
+<td>T, D</td>
+</tr>
+<tr>
+<td>FR-SPEECH-05</td>
+<td>Delivery shall be selectable: dashboard only, speak only, or both.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td><strong>Interface</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FR-UI-01</td>
+<td>The interface shall provide five screens: Live, Models, Patient, Gesture bank, Requests.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>FR-UI-02</td>
+<td>The Patient screen shall support add, rename, delete, photograph and voice selection.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>FR-UI-03</td>
+<td>The Gesture bank shall support record, rename, delete, part edit, tap parts and sound bites.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>FR-UI-04</td>
+<td>The Live screen shall show the picture, the current reading, the state panel and the window's two phases with a countdown.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>FR-UI-05</td>
+<td>The Requests screen shall list patient, request, priority, time and acknowledgement.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>FR-UI-06</td>
+<td>Absent camera, servo, node or network shall be shown, not hidden.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td><strong>Caregiver path</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FR-CLD-01</td>
+<td>Requests shall be published to the hosted dashboard over HTTPS.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-CLD-02</td>
+<td>The payload shall carry patient, request text, priority, destination and timestamp.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-CLD-03</td>
+<td>The dashboard shall notify the caregiver's phone (WhatsApp/SMS); the service holds the provider credentials.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>FR-CLD-04</td>
+<td>Publication shall not block recognition or speech.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>FR-CLD-05</td>
+<td>A failed publication shall be counted, queued and shown; delivery shall not be claimed.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-non-functional-requirements">3. Non-functional requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>P</th>
+<th>V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-PERF-01</td>
+<td>The camera loop shall stay above 20 fps on the Pi 5 with recognition running.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>NFR-PERF-02</td>
+<td>A request shall be spoken within 2 s of the window closing, published within 5 s.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>NFR-PERF-03</td>
+<td>The interface shall not freeze while a window is open or a model loads.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>NFR-PRIV-01</td>
+<td>No video shall be recorded or transmitted.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>NFR-PRIV-02</td>
+<td>Photos, gesture samples, bites and history shall stay on the device; only request text leaves it.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>NFR-PRIV-03</td>
+<td>A caregiver shall be able to delete a patient and their data.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>NFR-SEC-01</td>
+<td>The node shall hold no credentials and cannot send messages.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>NFR-SEC-02</td>
+<td>Device-to-dashboard traffic shall use HTTPS.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>NFR-REL-01</td>
+<td>A broken Bluetooth link shall recover without a restart.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>NFR-REL-02</td>
+<td>Recognition and speech shall remain available with no network.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>NFR-SAFE-01</td>
+<td>Priority shall never be lowered by the device; only the patient raises it.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>NFR-SAFE-02</td>
+<td>The device shall not present itself as a medical device or as monitoring.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>NFR-USA-01</td>
+<td>A caregiver shall enrol a patient and record one gesture without a manual.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>NFR-USA-02</td>
+<td>Every control shall be reachable and readable; no keyboard shortcut required.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>NFR-USA-03</td>
+<td>The device shall be silent when idle.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>NFR-PORT-01</td>
+<td>The application shall run unchanged on the Pi and on a desktop.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>NFR-MAINT-01</td>
+<td>Application and firmware shall be one repository with a test suite runnable anywhere.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-technical-requirements">4. Technical requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>P</th>
+<th>V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TR-01</td>
+<td>The device shall be a Raspberry Pi 5 (8 GB) running Raspberry Pi OS, with all inference on its CPU.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>TR-02</td>
+<td>The camera shall be a USB UVC webcam mounted on a pan servo driven from GPIO18 (PWM 50 Hz, 500–2500 µs) with its own 5 V rail.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>TR-03</td>
+<td>The node shall be an ESP32 with a TTP capacitive pad on GPIO18 and an FSR on GPIO34 (12-bit ADC), linked over BLE as <code>GV-Node</code>.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>TR-04</td>
+<td>The node shall emit 8-byte event packets and retransmit until acknowledged.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>TR-05</td>
+<td>Vision shall use OpenCV YuNet and SFace, and MediaPipe Holistic and Face Landmarker.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>TR-06</td>
+<td>Speech shall use Piper neural voices stored on the device; no network voice shall be required.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>TR-07</td>
+<td>The caregiver path shall be HTTPS to the hosted dashboard; the device shall hold no messaging credentials.</td>
+<td>M</td>
+<td>T</td>
+</tr>
+<tr>
+<td>TR-08</td>
+<td>The device shall run from a rechargeable USB-C PD pack, with the servo on a separate rail, and the node from a rechargeable cell.</td>
+<td>M</td>
+<td>A</td>
+</tr>
+<tr>
+<td>TR-09</td>
+<td>The application shall run on Python 3.12; platform branches shall be limited to camera backend, audio playback and speech binary.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>TR-10</td>
+<td>The interface shall be a Qt 6 (PySide6) desktop application; two builds (drawn and Qt) shall share one engine and one repository.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-business-requirements">5. Business requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>P</th>
+<th>V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BR-01</td>
+<td>The product shall target care homes and assisted-living facilities.</td>
+<td>M</td>
+<td>A</td>
+</tr>
+<tr>
+<td>BR-02</td>
+<td>Unit cost shall stay within a care home's call-system range (target under CAD 500).</td>
+<td>S</td>
+<td>A</td>
+</tr>
+<tr>
+<td>BR-03</td>
+<td>The caregiver path shall not require the facility to operate a server.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>BR-04</td>
+<td>Core function shall not depend on a subscription.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>BR-05</td>
+<td>Deployment shall not require changes to the facility's network.</td>
+<td>M</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-user-requirements">6. User requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>P</th>
+<th>V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UR-01</td>
+<td>A patient shall make a routine request without speaking and without a fixed button.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>UR-02</td>
+<td>A patient shall raise urgency without a second device.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>UR-03</td>
+<td>The device shall record the patient's own gestures rather than require a fixed vocabulary.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>UR-04</td>
+<td>A patient shall see that the device heard them.</td>
+<td>S</td>
+<td>D</td>
+</tr>
+<tr>
+<td>UR-05</td>
+<td>A caregiver shall see who asked, what, when and how urgent.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+<tr>
+<td>UR-06</td>
+<td>A caregiver shall change a patient's vocabulary or voice at the device, in minutes.</td>
+<td>M</td>
+<td>D</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-regulatory-requirements">7. Regulatory requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>P</th>
+<th>V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RR-01</td>
+<td>The device shall be described as a communication aid, not a medical device.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>RR-02</td>
+<td>It shall not claim to monitor, diagnose or detect a condition.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>RR-03</td>
+<td>Priority shall be described as the patient's stated urgency, not a clinical score.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>RR-04</td>
+<td>No image or audio shall leave the device; only request text is transmitted.</td>
+<td>M</td>
+<td>I</td>
+</tr>
+<tr>
+<td>RR-05</td>
+<td>The wearable shall not be able to send messages (no credentials on the node).</td>
+<td>M</td>
+<td>I</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-requirements-traceability-matrix">8. Requirements traceability matrix</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement group</th>
+<th>Design element</th>
+<th>Acceptance test</th>
+<th>Executed by</th>
+<th>Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-CORE-01…04</td>
+<td>application shell, engine</td>
+<td>AT-01, AT-20</td>
+<td>manual procedure</td>
+<td>install, use</td>
+</tr>
+<tr>
+<td>FR-VIS-01…07</td>
+<td>servo rig, camera zoom</td>
+<td>AT-04…AT-07</td>
+<td><code>test_servo.py</code></td>
+<td>device finds the patient</td>
+</tr>
+<tr>
+<td>FR-ID-01…04</td>
+<td>identity, profiles</td>
+<td>AT-02, AT-03</td>
+<td>manual procedure</td>
+<td>enrolment</td>
+</tr>
+<tr>
+<td>FR-TAC-01…08</td>
+<td>node firmware, tactile client</td>
+<td>AT-08…AT-11</td>
+<td><code>test_tap_arming.py</code>, <code>test_activation.py</code></td>
+<td>request</td>
+</tr>
+<tr>
+<td>FR-COMP-01…10</td>
+<td>activation, sequencing</td>
+<td>AT-08…AT-13</td>
+<td><code>test_window.py</code>, <code>test_sequences.py</code>, <code>test_window_rule.py</code></td>
+<td>request, urgent request</td>
+</tr>
+<tr>
+<td>FR-VOC-01…02</td>
+<td>bank, signatures</td>
+<td>AT-19</td>
+<td><code>test_part_insert.py</code>, <code>test_seq_edit.py</code></td>
+<td>vocabulary edit</td>
+</tr>
+<tr>
+<td>FR-SPEECH-01…05</td>
+<td>speech, voices</td>
+<td>AT-14, AT-15</td>
+<td><code>test_spoken_script.py</code>, <code>test_answers_order.py</code></td>
+<td>request</td>
+</tr>
+<tr>
+<td>FR-UI-01…06</td>
+<td>Qt screens</td>
+<td>AT-19, AT-20</td>
+<td><code>qt_selftest.py</code>, manual procedure</td>
+<td>all</td>
+</tr>
+<tr>
+<td>FR-CLD-01…05</td>
+<td>publisher, dashboard</td>
+<td>AT-16…AT-18</td>
+<td><code>test_service_window.py</code>, manual procedure</td>
+<td>request, network down</td>
+</tr>
+<tr>
+<td>NFR-*</td>
+<td>throughout</td>
+<td>measurement, inspection</td>
+<td>measurement</td>
+<td>all</td>
+</tr>
+<tr>
+<td>BR / UR / RR</td>
+<td>scope and claim wording</td>
+<td>inspection</td>
+<td>inspection</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-verification-summary">9. Verification summary</h2>
+<p><strong>Where the tests are.</strong> The tests are the behavioural suites in <code>device/tests/</code> — 45 suite files in
+the drawn build, 42 in the Qt build, plus <code>tools/qt_selftest.py</code> for the window itself. Each suite is
+a standalone script that prints <code>N passed, M failed</code>. The acceptance tests of §8 are executed by
+<code>tests/acceptance.py</code>, which runs the suites that evidence each AT and writes
+<a href="acceptance.html"><code>ACCEPTANCE_RESULTS.md</code></a>; items that need the assembled device are printed
+as procedures.</p>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceptance run (<code>tests/acceptance.py</code>)</td>
+<td>15 of 20 AT automated and passing; 5 manual (see the results file)</td>
+</tr>
+<tr>
+<td>Device suites (Qt build)</td>
+<td>728 checks across 42 suites, 0 failures; 35/35 window self-tests</td>
+</tr>
+<tr>
+<td>Device suites (drawn build)</td>
+<td>785 checks across 45 suites, 0 failures</td>
+</tr>
+<tr>
+<td>Node bench</td>
+<td>12 ms dwell, 45 ms gap, 8 ms debounce; bands at 700 / 2000</td>
+</tr>
+<tr>
+<td>Frame rate (desktop)</td>
+<td>~30 fps with face and pose tracked</td>
+</tr>
+<tr>
+<td>Outstanding</td>
+<td>battery runtime, thermal measurement, final assembly acceptance run</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Impact on society and environment (IE.2).</strong> The device gives residents who have movement but not
+speech a way to ask for something specific, and gives staff a request that carries <em>what</em> and <em>how
+urgent</em> instead of a call light. Privacy is bounded by design: no video is recorded or transmitted,
+and only request text leaves the device. The hardware is one small repairable board and a wearable
+sensor, with no data-centre cost per request.</p>
+<div class="pager"><a href="prototyping.html">&larr; Prototyping</a><a href="design.html">Design &rarr;</a></div>
+<div class="footer">GestureVoice 2.0 — Hadj Benseddik, 151483237. Capstone I, SED700.</div>
+</main>
+</body>
+</html>

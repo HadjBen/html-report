@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1270" height="1020" viewBox="0 0 1270 1020">
+<defs><marker id="a-111827" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111827"/></marker><marker id="a-6B7280" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6B7280"/></marker><marker id="a-2563EB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker><marker id="a-059669" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker><marker id="a-DC2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker></defs>
+<rect width="1270" height="1020" fill="#FCFCFB"/>
+<text x="40" y="44" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="27.3" fill="#111827" text-anchor="start" font-weight="700" letter-spacing="0">GestureVoice 2.0 — component architecture</text>
+<text x="40" y="68" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.2" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">Four layers, one process. Read the numbered path left to right, bottom to top: one request from contact to delivery.</text>
+<rect x="40" y="96" width="1180" height="112" rx="14" fill="#FFFFFF" fill-opacity="0.55" stroke="#C7CBD1" stroke-width="1.3" stroke-dasharray="6 5"/>
+<text x="56" y="120" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="700" letter-spacing="1.4">EXTERNAL</text>
+<rect x="40" y="232" width="1180" height="122" rx="14" fill="#FFFFFF" fill-opacity="0.55" stroke="#C7CBD1" stroke-width="1.3" stroke-dasharray="6 5"/>
+<text x="56" y="256" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="700" letter-spacing="1.4">DELIVERY</text>
+<rect x="40" y="396" width="1180" height="164" rx="14" fill="#FFFFFF" fill-opacity="0.55" stroke="#C7CBD1" stroke-width="1.3" stroke-dasharray="6 5"/>
+<text x="56" y="420" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="700" letter-spacing="1.4">DECISION · CORE</text>
+<rect x="40" y="596" width="1180" height="160" rx="14" fill="#FFFFFF" fill-opacity="0.55" stroke="#C7CBD1" stroke-width="1.3" stroke-dasharray="6 5"/>
+<text x="56" y="620" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="700" letter-spacing="1.4">PERCEPTION</text>
+<rect x="40" y="792" width="1180" height="172" rx="14" fill="#FFFFFF" fill-opacity="0.55" stroke="#C7CBD1" stroke-width="1.3" stroke-dasharray="6 5"/>
+<text x="56" y="816" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="700" letter-spacing="1.4">DEVICE I/O</text>
+<rect x="900" y="122" width="270" height="58" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="1035.0" y="146" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">caregiver dashboard</text>
+<text x="1035.0" y="164" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">request · priority · time</text>
+<rect x="830" y="258" width="220" height="66" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="940.0" y="282" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">cloud</text>
+<text x="940.0" y="300" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">publish · retry · outcome</text>
+<rect x="70" y="420" width="190" height="64" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="165.0" y="457.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">activation</text>
+<rect x="300" y="404" width="240" height="96" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="420.0" y="426" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">states</text>
+<text x="420.0" y="444" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">session machine</text>
+<text x="420.0" y="459" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">10 s window · 5 s grading</text>
+<rect x="560" y="420" width="210" height="64" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="665.0" y="457.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">composer</text>
+<rect x="830" y="420" width="220" height="64" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="940.0" y="457.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">profiles · bank</text>
+<rect x="70" y="632" width="190" height="64" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="165.0" y="669.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">identity</text>
+<rect x="300" y="632" width="220" height="64" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="410.0" y="669.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">landmarks</text>
+<rect x="560" y="632" width="220" height="64" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="670.0" y="669.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">signatures</text>
+<rect x="830" y="632" width="220" height="64" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="940.0" y="669.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">matcher</text>
+<rect x="70" y="826" width="190" height="66" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="165.0" y="850" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">tactile</text>
+<text x="165.0" y="868" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">BLE client</text>
+<rect x="300" y="826" width="220" height="66" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="410.0" y="864.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">camera</text>
+<rect x="560" y="826" width="200" height="66" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="660.0" y="850" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">head</text>
+<text x="660.0" y="868" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">pan · simulated</text>
+<rect x="800" y="826" width="190" height="66" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="895.0" y="850" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">speech</text>
+<text x="895.0" y="868" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">one queue</text>
+<rect x="1010" y="826" width="150" height="66" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="1085.0" y="864.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">display</text>
+<rect x="70" y="938" width="250" height="58" rx="9" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+<text x="195.0" y="962" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.6" fill="#111827" text-anchor="middle" font-weight="600" letter-spacing="0">worn node</text>
+<text x="195.0" y="980" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.0" fill="#6B7280" text-anchor="middle" font-weight="400" letter-spacing="0">ESP32 · touch + force</text>
+<path d="M195,938 L195,892" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#a-2563EB)"/>
+<circle cx="214" cy="915" r="11" fill="#2563EB"/>
+<text x="214" y="919" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0">1</text>
+<text x="228" y="919" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#2563EB" text-anchor="start" font-weight="400" letter-spacing="0">BLE, 8 bytes</text>
+<path d="M70,859 L32,859 L32,452 L70,452" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#a-6B7280)"/>
+<circle cx="32" cy="650" r="11" fill="#2563EB"/>
+<text x="32" y="654" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0">2</text>
+<path d="M410,826 L410,696" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<circle cx="430" cy="760" r="11" fill="#2563EB"/>
+<text x="430" y="764" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0">3</text>
+<text x="444" y="764" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">frames</text>
+<path d="M520,664 L560,664" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<circle cx="540" cy="644" r="11" fill="#2563EB"/>
+<text x="540" y="648" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0">4</text>
+<path d="M780,664 L830,664" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<circle cx="805" cy="644" r="11" fill="#2563EB"/>
+<text x="805" y="648" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0">5</text>
+<path d="M940,632 L940,582 L470,582 L470,500" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-2563EB)"/>
+<circle cx="690" cy="562" r="11" fill="#2563EB"/>
+<text x="690" y="566" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0">6</text>
+<text x="704" y="576" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#2563EB" text-anchor="start" font-weight="400" letter-spacing="0">match, confirmed over frames</text>
+<path d="M165,632 L165,600 L380,600 L380,500" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<text x="176" y="614" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">who</text>
+<path d="M260,452 L300,452" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<path d="M540,452 L560,452" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<circle cx="550" cy="432" r="11" fill="#2563EB"/>
+<text x="550" y="436" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0">7</text>
+<path d="M500,500 L500,556 L940,556 L940,484" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<path d="M790,484 L790,826" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<circle cx="790" cy="700" r="11" fill="#2563EB"/>
+<text x="790" y="704" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0">8</text>
+<text x="802" y="742" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">spoken</text>
+<path d="M665,420 L665,290 L830,290" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-059669)"/>
+<circle cx="640" cy="356" r="11" fill="#2563EB"/>
+<text x="640" y="360" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0">9</text>
+<text x="600" y="402" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#059669" text-anchor="start" font-weight="400" letter-spacing="0">request</text>
+<path d="M940,258 L940,180" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-059669)"/>
+<circle cx="960" cy="220" r="11" fill="#2563EB"/>
+<text x="960" y="224" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0">10</text>
+<text x="974" y="224" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#059669" text-anchor="start" font-weight="400" letter-spacing="0">HTTPS</text>
+<path d="M480,500 L480,540 L1236,540 L1236,859 L1160,859" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-6B7280)"/>
+<text x="1090" y="534" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.7" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">state snapshot</text>
+<text x="40" y="1014" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.3" fill="#6B7280" text-anchor="start" font-weight="400" letter-spacing="0">Numbered arrows are the order of one request; the unnumbered ones are the supporting reads. Figure 2 traces the same path as a sequence.</text>
+</svg>

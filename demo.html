@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo script — GestureVoice 2.0</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="top"><div class="inner">
+  <a class="brand" href="index.html">GestureVoice 2.0</a>
+  <nav><a href="charter.html">Charter</a>
+  <a href="prototyping.html">Prototyping</a>
+  <a href="requirements.html">Requirements</a>
+  <a href="design.html">Design</a>
+  <a href="plan.html">Plan</a>
+  <a href="demo.html" class="on">Demo script</a>
+  <a href="acceptance.html">Acceptance results</a>
+  <a href="srs.html">Requirements register</a>
+  <a href="architecture.html">Architecture</a>
+  <a href="status.html">Status</a>
+  <a href="traceability.html">Traceability</a></nav>
+</div></div>
+<main>
+<h1 id="demonstration-script-gesturevoice-20-capstone-i">Demonstration script — GestureVoice 2.0 (Capstone I)</h1>
+<p><strong>Presenter:</strong> Hadj Benseddik — 151483237
+<strong>Format:</strong> live demonstration from the Raspberry Pi, 10–12 minutes, then questions
+<strong>What the marker must leave with:</strong> the device runs standalone, a patient is registered and recorded on it, a tap signature opens a listening window, a gesture becomes a spoken or published request, and the remainder is scheduled for Capstone II</p>
+<p>Labels in this script are the ones on the screens today. If a control has been renamed, say what it does rather than what it is called.</p>
+<hr />
+<h2 id="t-30-setup-before-anyone-is-watching">T-30: setup, before anyone is watching</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Do</th>
+<th>Say nothing yet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Pi on its own power, HDMI to the classroom TV, USB camera on the case</td>
+<td>screen comes up at 1920×1080</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Wireless keyboard and mouse paired</td>
+<td>they are only needed now, during registration</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Node switched on, worn on your wrist, LED alive</td>
+<td>it pairs with the Pi automatically</td>
+</tr>
+<tr>
+<td>4</td>
+<td>App open, <strong>Live</strong> screen showing, camera live</td>
+<td>patient already selected if you pre-registered</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Dashboard open in a browser tab on the phone, or on the TV in a second tab</td>
+<td>signed in, empty queue</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Volume up, one tap on the node</td>
+<td><strong>Live</strong> should show the window open</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Then close the window and clear the request queue</td>
+<td>you want an empty stage</td>
+</tr>
+</tbody>
+</table>
+<p>If step 6 fails, do not debug in front of the class. Switch the node off and on, wait ten seconds, tap again once. If it still fails, run the demonstration on the recorded path — see Fallbacks.</p>
+<hr />
+<h2 id="the-run">The run</h2>
+<h3 id="000-open-on-the-claim-not-on-the-slides">0:00 — Open on the claim, not on the slides</h3>
+<p><strong>Stand next to the device, not the laptop.</strong> Nothing on the table is a computer you are driving.</p>
+<blockquote>
+<p>"This is the whole device. A Raspberry Pi with a camera, running the application you are about to see, and this node on my wrist. There is no laptop, no second screen, no connection to anything except the TV I am borrowing to show you the interface. The patient would never see that screen — I will come back to why."</p>
+<p>"I am going to play two roles: the caregiver who sets the device up once, and the patient who uses it afterwards."</p>
+</blockquote>
+<h3 id="130-what-the-interface-is-for">1:30 — What the interface is for</h3>
+<p>Go to <strong>Live</strong>.</p>
+<blockquote>
+<p>"Five screens. Live, Models, Patient, Bank, Requests. Live is the only one used while the device is running: the camera, what the device thinks it is seeing, whose profile is active, whether the listening window is open, and the last request."</p>
+<p>"The other four exist for the ten minutes a caregiver spends setting a patient up. That is the only time a keyboard, a mouse and a screen are needed — and that is a deliberate design position, not a limitation. A patient who cannot use a keyboard must never be asked to."</p>
+</blockquote>
+<p>Point at the reading in words on the right of Live.</p>
+<blockquote>
+<p>"It says what it sees in words, not a confidence score. A caregiver can see a wrong reading before a wrong request goes out."</p>
+</blockquote>
+<h3 id="300-register-me-as-a-patient">3:00 — Register me as a patient</h3>
+<p><strong>Patient</strong> → <strong>New patient</strong> → type your name → <strong>Enrol</strong>.</p>
+<blockquote>
+<p>"I am the caregiver. A new patient gets a name and a face. The face is the whole identity system: no password, no card, nothing to hold."</p>
+</blockquote>
+<p>Look at the camera, let it capture, <strong>Finish</strong>.</p>
+<blockquote>
+<p>"One image, and this patient exists on the device. Nothing about this patient leaves the board."</p>
+</blockquote>
+<h3 id="430-record-my-vocabulary">4:30 — Record my vocabulary</h3>
+<p><strong>Bank</strong>.</p>
+<blockquote>
+<p>"This is the part that makes it this patient's device rather than a generic one. Nine slots per mode — face, hand, body — and a patient uses only the ones they can actually perform."</p>
+</blockquote>
+<p>Open slot 1 in <strong>HAND</strong> → <strong>Record the signature</strong> → hold a clear gesture for a few seconds → <strong>Finish</strong>. Give it a name and a sentence, or record a clip.</p>
+<blockquote>
+<p>"I have just taught it one gesture. The sentence is what the device will say, in my own words. I am going to do a second one so there is a choice."</p>
+</blockquote>
+<p>Record slot 2, name it, save.</p>
+<blockquote>
+<p>"Two gestures, two meanings, recorded by the person who will use them. This is done once."</p>
+</blockquote>
+<h3 id="630-the-node-the-patient-calls-the-device">6:30 — The node: the patient calls the device</h3>
+<p>Step away from the keyboard. <strong>Put both hands where the class can see them.</strong></p>
+<blockquote>
+<p>"From here on I do not touch the computer. I am the patient now."</p>
+</blockquote>
+<p>Tap the node twice, deliberately.</p>
+<blockquote>
+<p>"Two taps on this node is the signature this patient set to call the device. It travels over Bluetooth to the board — and the listening window opens."</p>
+</blockquote>
+<p>Point at <strong>Live</strong>.</p>
+<blockquote>
+<p>"There it is: the window is open for ten seconds, and the counter is running. Everything about that came from my hand, not from a keyboard."</p>
+</blockquote>
+<p><strong>If asked why the window exists:</strong> one sentence — <em>"Without it the camera would be watching all day; with it, the device only looks when the patient has asked it to."</em></p>
+<h3 id="730-make-a-request">7:30 — Make a request</h3>
+<p>Perform gesture 1 in front of the camera.</p>
+<blockquote>
+<p>"The device recognises it, composes a request — this patient, this meaning, this destination — and speaks it."</p>
+</blockquote>
+<p>Let it speak.</p>
+<blockquote>
+<p>"That is the device talking, on the board, with no network. If the internet goes down, the patient can still be understood."</p>
+</blockquote>
+<p>Wait for the window to close. Tap twice again, perform gesture 2.</p>
+<blockquote>
+<p>"Same flow, different meaning. And this time I am sending it to the caregiver instead of speaking it."</p>
+</blockquote>
+<p>Open <strong>Requests</strong> (or the phone dashboard) and show the request arriving.</p>
+<blockquote>
+<p>"That is the request on the dashboard: patient, meaning, priority, time. That is what a caregiver sees when they are not in the room."</p>
+</blockquote>
+<h3 id="900-old-recogniser-new-recogniser">9:00 — Old recogniser, new recogniser</h3>
+<p><strong>Models</strong>.</p>
+<blockquote>
+<p>"Two recognition methods are on the device. The one that shipped first compares the geometry of the landmarks — it needs no model and it is what the tests exercise. The second is an encoder trained in my advanced computer vision course, exported to NumPy weights so it runs here with nothing extra installed. I can switch a column between them."</p>
+</blockquote>
+<p>Switch the hand column, do one gesture, switch back.</p>
+<blockquote>
+<p>"I am not claiming it is finished — it is selectable, and it is the direction for Capstone II. The reason it matters: the geometric method wants the gesture roughly facing the camera. The trained one holds up across angles and distances."</p>
+</blockquote>
+<h3 id="1000-what-is-not-done-and-when-it-lands">10:00 — What is not done, and when it lands</h3>
+<p>Stay on the device.</p>
+<blockquote>
+<p>"Three things are deliberately not in this build, and I would rather say them than have you find them."</p>
+<p>"<strong>The pan.</strong> The camera sits still. The software that sweeps the room and locks onto a face is written and tested against a simulated servo, but the servo is not fitted — a pan that is wired and untested would fail in front of you, and that is a worse demonstration than an honest fixed camera."</p>
+<p>"<strong>The status panel and always-on operation.</strong> Right now the device needs this screen. Next term it gets a small panel on the case and a start-up that survives a power cut, because a patient cannot be asked to log in. That also forces the power design: the board has to stay awake to hear the node, so the camera sleeps and the node wakes it."</p>
+<p>"<strong>The housing.</strong> The board is in its own case. The node is on a breadboard, and it needs to become something worn — a wristband or a glove."</p>
+</blockquote>
+<p>Timeline, one line each:</p>
+<blockquote>
+<p>"January: pan and mount. February: panel and unattended start. March: power, battery, node housing, force-sensor calibration. April: the turn-on signature per patient, several patients in one room, and the full acceptance run."</p>
+</blockquote>
+<h3 id="1100-close">11:00 — Close</h3>
+<blockquote>
+<p>"Capstone I was the interface and the functionality: five screens, per-patient vocabulary, a tap signature that opens the window, a request that is spoken or published, all running on one small board. Capstone II is making it a thing you can leave in a room: panning, a panel, a battery, and something you can wear."</p>
+<p>"I will take questions."</p>
+</blockquote>
+<hr />
+<h2 id="fallbacks-decided-in-advance">Fallbacks, decided in advance</h2>
+<table>
+<thead>
+<tr>
+<th>If</th>
+<th>Then say</th>
+<th>And do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node does not connect</td>
+<td>"The node is the one part still on a breadboard."</td>
+<td>Use the on-screen control that opens the window, and continue — the rest of the flow is unaffected</td>
+</tr>
+<tr>
+<td>Speech is silent</td>
+<td>"Audio on this TV is the problem, not the device."</td>
+<td>Show the phrase on the Requests screen and the dashboard</td>
+</tr>
+<tr>
+<td>Dashboard unreachable</td>
+<td>"The classroom network, not the device."</td>
+<td>Show the last request in the Requests queue, with its timestamp</td>
+</tr>
+<tr>
+<td>Recognition misses</td>
+<td>"It confirms over several frames, so a held gesture is more reliable than a quick one."</td>
+<td>Hold the gesture for two seconds and repeat once; if it misses again, switch column to the other method and say so</td>
+</tr>
+<tr>
+<td>App not running at start</td>
+<td>—</td>
+<td><code>device/scripts/run.sh</code> on the board, or the desktop icon; it starts in under ten seconds</td>
+</tr>
+</tbody>
+</table>
+<h2 id="questions-to-expect-and-the-short-answers">Questions to expect, and the short answers</h2>
+<p><strong>"Why does it need a screen at all?"</strong> It does not, for the patient. The screen is the caregiver's setup surface; the panel next term replaces it for status.</p>
+<p><strong>"What happens if two people are in the room?"</strong> Today the profile is chosen on the Patient screen. Next term the turn-on signature identifies who called, and the pan finds that face.</p>
+<p><strong>"Is this a medical device?"</strong> No. It is a communication aid; no diagnostic or therapeutic claim is made.</p>
+<p><strong>"What did the other course give you?"</strong> The trained recogniser, embedded as one of the two methods. It is selectable now and becomes the default in Capstone II.</p>
+<p><strong>"How long does the battery last?"</strong> Not measured yet — it runs from mains today. The power budget is a March deliverable and the number will come from a measurement, not a datasheet.</p>
+<div class="pager"><a href="plan.html">&larr; Plan</a><a href="acceptance.html">Acceptance results &rarr;</a></div>
+<div class="footer">GestureVoice 2.0 — Hadj Benseddik, 151483237. Capstone I, SED700.</div>
+</main>
+</body>
+</html>
