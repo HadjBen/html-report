@@ -29,4 +29,15 @@
   document.addEventListener('focusin', function (e) { var t = e.target.closest && e.target.closest('.req'); if (t) show(t); });
   document.addEventListener('focusout', hide);
   window.addEventListener('scroll', hide, {passive:true});
+
+  // underline the section the reader is in
+  var links = Array.prototype.slice.call(document.querySelectorAll('.tocbar a'));
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('data-sec')); });
+  function spy() {
+    var y = window.scrollY + 140, cur = 0;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+  }
+  window.addEventListener('scroll', spy, {passive:true});
+  spy();
 })();
