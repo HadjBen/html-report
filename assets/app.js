@@ -106,13 +106,11 @@
   // one-at-a-time steps (plan section 5)
   var steps = Array.prototype.slice.call(document.querySelectorAll('.stepper .step'));
   if (steps.length) {
-    var idx = 0, meta = document.querySelector('.stepmeta');
+    var idx = 0;
     var prevB = document.querySelector('.step-prev'), nextB = document.querySelector('.step-next');
-    function show(i, scroll) {
+    function showStep(i, scroll) {
       idx = Math.max(0, Math.min(steps.length - 1, i));
       steps.forEach(function (s, k) { s.classList.toggle('on', k === idx); });
-      var h = steps[idx].querySelector('h3');
-      if (meta) meta.textContent = (h ? h.textContent : '') + ' · ' + (idx + 1) + ' of ' + steps.length;
       if (prevB) prevB.disabled = idx === 0;
       if (nextB) nextB.disabled = idx === steps.length - 1;
       if (typeof spy === 'function') spy();
@@ -121,8 +119,8 @@
         if (sec) window.scrollTo({top: sec.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth'});
       }
     }
-    if (prevB) prevB.addEventListener('click', function () { show(idx - 1, true); });
-    if (nextB) nextB.addEventListener('click', function () { show(idx + 1, true); });
+    if (prevB) prevB.addEventListener('click', function () { showStep(idx - 1, true); });
+    if (nextB) nextB.addEventListener('click', function () { showStep(idx + 1, true); });
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('.tocside a[href^="#"]');
       if (!a) return;
@@ -131,17 +129,17 @@
       if (t && t.closest('.step')) {
         e.preventDefault();
         history.replaceState(null, '', '#' + id);
-        show(steps.indexOf(t.closest('.step')), true);
+        showStep(steps.indexOf(t.closest('.step')), true);
       }
     });
     function sync() {
       var id = location.hash.slice(1);
       if (!id) return;
       var t = document.getElementById(id);
-      if (t && t.closest('.step')) show(steps.indexOf(t.closest('.step')), true);
+      if (t && t.closest('.step')) showStep(steps.indexOf(t.closest('.step')), true);
     }
     window.addEventListener('hashchange', sync);
-    show(0, false);
+    showStep(0, false);
     if (location.hash) sync();
   }
 })();

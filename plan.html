@@ -82,7 +82,42 @@
 <p><strong>Not in scope.</strong> No diagnostic or therapeutic claim; no video or audio leaves the device; a pan head, an on-device status panel, a battery supply and multi-patient selection are deferred to Capstone II (Section 16).</p></section><section class="card-sec"><h2 id="4-requirements-and-design">4. Requirements and design</h2>
 <p>Behaviour is specified in the <a href="requirements.html">Requirements Specification</a>. The Requirement column of the work breakdown names the family each task delivers; the specification's traceability matrix carries the full identifiers and the test for each. The structure that satisfies them is the <a href="design.html">Software Design Document</a>: the layered architecture, its dependency rule, the component model and the four architectural alternatives scored in its Section 5.</p></section><section class="card-sec"><h2 id="5-work-breakdown">5. Work breakdown</h2>
 <p>Three levels: work package, task, output. The work is grouped by <strong>workstream</strong> — the same stream names used on the project board — so the effort and status of each stream can be read on its own. Hours are working estimates per task, sized for a full course load with AI assistance; package rows carry the sum for the stream.</p>
-<div class="stepbar"><button type="button" class="step-prev">&larr; Previous</button><button type="button" class="step-next">Next &rarr;</button><span class="stepmeta"></span></div><div class="stepper"><div class="step" data-step="0"><h3 id="51-systems-device-platform-session-machine-composition-49-h">5.1 Systems — device platform, session machine, composition (49 h)</h3>
+<p>Workstreams and where each stands:</p>
+<table>
+<thead>
+<tr>
+<th>Workstream</th>
+<th>Status at this date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Systems</td>
+<td>8 done, 1 planned (8.2)</td>
+</tr>
+<tr>
+<td>Edge-AI</td>
+<td>5 done, 1 partial (2.6)</td>
+</tr>
+<tr>
+<td>FSR-Fusion and connectivity</td>
+<td>4 done, 1 planned (3.5)</td>
+</tr>
+<tr>
+<td>Cloud-UX</td>
+<td>7 done</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>2 done, 2 planned (7.3, 8.4)</td>
+</tr>
+<tr>
+<td>Power-Chassis and mechanical</td>
+<td>2 planned (8.1, 8.3)</td>
+</tr>
+</tbody>
+</table>
+<div class="stepbar"><button type="button" class="step-prev">&larr; Previous</button><button type="button" class="step-next">Next &rarr;</button></div><div class="stepper"><div class="step" data-step="0"><h3 id="51-systems-device-platform-session-machine-composition-49-h">5.1 Systems — device platform, session machine, composition (49 h)</h3>
 <table>
 <thead>
 <tr>
@@ -1012,13 +1047,11 @@
 </tr>
 </tbody>
 </table></section><section class="card-sec"><h2 id="14-lessons-learned">14. Lessons learned</h2>
-<ul>
-<li><strong>Documentation depth.</strong> Judging how much to write has to be done against the rubric, not against the last comment received. The deliverables are not strictly separate parts of a document set but one continuous portfolio: each refers to the others, and the reader has to be able to follow a phrase or a requirement from one to the next. That is the reason the documents are now hosted as a single static site, where every cross-reference is a link and a requirement can be read in place.</li>
-<li><strong>Time management.</strong> Early in the term the project took more time than the rest of the course load, which left too little for revision later and meant catching up at the end. A realistic weekly allocation, written down at the start and kept to, would have spread the same work across the term.</li>
-<li><strong>Polishing too early.</strong> A disproportionate amount of time went into interface detail — spacing and colour — that should be decided late, once the behaviour is settled. Early effort there was lost when the screens changed.</li>
-<li><strong>Scope discipline.</strong> Ideas outside the original scope were explored for a day or two at a time before being dropped. Each was interesting and none reached the build; a parking list would have kept them off the critical path.</li>
-<li><strong>Testing on the target.</strong> Defects that appear only on the board — a stray PYTHONPATH, a launcher flag passed through to the window — are not found on the desk. Each task is finished on the target hardware, not the development machine.</li>
-</ul></section><section class="card-sec"><h2 id="15-change-control">15. Change control</h2>
+<p><strong>Documentation depth.</strong> Judging how much to write has to be done against the rubric, not against the last comment received. The deliverables are not strictly separate parts of a document set but one continuous portfolio: each refers to the others, and the reader has to be able to follow a phrase or a requirement from one to the next. That is the reason the documents are now hosted as a single static site, where every cross-reference is a link and a requirement can be read in place.</p>
+<p><strong>Time management.</strong> Early in the term the project took more time than the rest of the course load, which left too little for revision later and meant catching up at the end. A realistic weekly allocation, written down at the start and kept to, would have spread the same work across the term.</p>
+<p><strong>Polishing too early.</strong> A disproportionate amount of time went into interface detail — spacing and colour — that should be decided late, once the behaviour is settled. Early effort there was lost when the screens changed.</p>
+<p><strong>Scope discipline.</strong> Ideas outside the original scope were explored for a day or two at a time before being dropped. Each was interesting and none reached the build; a parking list would have kept them off the critical path.</p>
+<p><strong>Testing on the target.</strong> Defects that appear only on the board — a stray PYTHONPATH, a launcher flag passed through to the window — are not found on the desk. Each task is finished on the target hardware, not the development machine.</p></section><section class="card-sec"><h2 id="15-change-control">15. Change control</h2>
 <p>A change to scope, a date or a recorded decision is written into the weekly note: the item, the reason, and the effect on the plan. The affected document is revised at the next revision, so the written record and the build do not drift apart. A change that would drop a mandatory requirement is agreed before it is made. The two changes of the year, the single-board consolidation and the interface rework, are recorded in those notes and in the work breakdown.</p></section><section class="card-sec"><h2 id="16-deferred-to-capstone-ii">16. Deferred to Capstone II</h2>
 <table>
 <thead>

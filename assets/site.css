@@ -35,17 +35,16 @@ table.reqtable th:nth-child(3), table.reqtable td:nth-child(3) { width:40px; tex
 table.reqtable th:nth-child(4), table.reqtable td:nth-child(4) { width:52px; text-align:center; }
 table.reqtable td { overflow-wrap:anywhere; }
 .stepper { margin-top:6px; }
-.stepbar { display:flex; align-items:center; gap:14px; margin:4px 0 14px; padding-top:6px; }
-.stepbar button { border:1px solid var(--line); background:#fff; color:#374151; font:inherit; font-size:13px;
-                  padding:6px 14px; border-radius:8px; cursor:pointer; }
-.stepbar button:hover:not(:disabled) { border-color:#c7d6f5; color:var(--accent); }
-.stepbar button:disabled { opacity:.35; cursor:default; }
-.stepmeta { font-size:12.5px; color:var(--muted); margin-left:auto; }
+.stepbar { display:flex; justify-content:center; align-items:center; gap:16px; margin:4px 0 16px; padding-top:8px; }
+.stepbar button { border:1px solid #c9d0da; background:#eef1f6; color:#26303d; font:inherit; font-size:13.5px;
+                  font-weight:550; padding:8px 20px; border-radius:8px; cursor:pointer; }
+.stepbar button:hover:not(:disabled) { background:#e2e8f2; border-color:#b6c0cf; }
+.stepbar button:disabled { opacity:.45; cursor:default; }
 .step { display:none; }
 .step.on { display:block; }
 .step > h3:first-child { margin-top:6px; }
 .comp-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; margin:14px 0 18px; }
-.comp { border:1px solid var(--line); border-radius:10px; background:#fafbfd; padding:12px 14px; font-size:13px; line-height:1.45; }
+.comp { border:1px solid #e6e9ef; border-radius:10px; background:transparent; padding:12px 14px; font-size:13px; line-height:1.45; }
 .comp-name { font-weight:650; font-size:13.5px; margin-bottom:4px; color:var(--ink); }
 .comp p { margin:0; }
 @media (max-width: 1100px) { .comp-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
