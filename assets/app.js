@@ -31,7 +31,7 @@
   window.addEventListener('scroll', hide, {passive:true});
 
   // underline the section the reader is in
-  var links = Array.prototype.slice.call(document.querySelectorAll('.tocbar a'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.tocside a'));
   var heads = links.map(function (a) { return document.getElementById(a.getAttribute('data-sec')); });
   function spy() {
     var y = window.scrollY + 140, cur = 0;
